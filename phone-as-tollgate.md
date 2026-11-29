@@ -336,9 +336,37 @@ existing.
 
 ## What this means for Model A
 
-![Four stacked tiers. Bottom: a Cashu string in a QR code, zero software. Above it: a plain
-captive-portal page holding a wallet in JS. Above that: a PWA installed from the portal, adding
-durability only. Top: a native app with FIPS2Go, the only tier that can be a real mesh peer.](assets/phone-access-ladder.png)
+![Five tiers stacked, each with three columns: what the customer brings, what it needs, and whether
+it works on a plain-HTTP captive portal. Tier 3, a native FIPS app, is post-purchase. Tier 2, a PWA,
+needs service workers and so needs HTTPS. Tier 1b, camera QR scanning, needs HTTPS and is blocked in
+the iOS captive browser anyway. Tier 1a, pasting a token into a page, works on plain HTTP because
+Cashu needs only getRandomValues and shipped JavaScript. Tier 0, a typed Cashu string, needs no
+JavaScript at all and is immune to the certificate question.](assets/phone-access-ladder.png)
+
+Read the figure by its right-hand column, because that column is the whole argument.
+
+**Tiers 0 and 1a work over plain HTTP. Tiers 1b and 2 do not.** That is the cascade: the only things
+you can sell before a certificate exists are a pasted token and a typed string, so both have to be
+complete sales paths rather than conveniences. Everything above them is a later upgrade, and tier 3
+is not on the cascade at all, because an installed app does not get served by the portal.
+
+The three columns then say *why* each tier sits where it does. Tier 2 needs `navigator.storage` and a
+service worker, and both are absent on HTTP — so a PWA is impossible pre-auth there, quite apart from
+the manual install step. Tier 1b needs `getUserMedia`, and the token itself would be fine on HTTP but
+the camera is not, and on iOS it is reported blocked in the captive-portal browser even on HTTPS. Tier
+1a needs only `getRandomValues` plus one bundled script, which is why it survives. Tier 0 needs a
+typed string.
+
+Two of the prerequisites are things a design review would not think to ask. Cashu needs **no**
+`crypto.subtle` — a hand-written BDHKE matched `cashu-ts` byte for byte on an insecure origin — so the
+wallet is fine, but `getRandomValues` is the only randomness API that works there, and that is a detail
+that decides whether your library loads. And WebCrypto has **no secp256k1 at all**, so shipping WASM is
+mandatory on both transports; HTTPS does not buy you the curve.
+
+The practical consequence is a sizing rule rather than a feature: a tier-1a wallet is about 30 KB
+gzipped if the four NUT-00 calls are hand-written, versus 77 KB for a bundled `cashu-ts`, and 100
+outputs blind in about 0.4–0.8 s of throttled JavaScript. First paint is the whole game on a captive
+portal, so those two numbers matter more than the API surface.
 
 Model A needs an app on every customer device, without exception, and the reason is structural: to be
 a peer you must have an `fd…` address, send packets with it as the inner source, and complete the
@@ -362,10 +390,11 @@ Meanwhile the zero-install path is not a PWA wallet — a Cashu token is a **bea
 can redeem it against the mint without the client doing any cryptography. Sell a QR, accept a pasted
 string. That works on any phone with a camera.
 
-### The tier-1 wallet has a prerequisite I understated
+### The tiers above 1a need a certificate — and one I understated
 
-I originally drew the captive-portal wallet as working from a plain-HTTP page. It does not, and this
-is the single hardest prerequisite in the design. It was measured on this LAN rather than assumed —
+I originally drew the captive-portal wallet as working from a plain-HTTP page. Tier 1a does work there,
+but 1b and 2 do not, and this is the single hardest prerequisite in the design. It was measured on this
+LAN rather than assumed —
 a page served from `http://192.168.x.x` was probed for each API:
 
 | API | `http://192.168.x.x` | `https://192.168.x.x` |
