@@ -1,109 +1,130 @@
-<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
-    <defs>
-      <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
-        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#eceef2" stroke-width="0.5"/>
-      </pattern>
-      <marker id="up" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-        <path d="M0,0 L0,6 L7,3 z" fill="#34d399"/>
-      </marker>
-    </defs>
-    <rect width="1200" height="720" fill="#fdfcf9"/>
-    <rect width="1200" height="720" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" viewBox="0 0 1240 920" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">The access ladder, priced by what each tier actually requires</title>
+<desc id="d">Four tiers from zero-install token to native FIPS peer, with a middle column of what each tier needs and a right column showing what a plain-HTTP captive portal can and cannot supply. Tier 0 needs no JavaScript at all. Tier 1a, typing or pasting a token, works on plain HTTP because Cashu needs only getRandomValues and shipped JavaScript, not WebCrypto. Tier 1b, scanning a QR with the camera, needs HTTPS and is blocked in the iOS captive-portal browser anyway. Tier 2, an installed PWA, needs HTTPS for service workers and storage. Tier 3 needs a native app that speaks FIPS.</desc>
 
-    <!-- axis -->
-    <text x="30" y="40" font-size="8.5" fill="#475569" letter-spacing="1.2">CAPABILITY (what the customer CAN do)</text>
-    <text x="1050" y="40" font-size="8.5" fill="#475569" letter-spacing="1.2">PREREQUISITES</text>
+<rect width="1240" height="920" fill="#fdfcf9"/>
 
-    <!-- ================= TIER 3 : native app ================= -->
-    <rect x="30" y="60" width="940" height="120" rx="8" fill="#fdfcf9"/>
-    <rect x="30" y="60" width="940" height="120" rx="8" fill="rgba(6,78,59,0.30)" stroke="#15803d" stroke-width="1.5"/>
-    <rect x="30" y="60" width="8" height="120" rx="3" fill="#34d399"/>
-    <text x="56" y="86" font-size="13" fill="#14181f">TIER 3 · Native app with FIPS2Go</text>
-    <text x="56" y="106" font-size="8.5" fill="#15803d">The only tier that can be a real FIPS peer.</text>
+<!-- column headers -->
+<text x="36" y="44" font-size="21" font-weight="700" fill="#14181f">The access ladder, priced by what each tier actually requires</text>
+<text x="36" y="72" font-size="13" fill="#4b5563">Every tier is a complete sale on its own. The question is not "how much can it do" but "what does it need to do it".</text>
 
-    <text x="56" y="130" font-size="8" fill="#15803d">CAN</text>
-    <text x="56" y="145" font-size="8.5" fill="#334155">run FIPS · hold keys in keystore · manage WiFi · resolve mDNS · background · scan QR</text>
-    <text x="56" y="160" font-size="8.5" fill="#334155">sell its own exit · carry another peer's traffic · survive reboot</text>
-    <text x="56" y="175" font-size="8" fill="#8a4a06">CANNOT</text>
-    <text x="112" y="175" font-size="8.5" fill="#b08a6a">start from zero — needs an install the customer must want</text>
+<text x="40" y="112" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1.2">TIER · WHAT THE CUSTOMER BRINGS</text>
+<text x="640" y="112" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1.2">NEEDS</text>
+<text x="900" y="112" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1.2">ON PLAIN HTTP?</text>
 
-    <rect x="1000" y="76" width="170" height="88" rx="6" fill="#f9fafb" stroke="#c7ced9"/>
-    <text x="1012" y="94" font-size="8" fill="#525a68">prerequisite:</text>
-    <text x="1012" y="110" font-size="9" fill="#14181f">app + wallet + keys</text>
-    <text x="1012" y="128" font-size="8" fill="#525a68">reachable at:</text>
-    <text x="1012" y="143" font-size="8.5" fill="#a78bfa">post-purchase only</text>
-    <text x="1012" y="156" font-size="7.5" fill="#6d28d9">(needs internet first)</text>
+<!-- ============ TIER 3 ============ -->
+<rect x="32" y="126" width="1176" height="150" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<rect x="32" y="126" width="6" height="150" rx="3" fill="#15803d"/>
+<text x="54" y="152" font-size="14" font-weight="700" fill="#14181f">3 · A native app with FIPS2Go</text>
+<text x="54" y="172" font-size="11.5" fill="#4b5563">The only tier that can be a real mesh peer: own key, own fd… address, Noise IK handshake.</text>
+<text x="54" y="196" font-size="11" fill="#15803d">CAN  run FIPS · hold keys in keystore · sell its own exit · carry another peer · resolve mDNS</text>
+<text x="54" y="214" font-size="11" fill="#9f1239">CANNOT  start from zero — an app must already be on the device</text>
+<text x="54" y="240" font-size="10.5" fill="#4b5563">Reached only after the customer is online — apps need internet to install.</text>
 
-    <!-- ================= TIER 2 : PWA ================= -->
-    <rect x="30" y="196" width="940" height="150" rx="8" fill="#fdfcf9"/>
-    <rect x="30" y="196" width="940" height="150" rx="8" fill="rgba(76,29,149,0.30)" stroke="#6d28d9" stroke-width="1.5"/>
-    <rect x="30" y="196" width="8" height="150" rx="3" fill="#a78bfa"/>
-    <text x="56" y="222" font-size="13" fill="#14181f">TIER 2 · PWA installed from the portal</text>
-    <text x="56" y="242" font-size="8.5" fill="#6d28d9">Same code as Tier 1, plus durability across sessions.</text>
+<rect x="640" y="146" width="240" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="166" font-size="11" font-weight="700" fill="#14181f">an app + a wallet</text>
+<text x="652" y="186" font-size="10.5" fill="#4b5563">installed beforehand</text>
+<text x="652" y="206" font-size="10.5" fill="#4b5563">→ post-purchase only</text>
+<text x="652" y="230" font-size="10" fill="#525a68">cannot be the entry point</text>
+<text x="652" y="246" font-size="10" fill="#525a68">to a sale</text>
 
-    <text x="56" y="266" font-size="8" fill="#5b21b6">CAN</text>
-    <text x="56" y="281" font-size="8.5" fill="#4c1d95">keep its Cashu proofs in IndexedDB · work offline via service worker · re-open from home screen</text>
-    <text x="56" y="296" font-size="8.5" fill="#4c1d95">top up later without re-visiting the portal · push (Android) · scan QR only on a secure context</text>
-    <text x="56" y="318" font-size="8" fill="#8a4a06">CANNOT</text>
-    <text x="112" y="318" font-size="8.5" fill="#b08a6a">run FIPS · manage or scan WiFi · resolve mDNS · no low-level network access, ever</text>
-    <text x="112" y="333" font-size="8.5" fill="#b08a6a">be installed programmatically — iOS 'Add to Home Screen' is a manual 3-tap action</text>
+<rect x="900" y="146" width="288" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="912" y="166" font-size="11" font-weight="700" fill="#14181f">not applicable</text>
+<text x="912" y="186" font-size="10.5" fill="#4b5563">a native app is not served by</text>
+<text x="912" y="202" font-size="10.5" fill="#4b5563">the portal, so transport is</text>
+<text x="912" y="218" font-size="10.5" fill="#4b5563">irrelevant to this tier</text>
 
-    <rect x="1000" y="212" width="170" height="118" rx="6" fill="#f9fafb" stroke="#c7ced9"/>
-    <text x="1012" y="230" font-size="8" fill="#525a68">prerequisite:</text>
-    <text x="1012" y="246" font-size="9" fill="#14181f">a browser</text>
-    <text x="1012" y="264" font-size="8" fill="#525a68">reachable at:</text>
-    <text x="1012" y="279" font-size="8.5" fill="#15803d">captive portal (pre-auth)</text>
-    <text x="1012" y="296" font-size="7.5" fill="#525a68">served from the router,</text>
-    <text x="1012" y="308" font-size="7.5" fill="#525a68">no internet needed</text>
-    <text x="1012" y="322" font-size="7.5" fill="#8a4a06">⚠ iOS evicts unused PWAs</text>
+<!-- ============ TIER 2 ============ -->
+<rect x="32" y="288" width="1176" height="150" rx="10" fill="#f5f0ff" stroke="#6d28d9" stroke-width="1.5"/>
+<rect x="32" y="288" width="6" height="150" rx="3" fill="#6d28d9"/>
+<text x="54" y="314" font-size="14" font-weight="700" fill="#14181f">2 · A PWA installed from the portal</text>
+<text x="54" y="334" font-size="11.5" fill="#4b5563">Same code as tier 1, plus durability across sessions. Adds persistence, never capability.</text>
+<text x="54" y="358" font-size="11" fill="#6d28d9">CAN  keep proofs in IndexedDB · work offline · re-open from home screen · top up later</text>
+<text x="54" y="376" font-size="11" fill="#9f1239">CANNOT  run FIPS · manage WiFi · resolve mDNS · be installed programmatically</text>
+<text x="54" y="402" font-size="10.5" fill="#4b5563">Worth offering, never worth requiring — an installed PWA is post-purchase by definition.</text>
 
-    <!-- ================= TIER 1 : plain page ================= -->
-    <rect x="30" y="362" width="940" height="150" rx="8" fill="#fdfcf9"/>
-    <rect x="30" y="362" width="940" height="150" rx="8" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
-    <rect x="30" y="362" width="8" height="150" rx="3" fill="#22d3ee"/>
-    <text x="56" y="388" font-size="13" fill="#14181f">TIER 1 · Plain captive-portal page — a Cashu wallet in JS</text>
-    <text x="56" y="408" font-size="8.5" fill="#6f93a8">The realistic default for a stranger. Nothing to install, nothing to trust beforehand.</text>
+<rect x="640" y="308" width="240" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="328" font-size="11" font-weight="700" fill="#14181f">service workers +</text>
+<text x="652" y="344" font-size="11" font-weight="700" fill="#14181f">navigator.storage</text>
+<text x="652" y="364" font-size="10.5" fill="#4b5563">and a manual "Add to Home</text>
+<text x="652" y="380" font-size="10.5" fill="#4b5563">Screen" on iOS (3 taps)</text>
+<text x="652" y="402" font-size="10" fill="#525a68">persist() returned false for a</text>
+<text x="652" y="416" font-size="10" fill="#525a68">portal origin — measured</text>
 
-    <text x="56" y="432" font-size="8" fill="#0e7490">CAN</text>
-    <text x="56" y="447" font-size="8.5" fill="#164e63">verify a Cashu token entirely in the browser (secp256k1 in WebCrypto/WASM)</text>
-    <text x="56" y="462" font-size="8.5" fill="#164e63">paste / scan a token · swap it at the mint · present proof · get online</text>
-    <text x="56" y="484" font-size="8" fill="#8a4a06">CANNOT</text>
-    <text x="112" y="484" font-size="8.5" fill="#b08a6a">survive a tab close with money in it — unless the token is claimed immediately</text>
-    <text x="112" y="499" font-size="8.5" fill="#b08a6a">be trusted with a seed · anything network-level · anything after the tab dies</text>
+<rect x="900" y="308" width="288" height="112" rx="6" fill="#fdf2f5" stroke="#9f1239"/>
+<text x="912" y="328" font-size="11" font-weight="700" fill="#9f1239">NO — needs HTTPS</text>
+<text x="912" y="348" font-size="10.5" fill="#4b5563">Service Worker: absent</text>
+<text x="912" y="364" font-size="10.5" fill="#4b5563">caches: undefined</text>
+<text x="912" y="380" font-size="10.5" fill="#4b5563">navigator.storage: absent</text>
+<text x="912" y="400" font-size="10" fill="#525a68">so tier 2 is impossible pre-auth</text>
+<text x="912" y="414" font-size="10" fill="#525a68">on a plain-HTTP portal</text>
 
-    <rect x="1000" y="378" width="170" height="118" rx="6" fill="#f9fafb" stroke="#c7ced9"/>
-    <text x="1012" y="396" font-size="8" fill="#525a68">prerequisite:</text>
-    <text x="1012" y="412" font-size="9" fill="#14181f">none</text>
-    <text x="1012" y="430" font-size="8" fill="#525a68">reachable at:</text>
-    <text x="1012" y="445" font-size="8.5" fill="#15803d">captive portal</text>
-    <text x="1012" y="462" font-size="7.5" fill="#525a68">this is the tier that</text>
-    <text x="1012" y="474" font-size="7.5" fill="#15803d">must never fail</text>
-    <text x="1012" y="490" font-size="7.5" fill="#8a4a06">⚠ crypto.subtle needs HTTPS</text>
+<!-- ============ TIER 1b ============ -->
+<rect x="32" y="450" width="1176" height="150" rx="10" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="32" y="450" width="6" height="150" rx="3" fill="#0e7490"/>
+<text x="54" y="476" font-size="14" font-weight="700" fill="#14181f">1b · Scan a QR code with the camera</text>
+<text x="54" y="496" font-size="11.5" fill="#4b5563">The nice version of tier 1: a token on paper or on another screen, read by the camera.</text>
+<text x="54" y="520" font-size="11" fill="#0e7490">CAN  turn a printed or on-screen token into access with no typing</text>
+<text x="54" y="538" font-size="11" fill="#9f1239">CANNOT  work in the iOS captive-portal browser, even over HTTPS</text>
+<text x="54" y="564" font-size="10.5" fill="#4b5563">Safari also gates BarcodeDetector behind a flag, so a WASM decoder is mandatory anyway.</text>
 
-    <!-- ================= TIER 0 : token as string ================= -->
-    <rect x="30" y="528" width="940" height="140" rx="8" fill="#fdfcf9"/>
-    <rect x="30" y="528" width="940" height="140" rx="8" fill="#fff8ec" stroke="#b45309" stroke-width="1.5"/>
-    <rect x="30" y="528" width="8" height="140" rx="3" fill="#fbbf24"/>
-    <text x="56" y="554" font-size="13" fill="#14181f">TIER 0 · A Cashu string in a QR code — zero software</text>
-    <text x="56" y="574" font-size="8.5" fill="#b08a3a">Bought elsewhere, carried on the phone as text. The customer needs no wallet app: the router accepts the token.</text>
+<rect x="640" y="470" width="240" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="490" font-size="11" font-weight="700" fill="#14181f">getUserMedia</text>
+<text x="652" y="510" font-size="10.5" fill="#4b5563">→ a secure context, and</text>
+<text x="652" y="526" font-size="10.5" fill="#4b5563">a WASM barcode decoder</text>
+<text x="652" y="550" font-size="10" fill="#525a68">the token itself is fine on</text>
+<text x="652" y="564" font-size="10" fill="#525a68">HTTP; only the camera is not</text>
 
-    <text x="56" y="598" font-size="8" fill="#7c2d12">CAN</text>
-    <text x="56" y="613" font-size="8.5" fill="#c3ae86">present a bearer token the router redeems direct against the mint — no client crypto at all</text>
-    <text x="56" y="628" font-size="8.5" fill="#c3ae86">work on any phone with a camera or a keyboard · work offline-up to the moment of paying</text>
-    <text x="56" y="650" font-size="8" fill="#8a7a5a">Note</text>
-    <text x="96" y="650" font-size="8.5" fill="#8a7a5a">the token is money in the clear: whoever sees the QR can spend it. Single-use, short TTL, redeem on sight.</text>
+<rect x="900" y="470" width="288" height="112" rx="6" fill="#fdf2f5" stroke="#9f1239"/>
+<text x="912" y="490" font-size="11" font-weight="700" fill="#9f1239">NO — needs HTTPS</text>
+<text x="912" y="510" font-size="10.5" fill="#4b5563">and on iOS the camera is</text>
+<text x="912" y="526" font-size="10.5" fill="#4b5563">reported blocked inside the</text>
+<text x="912" y="542" font-size="10.5" fill="#4b5563">captive-portal browser even</text>
+<text x="912" y="558" font-size="10.5" fill="#4b5563">on a secure origin</text>
 
-    <rect x="1000" y="546" width="170" height="104" rx="6" fill="#f9fafb" stroke="#c7ced9"/>
-    <text x="1012" y="564" font-size="8" fill="#525a68">prerequisite:</text>
-    <text x="1012" y="580" font-size="9" fill="#14181f">none at all</text>
-    <text x="1012" y="598" font-size="8" fill="#525a68">reachable at:</text>
-    <text x="1012" y="613" font-size="8.5" fill="#15803d">paper / any screen</text>
-    <text x="1012" y="630" font-size="7.5" fill="#525a68">the fallback that makes</text>
-    <text x="1012" y="642" font-size="7.5" fill="#15803d">Tier 1 optional</text>
+<!-- ============ TIER 1a ============ -->
+<rect x="32" y="612" width="1176" height="150" rx="10" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="32" y="612" width="6" height="150" rx="3" fill="#0e7490"/>
+<text x="54" y="638" font-size="14" font-weight="700" fill="#14181f">1a · Paste a token into a page — the wallet is JavaScript</text>
+<text x="54" y="658" font-size="11.5" fill="#4b5563">The realistic default for a stranger. Works on the connection they already have, before any HTTPS.</text>
+<text x="54" y="682" font-size="11" fill="#0e7490">CAN  verify a token · blind and swap 100 outputs in about 0.4–0.8 s · present proof · get online</text>
+<text x="54" y="700" font-size="11" fill="#9f1239">CANNOT  survive the tab closing with money in it — keep zero change</text>
+<text x="54" y="726" font-size="10.5" fill="#15803d">Cashu needs no WebCrypto: a hand-written BDHKE matched cashu-ts byte for byte on an insecure origin.</text>
 
-    <!-- up arrow -->
-    <line x1="985" y1="600" x2="985" y2="90" stroke="#15803d" stroke-width="1" stroke-dasharray="3,4" opacity="0.35"/>
+<rect x="640" y="632" width="240" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="652" font-size="11" font-weight="700" fill="#14181f">getRandomValues +</text>
+<text x="652" y="668" font-size="11" font-weight="700" fill="#14181f">one bundled .js file</text>
+<text x="652" y="688" font-size="10.5" fill="#4b5563">about 30 KB gzipped if the</text>
+<text x="652" y="704" font-size="10.5" fill="#4b5563">four NUT-00 calls are hand</text>
+<text x="652" y="720" font-size="10.5" fill="#4b5563">written rather than vendored</text>
 
-    <!-- footer strip -->
-    <text x="30" y="700" font-size="8.5" fill="#475569">Reading the ladder: capability only ever ADDS going up. A customer who cannot install anything is not a lesser customer — Tier 0 and 1 must be complete sales paths on their own.</text>
-  </svg>
+<rect x="900" y="632" width="288" height="112" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="912" y="652" font-size="11" font-weight="700" fill="#15803d">YES — works</text>
+<text x="912" y="672" font-size="10.5" fill="#4b5563">getRandomValues: works</text>
+<text x="912" y="688" font-size="10.5" fill="#4b5563">localStorage / IndexedDB: work</text>
+<text x="912" y="710" font-size="10" fill="#525a68">this is the tier that must never</text>
+<text x="912" y="724" font-size="10" fill="#525a68">depend on a certificate</text>
+
+<!-- ============ TIER 0 ============ -->
+<rect x="32" y="774" width="1176" height="106" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<rect x="32" y="774" width="6" height="106" rx="3" fill="#8a4a06"/>
+<text x="54" y="800" font-size="14" font-weight="700" fill="#14181f">0 · A Cashu string — zero software, zero JavaScript</text>
+<text x="54" y="820" font-size="11.5" fill="#4b5563">Bought elsewhere, carried as text. The router redeems it against the mint.</text>
+<text x="54" y="844" font-size="11" fill="#8a4a06">CAN  work on any phone with a keyboard · nothing to install, nothing to trust beforehand</text>
+<text x="54" y="862" font-size="11" fill="#9f1239">RISK  the token is money in the clear — single use, short TTL, redeem on sight</text>
+
+<rect x="640" y="790" width="240" height="74" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="810" font-size="11" font-weight="700" fill="#14181f">a typed string</text>
+<text x="652" y="830" font-size="10.5" fill="#4b5563">no crypto on the client</text>
+<text x="652" y="848" font-size="10.5" fill="#4b5563">no certificate, no script</text>
+
+<rect x="900" y="790" width="288" height="74" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="912" y="810" font-size="11" font-weight="700" fill="#15803d">YES — immune</text>
+<text x="912" y="830" font-size="10.5" fill="#4b5563">the only tier that cannot be</text>
+<text x="912" y="848" font-size="10.5" fill="#4b5563">broken by a missing certificate</text>
+
+<!-- read-this-as -->
+<text x="32" y="902" font-size="11" fill="#4b5563">Read the right column as a cascade: a plain-HTTP portal can sell at 0 and 1a, and cannot reach 1b or 2. That is why 0 and 1a must be complete sales paths.</text>
+
+</svg>
