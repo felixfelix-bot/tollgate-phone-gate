@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 and bitaxe: cheap gates and hash-rate payments — TollGate Thoughts</title>
+<meta name="description" content="An ESP32 captive portal prototype, the bitaxe captive portal, and ehash vouchers for hash rate.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/esp32-bitaxe.html">
+<meta property="og:title" content="ESP32 and bitaxe: cheap gates and hash-rate payments">
+<meta property="og:description" content="An ESP32 captive portal prototype, the bitaxe captive portal, and ehash vouchers for hash rate.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">prototype / direction</p>
+            <h1>ESP32 and bitaxe: cheap gates and hash-rate payments</h1>
+            <p class="lede">An ESP32 captive portal prototype, the bitaxe captive portal, and ehash vouchers for hash rate.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>An ESP32 can be a very cheap TollGate: a small access point that also connects upstream, runs a captive portal, and eventually accepts ecash. A bitaxe is an ESP32-based Bitcoin miner that already uses a captive portal for its own setup. The interesting version connects the two: a second bitaxe could join the first one, receive a block template, mine against it, and earn ecash vouchers for the hash rate it contributed.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>I built an ESP32-S3 captive-portal prototype, connected it upstream in STA mode, and served an access point at the same time. It reached about <strong>11 Mbps</strong> through the shared radio, which is useful for a device at that price. The portal worked; ecash integration was the next step and is not complete.</p>
+<p>The bitaxe side is also real: bitaxe already uses a captive portal for initial configuration and pool selection. The ehash idea is that a miner can receive vouchers for useful hash rate rather than needing a pool account before it can earn anything. Vouchers can be redeemed later, or sold to someone who aggregates enough of them to meet a pool threshold.</p>
+<h2 id="why-it-matters-to-tollgate-and-bitcoin">Why it matters to TollGate and Bitcoin</h2>
+<p>TollGate normally asks a person to acquire ecash before they can buy access. That is a learning and UX burden. A miner that produces value from electricity can instead earn vouchers from its upstream connection and spend those vouchers on connectivity. The device pays for internet without its owner learning about mints, custody, or wallets first.</p>
+<p>The reverse is also true: TollGate makes a bitaxe easier to use, because the miner can discover a template and a payout path through the same local portal. Bitcoin mining becomes a way to bootstrap connectivity in places where the value per byte is high.</p>
+<h2 id="status">Status</h2>
+<p><strong>Prototype / direction.</strong> The ESP32 portal and throughput test exist. The ehash/bitaxe voucher flow is prototyped but far from something a normal user can rely on. This is deliberately not the headline of the work; it is part of the maintenance and adjacent experimentation.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>The portal and the throughput test exist. The interesting parts are unfinished:</p>
+<ul>
+<li>the ehash voucher flow end to end: a bitaxe earning vouchers for hash rate and spending them on access</li>
+<li>a second bitaxe joining a template and splitting the work</li>
+<li>selling or aggregating vouchers without a pool account</li>
+<li>testing on real hardware rather than on a bench</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> — the ESP32 side. Start at the captive portal; it is small enough to read in an evening.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> — the gate that prices and settles.</li>
+<li><a href="https://github.com/skot/bitaxe"><code>bitaxe</code></a> — the firmware the voucher flow has to meet.</li>
+<li>The bitaxe side is a good first contribution: self-contained, cheap hardware, and a clear success condition.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="sparse-pool-nonces.html">Next: SparsePool, nonces and Bitcoin synergies →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

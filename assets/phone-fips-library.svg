@@ -1,0 +1,103 @@
+<svg viewBox="0 0 1250 700" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+    <defs>
+      <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#eceef2" stroke-width="0.5"/></pattern>
+      <marker id="d1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#34d399"/></marker>
+      <marker id="d2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#22d3ee"/></marker>
+      <marker id="d3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a78bfa"/></marker>
+    </defs>
+    <rect width="1250" height="700" fill="#fdfcf9"/><rect width="1250" height="700" fill="url(#g)"/>
+
+    <!-- ===== your app boundary ===== -->
+    <rect x="24" y="24" width="640" height="470" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-dasharray="6,4"/>
+    <text x="40" y="44" font-size="10" fill="#34d399" letter-spacing="1">YOUR TOOLKIT APP (Rust → NDK → Kotlin)</text>
+
+    <!-- mac/hotspot layer -->
+    <rect x="44" y="58" width="290" height="150" rx="6" fill="#f5f0ff" stroke="#6d28d9"/>
+    <text x="56" y="78" font-size="10" fill="#14181f">YOUR MAC / HOTSPOT LAYER</text>
+    <text x="56" y="96" font-size="7.5" fill="#5b21b6">lease table → session → price</text>
+    <text x="56" y="110" font-size="7.5" fill="#5b21b6">portal served on the LAN</text>
+    <text x="56" y="124" font-size="7.5" fill="#5b21b6">SoftAp block/unblock (or deauth)</text>
+    <text x="56" y="138" font-size="7.5" fill="#5b21b6">Cashu token redemption</text>
+    <text x="56" y="152" font-size="7.5" fill="#5b21b6">per-customer pool address</text>
+    <text x="56" y="168" font-size="7.5" fill="#15803d">this is where ALL the MAC work goes</text>
+    <text x="56" y="182" font-size="7.5" fill="#3f6212">fips never sees a MAC — and shouldn't</text>
+    <text x="56" y="198" font-size="7" fill="#3f6212">a MAC is L2; fips keys on an fd… address</text>
+
+    <!-- fips lib -->
+    <rect x="352" y="58" width="296" height="150" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="364" y="78" font-size="10" fill="#14181f">fips (crate fips-mesh v0.6)</text>
+    <text x="364" y="96" font-size="7.5" fill="#15803d">Node::new / with_identity</text>
+    <text x="364" y="110" font-size="7.5" fill="#15803d">enable_app_owned_tun()</text>
+    <text x="364" y="122" font-size="7.5" fill="#3f6212">→ (TunOutboundTx, Receiver&lt;Vec&lt;u8&gt;&gt;)</text>
+    <text x="364" y="138" font-size="7.5" fill="#15803d">enable_app_owned_udp_fd()</text>
+    <text x="364" y="150" font-size="7.5" fill="#3f6212">→ Receiver&lt;AppOwnedUdpSocket&gt;</text>
+    <text x="364" y="164" font-size="7.5" fill="#15803d">enable_app_owned_ble_radio()</text>
+    <text x="364" y="178" font-size="7.5" fill="#3f6212">(io_android BLE impl exists)</text>
+    <text x="364" y="196" font-size="7" fill="#15803d">No JNI/UniFFI binding shipped — you write the bridge</text>
+
+    <!-- tun handoff -->
+    <rect x="44" y="228" width="604" height="90" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="56" y="248" font-size="9.5" fill="#14181f">THE HANDOFF — and why it is clean</text>
+    <text x="56" y="266" font-size="8" fill="#164e63">Android gives your app a tun fd from <tspan fill="#14181f">VpnService</tspan>. You install it as app-owned:</text>
+    <text x="56" y="282" font-size="8" fill="#164e63">fips <tspan fill="#14181f">never creates or configures a system TUN</tspan> on Android — the platform stubs are no-ops by design.</text>
+    <text x="56" y="298" font-size="8" fill="#15803d">So: your app owns the fd, fips owns the packets. No root, no nftables, no CAP_NET_ADMIN.</text>
+    <text x="56" y="312" font-size="7.5" fill="#475569">Inbound: fips writes Vec&lt;u8&gt; → you write it to the tun. Outbound: you read the tun → TunOutboundTx.</text>
+
+    <line x1="190" y1="212" x2="190" y2="224" stroke="#0e7490" stroke-width="1.4" marker-end="url(#d2)"/>
+    <line x1="500" y1="212" x2="500" y2="224" stroke="#0e7490" stroke-width="1.4" marker-end="url(#d2)"/>
+
+    <!-- what does NOT go in fips -->
+    <rect x="44" y="334" width="604" height="140" rx="6" fill="#fdf2f5" stroke="#be123c" stroke-dasharray="4,4"/>
+    <text x="56" y="354" font-size="9.5" fill="#fb7185">WHAT fips SHOULD NOT LEARN (your instinct is right)</text>
+    <text x="56" y="374" font-size="8" fill="#9f1239">• nothing about MACs, leases, DHCP, or hotspot clients</text>
+    <text x="56" y="390" font-size="8" fill="#9f1239">• nothing about pricing, Cashu, or sessions</text>
+    <text x="56" y="406" font-size="8" fill="#9f1239">• no "derive a key from a MAC" — a MAC is not entropy, it is an assertion</text>
+    <text x="56" y="426" font-size="8" fill="#4b5563">Why: fips authenticates a <tspan fill="#14181f">key</tspan> per link (Noise IK). A MAC cannot be one. Push that</text>
+    <text x="56" y="440" font-size="8" fill="#4b5563">concern up to your layer and fips stays a clean dependency you can track</text>
+    <text x="56" y="454" font-size="8" fill="#4b5563">upstream — which is the whole benefit of depending on it rather than forking.</text>
+
+    <!-- ===== the two flows out ===== -->
+    <line x1="668" y1="290" x2="726" y2="290" stroke="#15803d" stroke-width="1.6" marker-end="url(#d1)"/>
+
+    <rect x="730" y="58" width="496" height="150" rx="8" fill="#fff8ec" stroke="#b45309"/>
+    <text x="744" y="78" font-size="10" fill="#14181f">fips-exitd (the OTHER daemon — exit node, not the phone)</text>
+    <text x="744" y="96" font-size="7.5" fill="#7c2d12">your app sends: put / grant / until / usage / check / drop</text>
+    <text x="744" y="110" font-size="7.5" fill="#7c2d12">one account per customer, keyed on the POOL ADDRESS</text>
+    <text x="744" y="124" font-size="7.5" fill="#15803d">the gate client for this is already built &amp; tested (pr/fips-exit-gate)</text>
+    <text x="744" y="142" font-size="7.5" fill="#8a4a06">needs: batch repush, settle-then-drop, inner-v4 from bytes 1–3</text>
+    <text x="744" y="156" font-size="7" fill="#6f2f0a">those are changes to HIS Rust daemon, not to the fips library</text>
+    <text x="744" y="176" font-size="7.5" fill="#6f2f0a">this is where "changes to accommodate MACs" actually lands:</text>
+    <text x="744" y="190" font-size="7.5" fill="#6f2f0a">it is address-keyed billing, and it already works</text>
+
+    <rect x="730" y="228" width="496" height="266" rx="8" fill="#f9fafb" stroke="#c7ced9"/>
+    <text x="744" y="248" font-size="10" fill="#334155">THE THREE LAYERS, CLEANLY SEPARATED</text>
+
+    <text x="744" y="270" font-size="8.5" fill="#a78bfa">1 · your app</text>
+    <text x="820" y="270" font-size="8.5" fill="#4b5563">MAC, lease, session, price, Cashu, pool address</text>
+    <text x="744" y="288" font-size="8.5" fill="#34d399">2 · fips library</text>
+    <text x="820" y="288" font-size="8.5" fill="#4b5563">key, mesh, tun packets, udp fds, BLE — transport only</text>
+    <text x="744" y="306" font-size="8.5" fill="#fbbf24">3 · fips-exitd</text>
+    <text x="820" y="306" font-size="8.5" fill="#4b5563">accounts, bytes, until, enforcement</text>
+
+    <line x1="744" y1="322" x2="1216" y2="322" stroke="#c7ced9" stroke-width="1"/>
+
+    <text x="744" y="344" font-size="9" fill="#14181f">What fips must add for this to work</text>
+    <text x="744" y="362" font-size="8" fill="#15803d">• nothing for MACs — it must never see one</text>
+    <text x="744" y="378" font-size="8" fill="#15803d">• a stable Rust API + docs for the app-owned seam (exists, semi-public)</text>
+    <text x="744" y="394" font-size="8" fill="#8a4a06">• a supported binding story (JNI/UniFFI) — none in-tree today</text>
+    <text x="744" y="410" font-size="8" fill="#8a4a06">• Android build recipe beyond `cargo check` (CI only cross-compiles)</text>
+    <text x="744" y="426" font-size="8" fill="#8a4a06">• iOS: NetworkExtension provider would be new work, not existing</text>
+    <text x="744" y="446" font-size="8" fill="#4b5563">The relay/forwarding loop lives in YOUR app (read tun → TunOutboundTx,</text>
+    <text x="744" y="460" font-size="8" fill="#4b5563">Receiver → write tun). That is exactly the seam he built for you.</text>
+    <text x="744" y="478" font-size="8" fill="#3f6212">Ask him to confirm the app-owned TUN path is supported for third parties.</text>
+
+    <!-- correction banner -->
+    <rect x="24" y="512" width="1202" height="76" rx="8" fill="#fdf2f5" stroke="#be123c"/>
+    <text x="40" y="534" font-size="10.5" fill="#fb7185">WHAT I GOT WRONG EARLIER</text>
+    <text x="40" y="554" font-size="8.5" fill="#9f1239">I said "fips has only linux/macos target deps — a phone can't run it." That was a wrong reading of the Cargo <tspan fill="#14181f">[target.'cfg(...)'.dependencies]</tspan> block,</text>
+    <text x="40" y="570" font-size="8.5" fill="#9f1239">which governs <tspan fill="#14181f">optional platform deps</tspan>, not supported targets. The android CI job, the <tspan fill="#14181f">io_android</tspan> BLE module and the android TUN stubs are the real signal.</text>
+
+    <text x="24" y="620" font-size="8.5" fill="#525a68">So yes — <tspan fill="#14181f">depend on fips, keep the MAC logic in your app, let fips be the transport</tspan>. That is the right decomposition, and it is the one fips was built for.</text>
+    <text x="24" y="640" font-size="8.5" fill="#525a68">The remaining work is not "changes to accommodate MACs" — it is the <tspan fill="#14181f">binding layer</tspan> (Rust↔Kotlin) and getting the app-owned tun path blessed upstream.</text>
+    <text x="24" y="666" font-size="8.5" fill="#15803d">And one hard limit to keep: on stock Android your app's VpnService does not see customers' tethered traffic. Your app can relay its OWN traffic without root; to relay a hotspot's, you need root or a device you control.</text>
+  </svg>

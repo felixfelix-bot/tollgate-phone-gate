@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 TollGate and adoption — TollGate Thoughts</title>
+<meta name="description" content="A cheap gate, 11 Mbps in AP+STA mode, and what still stands between the prototype and a user.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/esp32-adoption.html">
+<meta property="og:title" content="ESP32 TollGate and adoption">
+<meta property="og:description" content="A cheap gate, 11 Mbps in AP+STA mode, and what still stands between the prototype and a user.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">prototype</p>
+            <h1>ESP32 TollGate and adoption</h1>
+            <p class="lede">A cheap gate, 11 Mbps in AP+STA mode, and what still stands between the prototype and a user.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>An ESP32 TollGate is the cheapest possible version of the idea: a tiny access point that also connects to an upstream network, runs a captive portal, and eventually accepts ecash. If it works, a gate no longer needs a full OpenWrt router. It can be a small board, a solar-powered node, or something a meetup organiser can hand to a neighbour.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>I built an ESP32-S3 captive-portal prototype and ran it as an access point and an upstream station at the same time. It delivered about <strong>11 Mbps</strong> through the shared radio. The portal was functional; ecash integration was the next step and is not complete.</p>
+<p>The bitaxe ecosystem is adjacent and important. Bitaxe already uses a captive portal for setup, so the interaction pattern is familiar. A second bitaxe can connect to a first one, receive a block template, mine against it, and earn vouchers for hash rate. That is not a finished product, but it shows why the ESP32 form factor matters: the same cheap board can be a gate, a miner controller, or both.</p>
+<h2 id="why-it-matters-to-tollgate-and-adoption">Why it matters to TollGate and adoption</h2>
+<p>Price changes who can run a gate. A router is already cheap, but an ESP32 board is cheaper, smaller and easier to power from solar or a battery. That matters for community networks, remote sites and events where nobody wants to risk a full router.</p>
+<p>The adoption path is also about familiarity. A captive portal on a tiny device is a smaller ask than asking someone to flash OpenWrt, configure a WAN, and learn a payment wallet. The first version should be a narrow, reliable gate: connect, pay, get access, recover.</p>
+<h2 id="status">Status</h2>
+<p><strong>Prototype.</strong> The portal and throughput test exist. The ecash integration is not delivered, and the software is not a supported product. It is a direction that becomes real through maintenance and hardening, not through another demo.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>The portal works and the 11 Mbps number is real. The rest is work:</p>
+<ul>
+<li>ecash on the captive portal, so someone can pay without installing an app first</li>
+<li>a power path that survives a night, not just a bench session</li>
+<li>an enclosure a non-hacker can assemble</li>
+<li>the bitaxe voucher flow, end to end</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> — the ESP32 implementation.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> — the reference implementation the portal talks to.</li>
+<li><a href="https://github.com/skot/bitaxe"><code>bitaxe</code></a> — the miner side.</li>
+<li>Open an issue with what you want to try. The repo is small enough to read in an evening.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="mint-on-gate.html">Next: Mint on the TollGate →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

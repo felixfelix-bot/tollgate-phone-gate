@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-WAN bonding — TollGate Thoughts</title>
+<meta name="description" content="MPTCP bonding in daily use; the missing pieces are the UI and a bonding server that accepts ecash.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/multiwan-bonding.html">
+<meta property="og:title" content="Multi-WAN bonding">
+<meta property="og:description" content="MPTCP bonding in daily use; the missing pieces are the UI and a bonding server that accepts ecash.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">in use / partial integration</p>
+            <h1>Multi-WAN bonding</h1>
+            <p class="lede">MPTCP bonding in daily use; the missing pieces are the UI and a bonding server that accepts ecash.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>Multi-WAN bonding uses Multipath TCP to split traffic across several uplinks and recombine it at a bonding server. If a router has three one-megabit connections, it can behave like a three-megabit connection, provided the far side has enough capacity to reassemble the paths.</p>
+<p>That is useful for a TollGate operator. Instead of buying one expensive uplink, they can combine several cheap or intermittent ones and sell the aggregate. A marina, a campground, a workshop or a temporary event can offer a better connection than any single line would allow.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>The MPTCP work is not theoretical. I use multi-WAN bonding as my daily driver in production. The router-side work has been merged into the TollGate module at the tip of main; the remaining work is surfacing it in the UI and making the bonding server speak the TollGate protocol.</p>
+<p>Today the bonding server still carries the usual account and identity baggage: a user name, a subscription, or a server you control. The goal is to turn it into a TollGate so that any bonding server can accept ecash and serve any payer. That removes the account layer and makes the operator portable.</p>
+<p>The same server can also be a FIPS exit node, which is useful for mobile gateways and for enforcing per-user access when the device doing the selling cannot run firewall rules.</p>
+<h2 id="why-it-matters-to-tollgate-and-adoption">Why it matters to TollGate and adoption</h2>
+<p>Bonding turns connectivity into something an operator can improve incrementally. They do not need a fibre build; they can add uplinks as demand grows. That is a realistic business case for a small operator: buy capacity in small pieces, combine it, sell access without accounts, and let the protocol settle the difference.</p>
+<p>It also makes the network resilient. If one uplink disappears, the bond can continue on the others rather than dropping the whole gate.</p>
+<h2 id="status">Status</h2>
+<p><strong>In use / partial integration.</strong> The MPTCP plumbing is in daily use and partly merged. The UI and the TollGate-speaking bonding server are still open work. This is a near-term commitment in the application, not a claim that the full product is finished.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>Bonding already runs in production here. What is missing is the product:</p>
+<ul>
+<li>an interface, so bonding is a toggle rather than a config file</li>
+<li>a bonding server that accepts ecash and serves any payer</li>
+<li>FIPS exit behaviour on the same box</li>
+<li>policy for what happens when one path degrades</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/Rits1272">Ritik’s</a> <a href="https://github.com/Rits1272/tg-mptcp-server"><code>tg-mptcp-server</code></a> — the server deployment.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> — the router side; bonding is at the tip of main.</li>
+<li><a href="https://github.com/jmcorgan/fips"><code>fips</code></a> — the exit-node integration.</li>
+<li>If you run MPTCP in production, your failure stories are welcome.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="flrc-udp-custom-boards-bent-pipe.html">Next: FLRC, UDP, custom boards and bent-pipe radios →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

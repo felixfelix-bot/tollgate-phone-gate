@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Corridor length bought per $1,000 a year</title>
+<desc id="d">Grouped bars. For a 3-day pass, $1,000 covers 16,128 km of balloons only, or 1,738 km once base stations are included. For a daily pass, 5,376 or 1,430 km. For continuous coverage, 483 or 387 km.</desc>
+<rect width="700" height="470" fill="#fdfcf9"/>
+<text x="96" y="48" font-size="20" font-weight="700" fill="#14181f">What $1,000 a year buys</text>
+<text x="96" y="70" font-size="12.5" fill="#5b6472">Chain length covered for $1,000, at $110 per flight and a 90-day flight.</text>
+<text x="196" y="138" font-size="12.5" text-anchor="end" fill="#14181f">3-day pass</text>
+<rect x="210" y="104" width="300.0" height="22" rx="3" fill="#1d4ed8" opacity="0.92"/>
+<text x="518.0" y="120" font-size="11" fill="#5b6472">16,128 km · balloons only</text>
+<rect x="210" y="132" width="32.3" height="22" rx="3" fill="#9aa3af" opacity="0.92"/>
+<text x="250.3" y="148" font-size="11" fill="#5b6472">1,738 km · with stations</text>
+<text x="196" y="238" font-size="12.5" text-anchor="end" fill="#14181f">daily pass</text>
+<rect x="210" y="204" width="100.0" height="22" rx="3" fill="#b45309" opacity="0.92"/>
+<text x="318.0" y="220" font-size="11" fill="#5b6472">5,376 km · balloons only</text>
+<rect x="210" y="232" width="26.6" height="22" rx="3" fill="#9aa3af" opacity="0.92"/>
+<text x="244.6" y="248" font-size="11" fill="#5b6472">1,430 km · with stations</text>
+<text x="196" y="338" font-size="12.5" text-anchor="end" fill="#14181f">continuous, 6°</text>
+<rect x="210" y="304" width="9.0" height="22" rx="3" fill="#15803d" opacity="0.92"/>
+<text x="227.0" y="320" font-size="11" fill="#5b6472">483 km · balloons only</text>
+<rect x="210" y="332" width="7.2" height="22" rx="3" fill="#9aa3af" opacity="0.92"/>
+<text x="225.2" y="348" font-size="11" fill="#5b6472">387 km · with stations</text>
+<text x="96" y="424" font-size="11.5" fill="#5b6472">Stations are 150 km apart at $385 capex over five years. Once they are included, the revisit interval barely matters.</text>
+</svg>

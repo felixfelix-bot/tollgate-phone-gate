@@ -1,0 +1,171 @@
+<svg viewBox="0 0 1250 772" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+    <defs>
+      <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#eceef2" stroke-width="0.5"/></pattern>
+      <marker id="b1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#34d399"/></marker>
+      <marker id="b2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a78bfa"/></marker>
+      <marker id="b3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#fb7185"/></marker>
+    </defs>
+    <rect width="1250" height="780" fill="#fdfcf9"/>
+    <rect width="1250" height="780" fill="url(#g)"/>
+
+    <!-- column headers -->
+    <rect x="20" y="20" width="600" height="34" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="34" y="42" font-size="12" fill="#14181f">MODEL A · every customer runs fips2go — a real mesh peer</text>
+    <rect x="630" y="20" width="600" height="34" rx="6" fill="#f5f0ff" stroke="#6d28d9"/>
+    <text x="644" y="42" font-size="12" fill="#14181f">MODEL B · only the seller's phone runs fips — customers carried</text>
+
+    <!-- ================= MODEL A ================= -->
+    <rect x="20" y="66" width="600" height="300" rx="8" fill="#f9fafb" stroke="#c7ced9"/>
+    <!-- customers -->
+    <rect x="36" y="84" width="128" height="72" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="46" y="102" font-size="9" fill="#14181f">Customer 1</text>
+    <text x="46" y="116" font-size="7.5" fill="#0e7490">fips2go native</text>
+    <text x="46" y="128" font-size="7.5" fill="#15803d">own key → own fd…</text>
+    <text x="46" y="142" font-size="7" fill="#475569">inner v4 derives OK</text>
+
+    <rect x="36" y="168" width="128" height="72" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="46" y="186" font-size="9" fill="#14181f">Customer 2</text>
+    <text x="46" y="200" font-size="7.5" fill="#0e7490">fips2go native</text>
+    <text x="46" y="212" font-size="7.5" fill="#15803d">own key → own fd…</text>
+    <text x="46" y="226" font-size="7" fill="#475569">inner v4 derives OK</text>
+
+    <rect x="36" y="252" width="128" height="72" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="46" y="270" font-size="9" fill="#14181f">Customer 3</text>
+    <text x="46" y="284" font-size="7.5" fill="#0e7490">fips2go native</text>
+    <text x="46" y="296" font-size="7.5" fill="#15803d">own key → own fd…</text>
+    <text x="46" y="310" font-size="7" fill="#475569">inner v4 derives OK</text>
+
+    <line x1="168" y1="120" x2="238" y2="150" stroke="#15803d" stroke-width="1.4" marker-end="url(#b1)"/>
+    <line x1="168" y1="204" x2="238" y2="185" stroke="#15803d" stroke-width="1.4" marker-end="url(#b1)"/>
+    <line x1="168" y1="288" x2="238" y2="220" stroke="#15803d" stroke-width="1.4" marker-end="url(#b1)"/>
+
+    <rect x="242" y="120" width="122" height="132" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="252" y="138" font-size="9" fill="#14181f">seller phone</text>
+    <text x="252" y="152" font-size="7.5" fill="#15803d">fips2go</text>
+    <text x="252" y="168" font-size="7.5" fill="#15803d">mesh peer only</text>
+    <text x="252" y="180" font-size="7" fill="#3f6212">no NAT of customer</text>
+    <text x="252" y="192" font-size="7" fill="#3f6212">traffic — peers route</text>
+    <text x="252" y="204" font-size="7" fill="#3f6212">themselves</text>
+    <text x="252" y="224" font-size="7.5" fill="#8a4a06">still sells + seats</text>
+    <text x="252" y="238" font-size="7.5" fill="#8a4a06">accounts via socket</text>
+
+    <line x1="368" y1="186" x2="430" y2="186" stroke="#15803d" stroke-width="1.4" marker-end="url(#b1)"/>
+    <text x="372" y="178" font-size="7" fill="#15803d">mesh</text>
+
+    <rect x="434" y="120" width="164" height="150" rx="6" fill="#fff8ec" stroke="#b45309"/>
+    <text x="444" y="138" font-size="9" fill="#14181f">fips-exitd</text>
+    <text x="444" y="154" font-size="7.5" fill="#7c2d12">sees each peer's OWN</text>
+    <text x="444" y="166" font-size="7.5" fill="#7c2d12">key-derived address</text>
+    <text x="444" y="184" font-size="7.5" fill="#15803d">inner v4 unique w.h.p.</text>
+    <text x="444" y="196" font-size="7.5" fill="#15803d">meter per peer ✓</text>
+    <text x="444" y="214" font-size="7.5" fill="#6f2f0a">NO daemon change</text>
+    <text x="444" y="226" font-size="7.5" fill="#6f2f0a">required</text>
+    <text x="444" y="248" font-size="7" fill="#6f2f0a">put &lt;acct&gt; … &lt;that addr&gt;</text>
+    <text x="444" y="260" font-size="7" fill="#6f2f0a">already works</text>
+
+    <text x="36" y="348" font-size="8" fill="#15803d">Cost: an app on every customer device. Benefit: the exit's model is untouched.</text>
+
+    <!-- ================= MODEL B ================= -->
+    <rect x="630" y="66" width="600" height="300" rx="8" fill="#f9fafb" stroke="#c7ced9"/>
+    <rect x="646" y="84" width="128" height="72" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="656" y="102" font-size="9" fill="#14181f">Customer 1</text>
+    <text x="656" y="116" font-size="7.5" fill="#0e7490">no app, no key</text>
+    <text x="656" y="128" font-size="7.5" fill="#8a4a06">gets fd01:0b00:0000::2</text>
+    <text x="656" y="142" font-size="7" fill="#475569">MAC never a key</text>
+
+    <rect x="646" y="168" width="128" height="72" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="656" y="186" font-size="9" fill="#14181f">Customer 2</text>
+    <text x="656" y="200" font-size="7.5" fill="#0e7490">no app, no key</text>
+    <text x="656" y="212" font-size="7.5" fill="#8a4a06">gets fd01:0b01:0000::2</text>
+    <text x="656" y="226" font-size="7" fill="#475569">MAC never a key</text>
+
+    <rect x="646" y="252" width="128" height="72" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="656" y="270" font-size="9" fill="#14181f">Customer 3</text>
+    <text x="656" y="284" font-size="7.5" fill="#0e7490">no app, no key</text>
+    <text x="656" y="296" font-size="7.5" fill="#8a4a06">gets fd01:0b02:0000::2</text>
+    <text x="656" y="310" font-size="7" fill="#475569">MAC never a key</text>
+
+    <line x1="778" y1="120" x2="848" y2="150" stroke="#6d28d9" stroke-width="1.4" marker-end="url(#b2)"/>
+    <line x1="778" y1="204" x2="848" y2="185" stroke="#6d28d9" stroke-width="1.4" marker-end="url(#b2)"/>
+    <line x1="778" y1="288" x2="848" y2="220" stroke="#6d28d9" stroke-width="1.4" marker-end="url(#b2)"/>
+
+    <rect x="852" y="120" width="122" height="150" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="862" y="138" font-size="9" fill="#14181f">seller phone</text>
+    <text x="862" y="152" font-size="7.5" fill="#15803d">fips2go + gateway</text>
+    <text x="862" y="168" font-size="7.5" fill="#8a4a06">must forward, not NAT</text>
+    <text x="862" y="180" font-size="7" fill="#7c2d12">preserve per-customer</text>
+    <text x="862" y="192" font-size="7" fill="#7c2d12">source addresses</text>
+    <text x="862" y="210" font-size="7.5" fill="#8a4a06">needs tun, no root?</text>
+    <text x="862" y="222" font-size="7" fill="#7c2d12">gateway needs CAP_NET_ADMIN</text>
+    <text x="862" y="240" font-size="7.5" fill="#15803d">sells + seats accounts</text>
+    <text x="862" y="254" font-size="7.5" fill="#15803d">one acct per customer</text>
+
+    <line x1="978" y1="186" x2="1006" y2="186" stroke="#6d28d9" stroke-width="1.4" marker-end="url(#b2)"/>
+
+    <rect x="1010" y="120" width="204" height="150" rx="6" fill="#fff8ec" stroke="#b45309"/>
+    <text x="1020" y="138" font-size="9" fill="#14181f">fips-exitd</text>
+    <text x="1020" y="154" font-size="7.5" fill="#7c2d12">sees POOL addresses</text>
+    <text x="1020" y="172" font-size="7.5" fill="#8a4a06">inner v4 comes from</text>
+    <text x="1020" y="184" font-size="7.5" fill="#8a4a06">bytes 1–3 only</text>
+    <text x="1020" y="202" font-size="7.5" fill="#fb7185">unless bytes 1–3 vary:</text>
+    <text x="1020" y="214" font-size="7.5" fill="#fb7185">identical inner v4</text>
+    <text x="1020" y="232" font-size="7.5" fill="#fb7185">seat 1 v4, rest no4</text>
+    <text x="1020" y="250" font-size="7.5" fill="#6f2f0a">→ DAEMON CHANGE</text>
+    <text x="1020" y="262" font-size="7.5" fill="#6f2f0a">required</text>
+
+    <text x="646" y="348" font-size="8" fill="#6d28d9">Cost: daemon + gateway work, and a tun on a phone. Benefit: no customer installs anything.</text>
+
+    <!-- ================= ARITHMETIC BOX ================= -->
+    <rect x="20" y="386" width="1210" height="252" rx="8" fill="#f9fafb" stroke="#be123c"/>
+    <text x="36" y="408" font-size="11" fill="#fb7185">THE ARITHMETIC · inner_ipv4() reads bytes 1,2,3 — so a sequential pool collides by construction</text>
+
+    <text x="36" y="432" font-size="8.5" fill="#4b5563">bits = (addr[1] &lt;&lt; 16 | addr[2] &lt;&lt; 8 | addr[3]) &amp; 0x3FFFFF   →   inner = 100.64.(bits&gt;&gt;8).(bits&amp;0xFF)</text>
+
+    <text x="36" y="460" font-size="8.5" fill="#525a68">address</text>
+    <text x="250" y="460" font-size="8.5" fill="#525a68">bytes 1,2,3</text>
+    <text x="430" y="460" font-size="8.5" fill="#525a68">inner IPv4</text>
+    <text x="600" y="460" font-size="8.5" fill="#525a68">what the exit seats</text>
+
+    <text x="36" y="482" font-size="8.5" fill="#14181f">fd11:2233:4455:6677:8899:aabb:ccdd:0001</text>
+    <text x="250" y="482" font-size="8.5" fill="#15803d">11, 22, 33</text>
+    <text x="430" y="482" font-size="8.5" fill="#15803d">100.81.34.51</text>
+    <text x="600" y="482" font-size="8.5" fill="#15803d">v4 ✓  (key-derived: random, unique)</text>
+
+    <text x="36" y="504" font-size="8.5" fill="#14181f">fd11:99aa:bb11:2233:4455:6677:8899:aabb</text>
+    <text x="250" y="504" font-size="8.5" fill="#15803d">99, aa, bb</text>
+    <text x="430" y="504" font-size="8.5" fill="#15803d">100.81.153.170</text>
+    <text x="600" y="504" font-size="8.5" fill="#15803d">v4 ✓  (different bytes → different v4)</text>
+
+    <text x="36" y="530" font-size="8.5" fill="#fb7185">fd01:0000:0000::0001   ← pool</text>
+    <text x="250" y="530" font-size="8.5" fill="#fb7185">00, 00, 00</text>
+    <text x="430" y="530" font-size="8.5" fill="#fb7185">100.65.0.0</text>
+    <text x="600" y="530" font-size="8.5" fill="#fb7185">v4 ✓  (first claimant only)</text>
+
+    <text x="36" y="552" font-size="8.5" fill="#fb7185">fd01:0000:0000::0002   ← pool</text>
+    <text x="250" y="552" font-size="8.5" fill="#fb7185">00, 00, 00</text>
+    <text x="430" y="552" font-size="8.5" fill="#fb7185">100.65.0.0</text>
+    <text x="600" y="552" font-size="8.5" fill="#fb7185">NO4 — IPv6 only. Dead for fips2go.</text>
+
+    <text x="36" y="574" font-size="8.5" fill="#fb7185">fd01:0a2b:3c4d::1 vs :3c4e::1  ← pool varying only byte 4</text>
+    <text x="430" y="574" font-size="8.5" fill="#fb7185">100.65.10.43</text>
+    <text x="600" y="574" font-size="8.5" fill="#fb7185">SAME inner — byte 4 is not read</text>
+
+    <text x="36" y="600" font-size="8.5" fill="#4b5563">Fix in the pool, not the exit: vary <tspan fill="#6f2f0a">bytes 1–3</tspan> per customer (a /48 per client does it) — fd01:0a2c:0000::1 → 100.65.10.44.</text>
+    <text x="36" y="618" font-size="8" fill="#475569">22 bits of inner-v4 space = 4,194,304 addresses, which is the whole of 100.64.0.0/10. Also: MAX_MEMBERS = 32, HOLD_DOWN = 300s on recycled inners, and no batch command — a 1000-customer repush after an exit restart is 1000 round-trips.</text>
+
+    <!-- ============ daemon change list ============ -->
+    <rect x="20" y="578" width="1210" height="0" fill="none"/>
+    <rect x="20" y="646" width="600" height="104" rx="8" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="34" y="668" font-size="9.5" fill="#34d399">MODEL A — what fips-exitd needs</text>
+    <text x="34" y="686" font-size="8.5" fill="#334155">Nothing. A peer's address is key-derived, so <tspan fill="#6f2f0a">put &lt;acct&gt; … &lt;their fd…&gt;</tspan> and</text>
+    <text x="34" y="700" font-size="8.5" fill="#334155">the existing meter already do the job. Only the seller's phone needs to speak</text>
+    <text x="34" y="714" font-size="8.5" fill="#334155">the socket — which the gate client in my open PR already does.</text>
+    <text x="34" y="734" font-size="8" fill="#3f6212">Work moves to: getting an app onto customer devices.</text>
+
+    <rect x="630" y="646" width="600" height="104" rx="8" fill="#fdf2f5" stroke="#be123c"/>
+    <text x="644" y="668" font-size="9.5" fill="#fb7185">MODEL B — what fips-exitd needs</text>
+    <text x="644" y="686" font-size="8.5" fill="#9f1239">1. inner-v4 allocation that does not assume random bytes 1–3</text>
+    <text x="644" y="700" font-size="8.5" fill="#9f1239">2. a batch <tspan fill="#6f2f0a">put</tspan>/<tspan fill="#6f2f0a">settle</tspan> for repush and teardown at scale (no command today)</text>
+    <text x="644" y="714" font-size="8.5" fill="#9f1239">3. settle-then-drop, or a readable post-life, so <tspan fill="#6f2f0a">drop</tspan> stops eating usage</text>
+    <text x="644" y="734" font-size="8" fill="#9f1239">Work moves to: forwarding on a phone without root, and the exit's addressing.</text>
+  </svg>

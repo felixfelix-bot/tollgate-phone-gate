@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mint on the TollGate — TollGate Thoughts</title>
+<meta name="description" content="Issuing megabytes on the router, sold for cash, so onboarding needs no wallet — with a voluntary swap to sats later.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/mint-on-gate.html">
+<meta property="og:title" content="Mint on the TollGate">
+<meta property="og:description" content="Issuing megabytes on the router, sold for cash, so onboarding needs no wallet — with a voluntary swap to sats later.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">direction / early prototype</p>
+            <h1>Mint on the TollGate</h1>
+            <p class="lede">Issuing megabytes on the router, sold for cash, so onboarding needs no wallet — with a voluntary swap to sats later.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>A mint on the TollGate means running a Cashu mint on the router and issuing credits in megabytes or minutes of access. The operator sells them for cash at the counter.</p>
+<p>The buyer does not need a wallet, an app, an exchange account, or any understanding of Bitcoin. They hand over money and get a voucher that buys transit.</p>
+<h2 id="why-it-matters-the-funnel">Why it matters: the funnel</h2>
+<p>Buying internet with ecash today means a chain of steps: open an account at a KYC exchange, buy bitcoin, move it to Lightning, install a Cashu wallet, receive ecash, then find a gate that accepts it. Every step loses people. The last one loses almost everyone, because it assumes all the earlier ones succeeded.</p>
+<p>A mint on the router collapses the whole path into one step. The operator is the mint and the merchant. Cash in, megabytes out. Nobody has to be taught anything at the point of sale.</p>
+<p>That is the adoption argument. It is not about fungibility. It is about how many things a person must learn before their first working connection.</p>
+<h2 id="the-way-out-is-voluntary">The way out is voluntary</h2>
+<p>The vouchers are not a dead end, and that is what makes the onboarding argument safe.</p>
+<p><a href="https://github.com/brenorb/granola">Granola</a> is a cross-mint atomic swap layer over Cashu: two parties swap tokens from different mints, coordinated over Nostr, with the same hash locking both legs so neither side can walk away with both. A holder who later wants sats instead of megabytes can swap with someone who wants access. The operator never becomes a custodian of Bitcoin, and nobody has to explain mints at the counter.</p>
+<p>Granola is a testnet proof of concept today. This is a design direction, not a shipped settlement path.</p>
+<h2 id="what-it-is-not">What it is not</h2>
+<p>Not a bank and not a general-purpose mint. The operator holds no customer bitcoin. The float is bounded by prepaid access the operator already sells, and the voucher is a claim on that access rather than a claim on sats.</p>
+<h2 id="status">Status</h2>
+<p><strong>Direction / early prototype.</strong> The surrounding payment and gateway pieces exist. An on-router mint with a clean operator and user experience is not delivered.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<ul>
+<li>mint state that survives a power cut and an upgrade</li>
+<li>an operator flow a non-technical person can finish, including cash handling</li>
+<li>a bounded float, with clear terms for outstanding vouchers</li>
+<li>the swap path once Granola leaves testnet</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> — the gate.</li>
+<li><a href="https://github.com/cashubtc/cdk"><code>cashubtc/cdk</code></a> — the mint library.</li>
+<li><a href="https://github.com/Rits1272">Ritik’s</a> <a href="https://github.com/Rits1272/tg-mint-orchestrator"><code>tg-mint-orchestrator</code></a> — per-operator mint deployment.</li>
+<li><a href="https://github.com/brenorb/granola"><code>granola</code></a> — cross-mint swaps, testnet.</li>
+<li>If you have run a mint, the failure modes are the interesting part.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="multiwan-bonding.html">Next: Multi-WAN bonding →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

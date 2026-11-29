@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Cycle timing breakdown</title>
+<desc id="d">Stacked bar of a full reinstall cycle: acquire 6 seconds, flash 95 seconds, setup 19 seconds, test 10 seconds, about 2 minutes 10 seconds in total.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7931a"/></marker><marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="760" height="330" fill="#fdfcf9"/>
+<text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">Where the 2 minutes 10 seconds go</text>
+<text x="36" y="71" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">A full reinstall cycle on the COVR rig, measured three times.</text>
+<rect x="36.0" y="120" width="31.8" height="48" fill="#f7931a" opacity="0.92"/>
+<rect x="67.8" y="120" width="502.8" height="48" fill="#6d28d9" opacity="0.92"/>
+<text x="319.13846153846157" y="149" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">95</text>
+<rect x="570.5" y="120" width="100.6" height="48" fill="#3b0764" opacity="0.92"/>
+<text x="620.8" y="149" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">19</text>
+<rect x="671.1" y="120" width="52.9" height="48" fill="#15803d" opacity="0.92"/>
+<text x="697.5384615384615" y="149" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="36" y="120" width="688" height="48" fill="none" stroke="#14181f" stroke-width="1"/>
+<rect x="36" y="199" width="13" height="13" rx="2" fill="#f7931a"/>
+<text x="58" y="210" font-size="12" font-weight="400" text-anchor="start" fill="#14181f">acquire</text>
+<text x="176" y="210" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">6 s</text>
+<rect x="36" y="227" width="13" height="13" rx="2" fill="#6d28d9"/>
+<text x="58" y="238" font-size="12" font-weight="400" text-anchor="start" fill="#14181f">flash</text>
+<text x="176" y="238" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">95 s</text>
+<rect x="36" y="255" width="13" height="13" rx="2" fill="#3b0764"/>
+<text x="58" y="266" font-size="12" font-weight="400" text-anchor="start" fill="#14181f">setup</text>
+<text x="176" y="266" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">19 s</text>
+<rect x="36" y="283" width="13" height="13" rx="2" fill="#15803d"/>
+<text x="58" y="294" font-size="12" font-weight="400" text-anchor="start" fill="#14181f">test</text>
+<text x="176" y="294" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">10 s</text>
+<text x="36" y="316" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">The slow part is the reinstall, not the assertions. The whole cycle is still faster than a person doing it once.</text>
+</svg>

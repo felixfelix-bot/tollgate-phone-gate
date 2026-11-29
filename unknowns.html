@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we still don&#x27;t know — TollGate Thoughts</title>
+<meta name="description" content="The assumptions behind the balloon numbers, ranked by what resolving each would change.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/unknowns.html">
+<meta property="og:title" content="What we still don&#x27;t know">
+<meta property="og:description" content="The assumptions behind the balloon numbers, ranked by what resolving each would change.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">model</p>
+            <h1>What we still don&#x27;t know</h1>
+            <p class="lede">The assumptions behind the balloon numbers, ranked by what resolving each would change.</p>
+            <p>Every cost or capability claim in these notes is arithmetic on assumptions. This page lists the assumptions, what each one moves, and the experiment that would settle it.</p>
+<p>It is published because a list of unknowns is more useful shared: if one of these is your kind of problem, the experiment is already described.</p>
+<h2 id="how-to-read-this">How to read this</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Moves</strong></td>
+<td>the term in the model the unknown changes</td>
+</tr>
+<tr class="even">
+<td><strong>Current</strong></td>
+<td>the number used today, and where it came from</td>
+</tr>
+<tr class="odd">
+<td><strong>Sensitivity</strong></td>
+<td>how much the answer moves if the unknown is wrong by a plausible amount</td>
+</tr>
+<tr class="even">
+<td><strong>Resolve by</strong></td>
+<td>desk research, bench, ground range, flight, or pilot</td>
+</tr>
+<tr class="odd">
+<td><strong>Tier</strong></td>
+<td>0–4, cheapest first</td>
+</tr>
+</tbody>
+</table>
+<p>Ranking is by <code>impact = sensitivity × uncertainty</code>, with binary go/no-go items promoted. A 4× cost swing on an unmeasured number outranks a 5% refinement of a measured one.</p>
+<h2 id="ranked-what-to-resolve-first">Ranked: what to resolve first</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>ID</th>
+<th>Unknown</th>
+<th>Sensitivity</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>U9</td>
+<td><strong>Flight duration distribution</strong></td>
+<td>30→90 days is 3×; 90→365 is 4×</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>U8</td>
+<td><strong>Regulatory duty cycle and EIRP</strong> (433 / 868 / 2.4)</td>
+<td>1% duty cycle turns 2.6 Mbps into 26 kbps</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>U1</td>
+<td><strong>Throughput and link closure at range</strong></td>
+<td>2.6 Mbps → 650 kbps is 4× capacity</td>
+<td>1–2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>U11</td>
+<td><strong>Contact window duration and frequency</strong></td>
+<td>30 min instead of 3 h is 6× less data per pass</td>
+<td>0–3</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>U25</td>
+<td><strong>Willingness to pay and utilisation</strong></td>
+<td>No baseline; decides viability</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>U20</td>
+<td><strong>Base station BOM</strong></td>
+<td>55% of a corridor bill; ±2× is ±27% total</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>U16</td>
+<td><strong>MPTCP aggregation over balloon-like paths</strong></td>
+<td><code>k</code> balloons may not give <code>k×</code></td>
+<td>1–3</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>U21</td>
+<td><strong>Unit cost at volume</strong></td>
+<td>$110 → $74 is 33%</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>U18</td>
+<td><strong>Offline settlement across real gaps</strong></td>
+<td>Correctness, not cost</td>
+<td>1–3</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>U13</td>
+<td><strong>Recovery rate and launch labour</strong></td>
+<td>±20% of cost per flight</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-register">The register</h2>
+<h3 id="a.-physical-and-radio">A. Physical and radio</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td>Throughput as a function of range and SNR</td>
+<td>capacity per balloon</td>
+<td>2.6 Mbps, bench only</td>
+<td>attenuation sweep, then hilltop</td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td>Link-budget constant K (EIRP + gains − losses)</td>
+<td>maximum range</td>
+<td>assumed K = 40 dB at 868 MHz</td>
+<td>1–50 km LOS calibration</td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td>Ground-station gain at 0–6° elevation</td>
+<td>K at long range</td>
+<td>10–15 dBi assumed for a 433 Yagi</td>
+<td>datasheet + hilltop pattern check</td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td>Terrain and clutter loss at 1–3° over 100–400 km</td>
+<td>effective horizon</td>
+<td>none modelled</td>
+<td>hilltop over water vs land</td>
+</tr>
+<tr class="odd">
+<td>U5</td>
+<td>Balloon antenna pattern, orientation, polarisation</td>
+<td>link margin variance</td>
+<td>0–2.15 dBi, unspecified part</td>
+<td>flight telemetry</td>
+</tr>
+<tr class="even">
+<td>U6</td>
+<td>Doppler and frequency offset at FLRC rates</td>
+<td>packet error rate</td>
+<td>not modelled</td>
+<td>bench emulation, then long link</td>
+</tr>
+<tr class="odd">
+<td>U7</td>
+<td>Noise floor at altitude and at the site</td>
+<td>usable rate</td>
+<td>not measured</td>
+<td>site survey + flight logging</td>
+</tr>
+<tr class="even">
+<td>U8</td>
+<td>Duty cycle and permitted EIRP</td>
+<td>effective capacity</td>
+<td>1% at 863–870 assumed, unverified</td>
+<td>ERC 70-03 Annex 1, then measurement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b.-balloon-operations">B. Balloon operations</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U9</td>
+<td>Flight duration distribution</td>
+<td>annual cost (×3–12)</td>
+<td>90 days nominal</td>
+<td>SondeHub / APRS flight logs</td>
+</tr>
+<tr class="even">
+<td>U10</td>
+<td>Drift speed and altitude stability</td>
+<td>contact window</td>
+<td>100 km/h assumed</td>
+<td>same logs</td>
+</tr>
+<tr class="odd">
+<td>U11</td>
+<td>Contact window length and frequency at a fixed site</td>
+<td>data per pass, revisit</td>
+<td>3 h per pass assumed</td>
+<td>logs + one flight</td>
+</tr>
+<tr class="even">
+<td>U12</td>
+<td>Achievable launch rate and labour per flight</td>
+<td>replacement cost</td>
+<td>30 min labour assumed</td>
+<td>10 flights, timed</td>
+</tr>
+<tr class="odd">
+<td>U13</td>
+<td>Tracker recovery rate</td>
+<td>cost per flight (~20%)</td>
+<td>30% assumed</td>
+<td>10 flights</td>
+</tr>
+<tr class="even">
+<td>U14</td>
+<td>Night power budget and thermal survival</td>
+<td>flight duration</td>
+<td>bench only</td>
+<td>chamber + flight</td>
+</tr>
+<tr class="odd">
+<td>U15</td>
+<td>Failure-mode distribution (pop, GPS, power, firmware)</td>
+<td>duration and ops cost</td>
+<td>unknown</td>
+<td>flight logs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c.-network-and-protocol">C. Network and protocol</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U16</td>
+<td>MPTCP aggregation over intermittent, high-RTT, lossy paths</td>
+<td>whether <code>k</code> balloons give <code>k×</code></td>
+<td>assumed yes</td>
+<td><code>netem</code>, then flight</td>
+</tr>
+<tr class="even">
+<td>U17</td>
+<td>FIPS behaviour at long RTT and loss (rekey, timeouts, convergence)</td>
+<td>usability</td>
+<td>lab-local only</td>
+<td>emulation + field</td>
+</tr>
+<tr class="odd">
+<td>U18</td>
+<td>Offline settlement correctness across real gaps</td>
+<td>payment correctness</td>
+<td>host-tested with forced gaps</td>
+<td>radio loop with gaps</td>
+</tr>
+<tr class="even">
+<td>U19</td>
+<td>Handover between balloons and path selection</td>
+<td>session continuity</td>
+<td>not designed</td>
+<td>lab with two nodes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d.-cost-and-supply">D. Cost and supply</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U20</td>
+<td>Base station BOM</td>
+<td>55% of corridor cost</td>
+<td>€200–500, provisional</td>
+<td>quotes against the frozen design</td>
+</tr>
+<tr class="even">
+<td>U21</td>
+<td>Unit cost at volume</td>
+<td>33%</td>
+<td>$110 small batch; $74 modelled at 260k/yr</td>
+<td>supplier quotes at 100 / 1,000</td>
+</tr>
+<tr class="odd">
+<td>U22</td>
+<td>Site costs: mast, power, backhaul, permits</td>
+<td>excluded line</td>
+<td>excluded</td>
+<td>one real site quote</td>
+</tr>
+<tr class="even">
+<td>U23</td>
+<td>Helium price and supply at scale</td>
+<td>29% of flight cost</td>
+<td>€28 per flight</td>
+<td>supplier quotes</td>
+</tr>
+<tr class="odd">
+<td>U24</td>
+<td>Operations labour per flight</td>
+<td>~15% of flight cost</td>
+<td>€15 assumed</td>
+<td>10 flights, timed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e.-demand-and-economics">E. Demand and economics</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U25</td>
+<td>Willingness to pay per device or per byte</td>
+<td>revenue</td>
+<td>unknown</td>
+<td>pilot, interviews</td>
+</tr>
+<tr class="even">
+<td>U26</td>
+<td>Utilisation: users per link</td>
+<td>cost per user</td>
+<td>50–500 assumed in examples</td>
+<td>pilot</td>
+</tr>
+<tr class="odd">
+<td>U27</td>
+<td>Miner demand at remote sites and the cost of alternatives</td>
+<td>the miner case</td>
+<td>break-even modelled at 3–19 PH/s</td>
+<td>3–5 operator interviews</td>
+</tr>
+<tr class="even">
+<td>U28</td>
+<td>Revenue split among hops</td>
+<td>operator incentive</td>
+<td>not decided</td>
+<td>design + pilot</td>
+</tr>
+</tbody>
+</table>
+<h3 id="f.-comparison-inputs">F. Comparison inputs</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U29</td>
+<td>Starlink per-beam capacity and density</td>
+<td>the comparison chart</td>
+<td>0.02–0.2 Mbps/km², a range</td>
+<td>FCC filings, public measurements</td>
+</tr>
+<tr class="even">
+<td>U30</td>
+<td>Fibre and WISP cost-per-km² basis</td>
+<td>the comparison chart</td>
+<td>national averages</td>
+<td>national statistics</td>
+</tr>
+</tbody>
+</table>
+<h3 id="g.-mint-on-the-router">G. Mint on the router</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Unknown</th>
+<th>Moves</th>
+<th>Current</th>
+<th>Resolve by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U31</td>
+<td>Mint durability across power loss and upgrade</td>
+<td>whether cash sales are safe</td>
+<td>not implemented</td>
+<td>one router mint, power-cut and upgrade tests</td>
+</tr>
+<tr class="even">
+<td>U32</td>
+<td>Bounded float and voucher terms</td>
+<td>how much cash can be taken before the operator is a custodian</td>
+<td>no policy</td>
+<td>design + one pilot</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sensitivity-notes">Sensitivity notes</h2>
+<p>The model is <code>annual cost = fleet × (365 ÷ duration) × cost per flight</code>, plus stations.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lever</th>
+<th>Change</th>
+<th>Effect on annual cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Flight duration</td>
+<td>30 → 90 days</td>
+<td>÷3</td>
+</tr>
+<tr class="even">
+<td>Flight duration</td>
+<td>90 → 365 days</td>
+<td>÷4</td>
+</tr>
+<tr class="odd">
+<td>Footprint radius</td>
+<td>6° (108 km) → 3° (189 km)</td>
+<td>footprint ×3, fleet ÷3</td>
+</tr>
+<tr class="even">
+<td>Revisit interval</td>
+<td>3 days → daily</td>
+<td>fleet ×3</td>
+</tr>
+<tr class="odd">
+<td>Base station</td>
+<td>€200–500 → 2×</td>
+<td>+27% on a 1,000 km chain</td>
+</tr>
+<tr class="even">
+<td>Unit cost</td>
+<td>$110 → $74</td>
+<td>−33%</td>
+</tr>
+<tr class="odd">
+<td>Duty cycle</td>
+<td>1% at 868 MHz</td>
+<td>2.6 Mbps → 26 kbps effective</td>
+</tr>
+<tr class="even">
+<td>Throughput at range</td>
+<td>2.6 → 0.65 Mbps</td>
+<td>capacity ÷4, cost per Mbps ×4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="experiment-plan">Experiment plan</h2>
+<h3 id="tier-0-desk-research-days-no-hardware">Tier 0 — desk research, days, no hardware</h3>
+<ul>
+<li>Read ERC Recommendation 70-03 Annex 1 for 433 MHz, 868 MHz and 2.4 GHz: duty cycle, EIRP, LBT/AFA conditions. <strong>Closes U8 or bounds it.</strong></li>
+<li>Mine public pico-balloon flight logs (SondeHub, APRS) for duration, drift speed and altitude distributions. <strong>May close U9 and U10 without flying.</strong></li>
+<li>Get quotes for the frozen base-station BOM, for 100 and 1,000 flight units, and for helium. <strong>Bounds U20, U21, U23.</strong></li>
+<li>Collect public Starlink capacity figures. <strong>Bounds U29.</strong></li>
+</ul>
+<h3 id="tier-1-bench-days">Tier 1 — bench, days</h3>
+<ul>
+<li>Conducted attenuation sweep: throughput against SNR, per FLRC mode. <strong>Bounds U1.</strong></li>
+<li><code>netem</code> MPTCP: 300 ms RTT, 30% loss, intermittent paths. <strong>Answers U16 for emulated conditions.</strong></li>
+<li>FIPS over the same links, including rekey and route convergence. <strong>Bounds U17.</strong></li>
+</ul>
+<h3 id="tier-2-ground-range-weeks">Tier 2 — ground range, weeks</h3>
+<ul>
+<li>Two stations at 1–50 km, clear line of sight: calibrate K, measure throughput against distance. <strong>Bounds U2 and U1.</strong></li>
+<li>Hilltop or mast at 50–150 km, low elevation, over water and over land. <strong>Bounds U3 and U4</strong>, which is most of the 300 km claim, without a flight.</li>
+</ul>
+<h3 id="tier-3-flight-months">Tier 3 — flight, months</h3>
+<ul>
+<li>One instrumented flight: contact windows, throughput at altitude, power and thermal. <strong>Bounds U5, U11, U14, U15.</strong></li>
+<li>Ten flights: duration distribution, recovery rate, labour. <strong>Closes U9, U12, U13</strong> if the community logs have not already.</li>
+</ul>
+<h3 id="tier-4-pilot-months">Tier 4 — pilot, months</h3>
+<ul>
+<li>One paid deployment, ideally a miner or a village: willingness to pay, utilisation, revenue split. <strong>Bounds U25, U26, U27, U28.</strong></li>
+</ul>
+<h2 id="what-would-change-the-conclusion">What would change the conclusion</h2>
+<ul>
+<li><strong>Median flight duration under 45 days</strong> — annual cost more than doubles; the courier stops being hobby-priced.</li>
+<li><strong>1% duty cycle at 868 MHz</strong> — sub-GHz data becomes impractical, the design moves to 2.4 GHz, and the usable range roughly halves.</li>
+<li><strong>Throughput below 650 kbps at 300 km</strong> — capacity per balloon falls 4×, and every density and cost-per-Mbps figure moves with it.</li>
+<li><strong>MPTCP does not aggregate over intermittent paths</strong> — the bonding argument collapses, and with it the “buy density with more balloons” answer.</li>
+<li><strong>Willingness to pay below roughly $50 per device-year</strong> — the courier needs a large user base per link to cover its stations.</li>
+</ul>
+<h2 id="already-flagged-in-balloon-fresh">Already flagged in <code>balloon-fresh</code></h2>
+<p>The repo already tags claims <code>SOURCED</code>, <code>COMPUTED</code> or <code>TODO(unverified)</code>. These are the entries that land in this register:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Flag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docs/LINK-BUDGET-LICENCE-EXEMPT.md</code></td>
+<td>exact 2.4 GHz duty-cycle / LBT / AFA condition for wideband data — <code>TODO(unverified)</code></td>
+</tr>
+<tr class="even">
+<td><code>docs/LINK-BUDGET-LICENCE-EXEMPT.md</code></td>
+<td>exact SRD duty-cycle ceiling in ERC 70-03 Annex 1 — <code>TODO(unverified)</code></td>
+</tr>
+<tr class="odd">
+<td><code>docs/LINK-BUDGET-LICENCE-EXEMPT.md</code></td>
+<td>balloon 433 MHz antenna gain, unspecified part — <code>TODO(unverified)</code></td>
+</tr>
+<tr class="even">
+<td><code>docs/2G4-LINK-BUDGET-ANALYSIS.md</code></td>
+<td>EU duty cycle 1% at 863–870 MHz versus none in most sub-bands</td>
+</tr>
+<tr class="odd">
+<td><code>docs/RANGE-TEST-PLAN.md</code></td>
+<td>range tests planned outside EU SRD; legality is the operator’s call</td>
+</tr>
+<tr class="even">
+<td><code>docs/POWER-BUDGET-V9-D2BE.md</code></td>
+<td>power budget valid only while firmware enforces the TDM duty-cycle assumptions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-help">How to help</h2>
+<ul>
+<li><strong>Desk research</strong> — reading a standard, mining public flight logs, collecting quotes. No hardware.</li>
+<li><strong>Bench</strong> — attenuation sweeps, <code>netem</code>, FIPS under latency and loss.</li>
+<li><strong>RF and hilltop</strong> — the range campaign, the highest-value experiment here.</li>
+<li><strong>Flight operations</strong> — launch, tracking and recovery.</li>
+<li><strong>A customer</strong> — one paid deployment, for the willingness-to-pay question no experiment can answer.</li>
+</ul>
+<p>This page is updated as experiments land. An entry is only marked resolved with a measurement or a cited source.</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

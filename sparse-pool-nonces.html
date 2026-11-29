@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparsePool, nonces and Bitcoin synergies — TollGate Thoughts</title>
+<meta name="description" content="A nonce is a bearer instrument; a miner needs very little data to produce useful work and pay for connectivity.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/sparse-pool-nonces.html">
+<meta property="og:title" content="SparsePool, nonces and Bitcoin synergies">
+<meta property="og:description" content="A nonce is a bearer instrument; a miner needs very little data to produce useful work and pay for connectivity.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">external prototype</p>
+            <h1>SparsePool, nonces and Bitcoin synergies</h1>
+            <p class="lede">A nonce is a bearer instrument; a miner needs very little data to produce useful work and pay for connectivity.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>SparsePool starts from a simple observation: a Bitcoin nonce is a bearer instrument. If I produce a valid nonce and give it to a pool, the pool can pay me for it. The miner does not need an account at the pool, a Lightning channel, or a local bank. It needs enough information to produce useful work.</p>
+<p>The minimum is small. Given the latest block hash, a miner can build its own template with no transactions and mine against it. That template is not the most profitable one, but the work is real and can be monetised. SparsePool explores how little connectivity a miner needs to turn electricity into a payment for access.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>SparsePool was built by <strong>Amperstrand (DNS4SATs)</strong>, a TollGate contributor. It is an external project, not a TollGate feature. The prototype shows the shape of the idea: a miner can be useful with a block hash and a local template, rather than a full node connection or a continuous pool session.</p>
+<p>The same idea connects to ehash and to the balloon work. ehash turns hash rate into vouchers that can be spent on connectivity. A balloon can carry the latest block hash and receive nonces across a long distance. Both rely on the same property: the data a miner needs is tiny, and the value per byte is high.</p>
+<h2 id="why-it-matters-to-tollgate-and-bitcoin">Why it matters to TollGate and Bitcoin</h2>
+<p>For TollGate, this is a path to paying for connectivity with something other than existing ecash. A person with a miner and electricity can participate without first learning about mints and wallets. That lowers the onboarding barrier in exactly the places where a normal payment rail is hardest.</p>
+<p>For Bitcoin, it decentralises the point of entry. Miners can produce useful work with less infrastructure, and the pool does not need to be the only party that knows the template. It also makes stranded energy and intermittent connectivity more useful, because the miner can work offline and settle later.</p>
+<h2 id="status">Status</h2>
+<p><strong>External prototype.</strong> SparsePool is a real community project and a real research direction. It is not a shipped TollGate feature, and it is not part of the TollGate roadmap.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>SparsePool is Amperstrand’s project, and it is early:</p>
+<ul>
+<li>a public write-up, so the idea is checkable rather than described</li>
+<li>accounting that turns nonces into a spendable balance without a pool account</li>
+<li>a real long-range link carrying a block hash</li>
+<li>a miner that can start from a cached header and settle when the link returns</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/Amperstrand">Amperstrand (DNS4SATs)</a> — SparsePool. This is his work, not mine; ask him where help is useful.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate"><code>tollgate</code></a> — the protocol the payment side would use.</li>
+<li><a href="https://github.com/skot/bitaxe"><code>bitaxe</code></a> — the hardware this would run on.</li>
+<li>If you run a pool or a miner, a critique of the accounting is as useful as code.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="balloons-bitcoin.html">Next: Balloons and Bitcoin →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

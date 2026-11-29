@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Annual cost of covering a corridor</title>
+<desc id="d">Log-log line chart. A 1,000 km chain with a 3-day pass costs about $450 a year for one balloon. A 40,000 km chain with a 3-day pass costs $2,700 for six balloons, $7,500 with a daily pass, and $83,000 continuously.</desc>
+<rect width="700" height="500" fill="#fdfcf9"/>
+<text x="96" y="44" font-size="20" font-weight="700" fill="#14181f">Corridors are cheap</text>
+<text x="96" y="66" font-size="12.5" fill="#5b6472">Annual balloon cost for a daisy chain, by chain length.</text>
+<line x1="96" y1="400.0" x2="662" y2="400.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="404.0" font-size="11" text-anchor="end" fill="#5b6472">$100</text>
+<line x1="96" y1="300.0" x2="662" y2="300.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="304.0" font-size="11" text-anchor="end" fill="#5b6472">$1k</text>
+<line x1="96" y1="200.0" x2="662" y2="200.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="204.0" font-size="11" text-anchor="end" fill="#5b6472">$10k</text>
+<line x1="96" y1="100.0" x2="662" y2="100.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="104.0" font-size="11" text-anchor="end" fill="#5b6472">$100k</text>
+<line x1="96.0" y1="100" x2="96.0" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="96.0" y="420" font-size="11" text-anchor="middle" fill="#5b6472">10</text>
+<line x1="253.13230800227015" y1="100" x2="253.13230800227015" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="253.13230800227015" y="420" font-size="11" text-anchor="middle" fill="#5b6472">100</text>
+<line x1="410.2646160045403" y1="100" x2="410.2646160045403" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="410.2646160045403" y="420" font-size="11" text-anchor="middle" fill="#5b6472">1k</text>
+<line x1="567.3969240068104" y1="100" x2="567.3969240068104" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567.3969240068104" y="420" font-size="11" text-anchor="middle" fill="#5b6472">10k</text>
+<rect x="96" y="100" width="566" height="300" fill="none" stroke="#b8c0cc" stroke-width="1.2"/>
+<path d="M96.0,335.1L105.6,335.1L115.2,335.1L124.8,335.1L134.4,335.1L144.0,335.1L153.6,335.1L163.2,335.1L172.7,335.1L182.3,335.1L191.9,335.1L201.5,335.1L211.1,335.1L220.7,335.1L230.3,335.1L239.9,335.1L249.5,335.1L259.1,335.1L268.7,335.1L278.3,335.1L287.9,335.1L297.5,335.1L307.1,335.1L316.6,335.1L326.2,335.1L335.8,335.1L345.4,335.1L355.0,335.1L364.6,335.1L374.2,335.1L383.8,335.1L393.4,335.1L403.0,335.1L412.6,335.1L422.2,335.1L431.8,335.1L441.4,335.1L450.9,335.1L460.5,335.1L470.1,335.1L479.7,335.1L489.3,335.1L498.9,335.1L508.5,335.1L518.1,335.1L527.7,335.1L537.3,335.1L546.9,333.8L556.5,327.7L566.1,321.6L575.7,315.5L585.3,309.4L594.8,303.3L604.4,297.2L614.0,291.1L623.6,285.0L633.2,278.9L642.8,272.8L652.4,266.7L662.0,260.6" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M96.0,335.1L105.6,335.1L115.2,335.1L124.8,335.1L134.4,335.1L144.0,335.1L153.6,335.1L163.2,335.1L172.7,335.1L182.3,335.1L191.9,335.1L201.5,335.1L211.1,335.1L220.7,335.1L230.3,335.1L239.9,335.1L249.5,335.1L259.1,335.1L268.7,335.1L278.3,335.1L287.9,335.1L297.5,335.1L307.1,335.1L316.6,335.1L326.2,335.1L335.8,335.1L345.4,335.1L355.0,335.1L364.6,335.1L374.2,335.1L383.8,335.1L393.4,335.1L403.0,335.1L412.6,335.1L422.2,335.1L431.8,335.1L441.4,335.1L450.9,335.1L460.5,335.1L470.1,335.0L479.7,328.9L489.3,322.8L498.9,316.7L508.5,310.6L518.1,304.4L527.7,298.3L537.3,292.2L546.9,286.1L556.5,280.0L566.1,273.9L575.7,267.8L585.3,261.7L594.8,255.6L604.4,249.5L614.0,243.4L623.6,237.3L633.2,231.2L642.8,225.1L652.4,219.0L662.0,212.9" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M96.0,335.1L105.6,335.1L115.2,335.1L124.8,335.1L134.4,335.1L144.0,335.1L153.6,335.1L163.2,335.1L172.7,335.1L182.3,335.1L191.9,335.1L201.5,335.1L211.1,335.1L220.7,335.1L230.3,335.1L239.9,335.1L249.5,335.1L259.1,335.1L268.7,335.1L278.3,335.1L287.9,335.1L297.5,335.1L307.1,334.1L316.6,328.0L326.2,321.9L335.8,315.8L345.4,309.6L355.0,303.5L364.6,297.4L374.2,291.3L383.8,285.2L393.4,279.1L403.0,273.0L412.6,266.9L422.2,260.8L431.8,254.7L441.4,248.6L450.9,242.5L460.5,236.4L470.1,230.3L479.7,224.2L489.3,218.1L498.9,212.0L508.5,205.9L518.1,199.8L527.7,193.6L537.3,187.5L546.9,181.4L556.5,175.3L566.1,169.2L575.7,163.1L585.3,157.0L594.8,150.9L604.4,144.8L614.0,138.7L623.6,132.6L633.2,126.5L642.8,120.4L652.4,114.3L662.0,108.2" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="112" y1="132" x2="132" y2="132" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="139" y="136" font-size="11.5" fill="#14181f">3-day pass</text>
+<line x1="112" y1="150" x2="132" y2="150" stroke="#b45309" stroke-width="2.6"/>
+<text x="139" y="154" font-size="11.5" fill="#14181f">daily pass</text>
+<line x1="112" y1="168" x2="132" y2="168" stroke="#15803d" stroke-width="2.6"/>
+<text x="139" y="172" font-size="11.5" fill="#14181f">continuous, 6° elevation</text>
+<circle cx="410.3" cy="335.1" r="4" fill="#1d4ed8"/>
+<text x="420.2646160045403" y="359.0556959824625" font-size="11.5" text-anchor="start" fill="#14181f">1,000 km · 1 balloon · $450</text>
+<text x="420.2646160045403" y="379.0556959824625" font-size="11.5" fill="#5b6472">with base stations: about $1,000</text>
+<circle cx="662.0" cy="260.6" r="4" fill="#1d4ed8"/>
+<circle cx="662.0" cy="212.9" r="4" fill="#b45309"/>
+<circle cx="662.0" cy="108.2" r="4" fill="#15803d"/>
+<text x="379.0" y="448" font-size="12" text-anchor="middle" fill="#14181f">chain length (km)</text>
+<text x="34" y="250.0" font-size="12" text-anchor="middle" fill="#14181f" transform="rotate(-90 34 250.0)">annual cost (USD)</text>
+<text x="96" y="484" font-size="11" fill="#5b6472">100 km/h ground track · $110 per flight · 90-day flight. One balloon is the floor.</text>
+</svg>

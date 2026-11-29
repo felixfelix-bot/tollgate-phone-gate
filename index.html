@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thoughts — TollGate Thoughts</title>
+<meta name="description" content="How TollGate is developing, where each piece stands, and where to start if you want to help.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/">
+<meta property="og:title" content="Thoughts">
+<meta property="og:description" content="How TollGate is developing, where each piece stands, and where to start if you want to help.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            
+            <h1>Thoughts</h1>
+            <p class="lede">How TollGate is developing, where each piece stands, and where to start if you want to help.</p>
+            <p>TollGate lets a network connection be sold for small frequent payments: no account, no subscription, no identity check, no telemetry. A gate meters what it forwards, and the person using the network pays the person providing it.</p>
+<p>The hard part is not the idea. It is keeping installed gates working and making them easy enough that someone who is not me will run one. These notes are the wider programme that maintenance makes possible, and the honest state of each piece.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>Thirteen notes, six themes. <strong>Access and payment</strong> covers how a gate sells: a mint on the router, bonding several uplinks, and getting the software into the OpenWrt feed. <strong>Transport</strong> covers where the link goes: FIPS identities instead of allocated addresses, research into metering the transport itself, and radios that reach further than Wi-Fi.</p>
+<p><strong>Balloons</strong> is the strangest branch and the most worked-out: pico balloons as a paid bent pipe, what a fleet costs, and what that buys compared with fibre or Starlink. <strong>Hardware</strong> covers the cheap end, an ESP32 gate and the bitaxe miner that already runs one. <strong>Bitcoin</strong> is the synergy that makes the economics work: nonces are tiny and valuable, so a link does not have to be fast to be worth paying for. <strong>Build and test</strong> is the machinery underneath all of it: four test venues, a bench with serial consoles, and a two-minute cycle that runs before a person looks at anything.</p>
+<p>Each note ends with what is still open and which repository to look at. If one of them sounds like your kind of problem, that is the point of publishing them.</p>
+<h2 id="where-to-start">Where to start</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you work in</th>
+<th>Start here</th>
+<th>What you would touch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Go</td>
+<td><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a></td>
+<td>the reference gate, portal and admin board</td>
+</tr>
+<tr class="even">
+<td>Rust</td>
+<td><a href="https://github.com/OpenTollGate/tollgate-module-basic-rust"><code>tollgate-module-basic-rust</code></a>, <a href="https://github.com/OpenTollGate/tollgate-rs"><code>tollgate-rs</code></a></td>
+<td>ports, FIPS integration</td>
+</tr>
+<tr class="odd">
+<td>Embedded and RF</td>
+<td><a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a>, <a href="https://github.com/felixfelix-bot/balloon-fresh"><code>balloon-fresh</code></a></td>
+<td>captive portal, LR2021, tracker</td>
+</tr>
+<tr class="even">
+<td>Frontend</td>
+<td><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a></td>
+<td>captive portal and admin skins</td>
+</tr>
+<tr class="odd">
+<td>Tests and CI</td>
+<td><a href="https://github.com/OpenTollGate/physical-router-test-automation"><code>physical-router-test-automation</code></a></td>
+<td>QEMU bench, signet faucet, soak tests</td>
+</tr>
+<tr class="even">
+<td>Specs and docs</td>
+<td><a href="https://github.com/OpenTollGate/tollgate"><code>tollgate</code></a></td>
+<td>the TIP, HTTP, NOSTR and WIFI specs</td>
+</tr>
+<tr class="odd">
+<td>Bitcoin and mining</td>
+<td><a href="https://github.com/Amperstrand">Amperstrand</a>, <a href="https://github.com/skot/bitaxe"><code>bitaxe</code></a></td>
+<td>nonces, ehash, templates</td>
+</tr>
+</tbody>
+</table>
+<h2 id="access-and-payment">Access and payment</h2>
+<h3 id="mint-on-the-tollgate"><a href="mint-on-gate.html">Mint on the TollGate</a></h3>
+<p>What if the router issued its own money? Cash in, megabytes out — no wallet, no exchange account, no explanation of Bitcoin. And a swap to sats later, if the holder wants it.</p>
+<p><em>Code: <a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> · <a href="https://github.com/cashubtc/cdk"><code>cdk</code></a> · <a href="https://github.com/Rits1272/tg-mint-orchestrator"><code>tg-mint-orchestrator</code></a></em></p>
+<h3 id="multi-wan-bonding"><a href="multiwan-bonding.html">Multi-WAN bonding</a></h3>
+<p>Three cheap uplinks bonded into one, and a server that takes ecash instead of a subscription. MPTCP already runs in production here; the missing piece is turning the far end into a TollGate.</p>
+<p><em>Code: <a href="https://github.com/Rits1272/tg-mptcp-server"><code>tg-mptcp-server</code></a> · <a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a></em></p>
+<h3 id="landing-the-openwrt-feed"><a href="openwrt-feed.html">Landing the OpenWrt feed</a></h3>
+<p>The difference between a release you download and software a normal router user can install. The feed exists; what is left is a clean pull request and the patience to keep it working across the device zoo.</p>
+<p><em>Code: <a href="https://github.com/FreedomTechFeed/packages"><code>FreedomTechFeed/packages</code></a> · <a href="https://github.com/OpenTollGate/tollgate-os"><code>tollgate-os</code></a></em></p>
+<h2 id="transport">Transport</h2>
+<h3 id="how-fips-is-useful-to-tollgate"><a href="fips-for-tollgate.html">How FIPS is useful to TollGate</a></h3>
+<p>Identity as a key, not an address an ISP assigns. That one change lets gates chain without NAT, and lets a phone be a gateway rather than only a client.</p>
+<p><em>Code: <a href="https://github.com/c03rad0r/low-layer-tollgate-exploration"><code>low-layer-tollgate-exploration</code></a> · <a href="https://github.com/jmcorgan/fips"><code>fips</code></a></em></p>
+<h3 id="low-layer-tollgate-under-fips"><a href="low-layer-fips.html">Low-layer TollGate under FIPS</a></h3>
+<p>The shipped gate charges for gateway access: a captive portal, backed by firewall rules, opens a session for a client. This research asks whether transit itself can be metered and paid for — per link and per byte, at L0/L1/L2, with the cost of abuse paid by whoever sends the traffic.</p>
+<p><em>Code: <a href="https://github.com/c03rad0r/low-layer-tollgate-exploration"><code>low-layer-tollgate-exploration</code></a></em></p>
+<h3 id="flrc-udp-custom-boards-and-bent-pipe-radios"><a href="flrc-udp-custom-boards-bent-pipe.html">FLRC, UDP, custom boards and bent-pipe radios</a></h3>
+<p>2.6 Mbps across a desk, and a plan to carry it a hundred kilometres through the sky. The radio works; the balloon is the part that has not flown.</p>
+<p><em>Code: <a href="https://github.com/felixfelix-bot/balloon-fresh"><code>balloon-fresh</code></a> · <a href="https://github.com/c03rad0r/low-layer-tollgate-exploration"><code>low-layer-tollgate-exploration</code></a></em></p>
+<h2 id="balloons">Balloons</h2>
+<h3 id="balloons-and-bitcoin"><a href="balloons-bitcoin.html">Balloons and Bitcoin</a></h3>
+<p>A fifteen-gram payload at twelve kilometres, selling connectivity to a miner below it. The physics is easy. The bill is not.</p>
+<p><em>Code: <a href="https://github.com/felixfelix-bot/balloon-fresh"><code>balloon-fresh</code></a></em></p>
+<h3 id="what-does-a-balloon-network-cost"><a href="balloon-cost-model.html">What does a balloon network cost?</a></h3>
+<p>A 1,000 km chain for about the price of a laptop, or a country for the price of a satellite. The difference is whether you need coverage or continuity.</p>
+<p><em>Code: <a href="https://github.com/felixfelix-bot/balloon-fresh"><code>balloon-fresh</code></a> · <a href="diagrams/make_cost_figures.py"><code>make_cost_figures.py</code></a></em></p>
+<h3 id="what-does-a-balloon-network-compare-to"><a href="balloon-comparison.html">What does a balloon network compare to?</a></h3>
+<p>Cheap per km², dear per Mbps. Balloons sit next to Iridium on capacity density, not next to Starlink — and that is the entire business case.</p>
+<p><em>Code: <a href="diagrams/make_cost_figures.py"><code>make_cost_figures.py</code></a> · <a href="balloon-cost-model.html">cost model</a></em></p>
+<h2 id="hardware">Hardware</h2>
+<h3 id="esp32-tollgate-and-adoption"><a href="esp32-adoption.html">ESP32 TollGate and adoption</a></h3>
+<p>An 11 Mbps gate that costs less than the router it replaces. The portal works; the payment flow is the next step.</p>
+<p><em>Code: <a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> · <a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a></em></p>
+<h3 id="esp32-and-bitaxe"><a href="esp32-bitaxe.html">ESP32 and bitaxe</a></h3>
+<p>A miner that pays for its own internet. The bitaxe already has a captive portal; the experiment is whether hash rate can buy connectivity without an account.</p>
+<p><em>Code: <a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> · <a href="https://github.com/skot/bitaxe"><code>bitaxe</code></a></em></p>
+<h2 id="bitcoin">Bitcoin</h2>
+<h3 id="sparsepool-nonces-and-bitcoin-synergies"><a href="sparse-pool-nonces.html">SparsePool, nonces and Bitcoin synergies</a></h3>
+<p>A nonce is a bearer instrument. A miner can produce useful work from a single block hash, so connectivity no longer has to be continuous to be worth paying for.</p>
+<p><em>Code: <a href="https://github.com/Amperstrand">Amperstrand (DNS4SATs)</a> · <a href="https://github.com/OpenTollGate/tollgate"><code>tollgate</code></a></em></p>
+<h2 id="build-and-test">Build and test</h2>
+<h3 id="the-machines-that-test-the-machines"><a href="testing.html">The machines that test the machines</a></h3>
+<p>A commit is tested by four venues before a person touches a router: QEMU, an Android VM, a cloud VM and the physical bench. A full reinstall cycle is two minutes ten seconds, and nobody is watching it.</p>
+<p><em>Code: <a href="https://github.com/OpenTollGate/physical-router-test-automation"><code>physical-router-test-automation</code></a> · <a href="https://gitworkshop.dev/npub1nng5mxkdh2mu593twukfr7j3fk5wxfy0v8ujf0e5g8nwwtzlphhqksqpew/relay.ngit.dev/merchant-routing-engine"><code>merchant-routing-engine</code></a></em></p>
+<h2 id="open-questions">Open questions</h2>
+<h3 id="what-we-still-dont-know"><a href="unknowns.html">What we still don’t know</a></h3>
+<p>Every number in the balloon notes is arithmetic on an assumption. This page lists all thirty, ranks them by what resolving each would change, and describes the experiment that settles it. Two of them can be closed without flying anything.</p>
+<p><em>Code: <a href="https://github.com/felixfelix-bot/balloon-fresh"><code>balloon-fresh</code></a> · <a href="https://github.com/c03rad0r/low-layer-tollgate-exploration"><code>low-layer-tollgate-exploration</code></a></em></p>
+<h2 id="how-we-work">How we work</h2>
+<p>We are stewards, not leads. There is no hierarchy to join; there are seams to take. Pick an area, document the seam, and publish the test. Decisions move by rough consensus, not by asserting things onto each other. We will try to embrace you, credit your contributions and encourage you to keep going.</p>
+<p>Some of the people whose work this is built on are on the <a href="thanks.html">Thanks</a> page.</p>
+<p>If you want to help and do not know where to start: open an issue on the repository closest to your skills, or message the TollGate team on Nostr at <code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>.</p>
+<h2 id="status-labels">Status labels</h2>
+<ul>
+<li><strong>In use</strong> — running in real deployments or daily use.</li>
+<li><strong>Prototype</strong> — code exists, but it is not a shipped feature.</li>
+<li><strong>External prototype</strong> — built by a contributor outside the core team.</li>
+<li><strong>Lab-validated</strong> — tested on hardware or in a lab, but not landed.</li>
+<li><strong>Direction</strong> — design/research intent, not a commitment.</li>
+<li><strong>Packaging</strong> — the software exists; the work is landing and maintaining distribution.</li>
+<li><strong>Model</strong> — arithmetic on stated assumptions, not a measurement.</li>
+</ul>
+<hr />
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

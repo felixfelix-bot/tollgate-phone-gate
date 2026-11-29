@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Infrastructure as code layers</title>
+<desc id="d">Five layers from host provisioning with Ansible, cloud with Pulumi and SHC, secrets with OpenBao and an AppRole, tests with pytest and labgrid, and a single entry point script.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7931a"/></marker><marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="760" height="430" fill="#fdfcf9"/>
+<text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">Infrastructure as code</text>
+<text x="36" y="71" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">Every venue can be rebuilt from the repository, not from memory.</text>
+<rect x="36" y="110" width="688" height="52" rx="8" fill="#ffffff" stroke="#f7931a" stroke-width="1.6"/>
+<text x="56" y="132" font-size="12.5" font-weight="700" text-anchor="start" fill="#f7931a">entry point</text>
+<text x="56" y="151" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">cloud-lab.py submit · alpha-quicktest.sh</text>
+<rect x="36" y="170" width="688" height="52" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="56" y="192" font-size="12.5" font-weight="700" text-anchor="start" fill="#6d28d9">tests</text>
+<text x="56" y="211" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">pytest · labgrid environments · film recorder</text>
+<rect x="36" y="230" width="688" height="52" rx="8" fill="#ffffff" stroke="#3b0764" stroke-width="1.6"/>
+<text x="56" y="252" font-size="12.5" font-weight="700" text-anchor="start" fill="#3b0764">secrets</text>
+<text x="56" y="271" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">OpenBao policy + AppRole</text>
+<rect x="36" y="290" width="688" height="52" rx="8" fill="#ffffff" stroke="#f7931a" stroke-width="1.6"/>
+<text x="56" y="312" font-size="12.5" font-weight="700" text-anchor="start" fill="#f7931a">cloud</text>
+<text x="56" y="331" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Pulumi + SHC snapshot</text>
+<rect x="36" y="350" width="688" height="52" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="56" y="372" font-size="12.5" font-weight="700" text-anchor="start" fill="#6d28d9">hosts</text>
+<text x="56" y="391" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Ansible: local_qemu_lab, firewall, serial udev</text>
+<text x="36" y="418" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">One command rebuilds a venue; the same repository defines the host, the VMs, the secrets and the tests.</text>
+</svg>

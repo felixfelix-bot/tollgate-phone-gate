@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing the OpenWrt feed — TollGate Thoughts</title>
+<meta name="description" content="The feed exists; the remaining work is cleanup, a clean PR, and maintenance across the OpenWrt device zoo.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/openwrt-feed.html">
+<meta property="og:title" content="Landing the OpenWrt feed">
+<meta property="og:description" content="The feed exists; the remaining work is cleanup, a clean PR, and maintenance across the OpenWrt device zoo.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">packaging</p>
+            <h1>Landing the OpenWrt feed</h1>
+            <p class="lede">The feed exists; the remaining work is cleanup, a clean PR, and maintenance across the OpenWrt device zoo.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>An OpenWrt feed is how a package becomes installable on a normal OpenWrt router. Instead of asking a user to fetch a release artifact from a Nostr event, the package is available through the package manager: <code>apk add tollgate</code> on newer OpenWrt, <code>opkg install tollgate</code> on older systems.</p>
+<p>That sounds like packaging detail. It is adoption infrastructure. If TollGate is not in the feed, every new operator has to learn a non-standard install path before they can try the product.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>We already distribute TollGate through NIP-94 events, the same mechanism Zapstore uses. That works, but it creates friction because OpenWrt users expect the package manager. We also have a feed that we used for the most recent release; it is functional but messy and needs cleanup before it can land upstream.</p>
+<p>A maintainer has offered to merge a clean pull request adding TollGate to their OpenWrt feed. The remaining work is not a new feature. It is cleanup, review, and the patience to maintain the package across the device matrix.</p>
+<h2 id="why-it-matters-to-tollgate-and-adoption">Why it matters to TollGate and adoption</h2>
+<p>OpenWrt supports a huge zoo of router chips, radios and board layouts. Maintaining that compatibility is exactly what OpenWrt does well. Once a package is in a feed, it is expected to work across many devices without the TollGate maintainer manually testing every board.</p>
+<p>That is the difference between “a release you can download” and “software a normal OpenWrt user can install.” It also makes updates and dependency handling less bespoke, and it reduces the support burden on the operator.</p>
+<p>The same logic could later apply to FreeBSD and other router software, but OpenWrt is the first target because that is where the current users and hardware are.</p>
+<h2 id="status">Status</h2>
+<p><strong>Packaging.</strong> The feed exists and the recent release used it. The upstream PR and cleanup are not done. This is a concrete near-term maintenance task in the application.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>The feed exists. Landing it is the work:</p>
+<ul>
+<li>a clean pull request against the feed</li>
+<li>the device matrix: which targets actually install</li>
+<li>package maintenance as OpenWrt moves</li>
+<li>whether NIP-94 stays as a second distribution channel</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/FreedomTechFeed/packages"><code>FreedomTechFeed/packages</code></a> — the feed.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate-os"><code>tollgate-os</code></a> — the image builder.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> — the package itself.</li>
+<li>Testing on a router you own is the most useful contribution here.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

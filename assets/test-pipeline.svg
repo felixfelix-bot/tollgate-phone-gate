@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">The test pipeline</title>
+<desc id="d">Six stages from commit to evidence, then a human. The first six run unattended. Durations: static and unit tests seconds, QEMU about two minutes, cloud about twenty-five minutes, hardware in the loop two minutes ten seconds, evidence seconds.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7931a"/></marker><marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="760" height="360" fill="#fdfcf9"/>
+<text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">The pipeline</text>
+<text x="36" y="71" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">Six stages run before a person is asked to look.</text>
+<rect x="38" y="132" width="70" height="70" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="73.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#14181f">commit</text>
+<text x="73.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">seconds</text>
+<rect x="120" y="132" width="86" height="70" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="163.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#14181f">static</text>
+<text x="163.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">unit tests</text>
+<rect x="218" y="132" width="86" height="70" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="261.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#14181f">QEMU</text>
+<text x="261.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">~2 min</text>
+<rect x="316" y="132" width="86" height="70" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="359.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#14181f">cloud</text>
+<text x="359.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">~25 min</text>
+<rect x="414" y="132" width="112" height="70" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="470.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#14181f">hardware</text>
+<text x="470.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">2 min 10 s</text>
+<rect x="538" y="132" width="86" height="70" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="581.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#14181f">evidence</text>
+<text x="581.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">published</text>
+<rect x="640" y="132" width="84" height="70" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="682.0" y="165.0" font-size="12" font-weight="600" text-anchor="middle" fill="#6d28d9">human</text>
+<text x="682.0" y="183.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">judgement</text>
+<path d="M38,228 L38,242 L624,242 L624,228" fill="none" stroke="#15803d" stroke-width="2"/>
+<text x="331.0" y="264" font-size="12" font-weight="600" text-anchor="middle" fill="#15803d">no human in this part</text>
+<text x="36" y="300" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">A commit that fails early never reaches the bench; a failure at the bench publishes its own evidence.</text>
+<text x="36" y="322" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Durations are measured, not estimated: see docs/E2E-TIMINGS.md.</text>
+</svg>

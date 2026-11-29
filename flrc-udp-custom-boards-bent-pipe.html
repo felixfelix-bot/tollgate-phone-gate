@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLRC, UDP, custom boards and bent-pipe radios — TollGate Thoughts</title>
+<meta name="description" content="FLRC at 2.6 Mbps on the desk, UDP over LR2021, custom boards, and the balloon as a paid bent pipe under FIPS.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/flrc-udp-custom-boards-bent-pipe.html">
+<meta property="og:title" content="FLRC, UDP, custom boards and bent-pipe radios">
+<meta property="og:description" content="FLRC at 2.6 Mbps on the desk, UDP over LR2021, custom boards, and the balloon as a paid bent pipe under FIPS.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">lab-validated / experimental</p>
+            <h1>FLRC, UDP, custom boards and bent-pipe radios</h1>
+            <p class="lede">FLRC at 2.6 Mbps on the desk, UDP over LR2021, custom boards, and the balloon as a paid bent pipe under FIPS.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>This is the transport research under the balloon work. FLRC is a radio mode with LoRa-like range and much higher throughput. On the desk it has reached <strong>2.6 Mbps</strong>. The question is whether that survives distance well enough to carry UDP and FIPS traffic, rather than only tiny telemetry packets.</p>
+<p>The balloon is not a FIPS node in this design. It is a <strong>bent pipe</strong>: the base stations on either side are FIPS nodes, and the balloon relays their traffic. That means the balloon can charge for transport without pretending to terminate the mesh.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>UDP over LR2021 boards is validated. I have run FIPS pings and FIPS speed tests over the radios. The custom board work exists, including the ESP32-C3 + RP2040 dual-MCU tracker and the LR2021 radio path. The long-distance radio test is still ahead; the 100 km objective is not a measured result.</p>
+<p>This is the same pattern as the other workstreams: the prototype exists, the landing and maintenance do not. Vibe-coding a transport demo is fun; making it survive weather, power, timing and firmware churn is the work.</p>
+<h2 id="why-it-matters-to-tollgate-and-bitcoin">Why it matters to TollGate and Bitcoin</h2>
+<p>A bent-pipe radio can extend a FIPS mesh across a distance no single community network can bridge. If the balloon can charge for the bytes it carries, the transport has a business model instead of depending on donations. That is the low-layer TollGate idea applied to a radio link.</p>
+<p>For Bitcoin, the same link can carry the latest block hash to a remote miner and carry nonces back. The value per byte is high, so an expensive link can still be rational for that traffic. The balloon does not need to carry video; it needs to carry the small pieces that make mining and mesh participation possible.</p>
+<h2 id="status">Status</h2>
+<p><strong>Lab-validated / experimental.</strong> UDP and FIPS behaviour have been tested on the bench. The long-distance link, flight hardware and production integration are not done. This is not a flight commitment.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>UDP and FIPS work on the bench. Range does not:</p>
+<ul>
+<li>a long-distance measurement</li>
+<li>flight hardware that survives power cycling and weather</li>
+<li>production integration of the radio path</li>
+<li>the boundary of what a paid transport can honestly promise</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/felixfelix-bot/balloon-fresh"><code>balloon-fresh</code></a> — radios, boards, measurements.</li>
+<li><a href="https://github.com/c03rad0r/low-layer-tollgate-exploration"><code>low-layer-tollgate-exploration</code></a> — the metering side.</li>
+<li><a href="https://github.com/jmcorgan/fips"><code>fips</code></a> — the mesh.</li>
+<li><a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> — the cheapest radio node.</li>
+<li>If you do RF, the range campaign is the open invitation.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="openwrt-feed.html">Next: Landing the OpenWrt feed →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

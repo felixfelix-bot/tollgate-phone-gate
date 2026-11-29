@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a balloon network compare to? — TollGate Thoughts</title>
+<meta name="description" content="Cost per km², cost per Mbps, and why balloons buy surface rather than throughput.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/balloon-comparison.html">
+<meta property="og:title" content="What does a balloon network compare to?">
+<meta property="og:description" content="Cost per km², cost per Mbps, and why balloons buy surface rather than throughput.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">model</p>
+            <h1>What does a balloon network compare to?</h1>
+            <p class="lede">Cost per km², cost per Mbps, and why balloons buy surface rather than throughput.</p>
+            <p>A cost model only means something next to the alternatives. This note puts balloons beside fibre, fixed wireless, Starlink and satellite IoT on the two axes that decide the market: cost per km² and cost per Mbps. They point in opposite directions, and that is the whole story.</p>
+<h2 id="two-axes-one-trade-off">Two axes, one trade-off</h2>
+<p>A balloon is 2.6 Mbps over a 36,400 km² footprint. That density is not fixed: <code>k</code> bonded balloons give <code>k × 2.6 Mbps</code> over the same ground, at <code>k ×</code> the cost. Matching Starlink’s density over one footprint would take roughly <strong>280–2,800 bonded balloons</strong> over it, which is the trade-off below in concrete form.</p>
+<p>That is why the area is cheap. At one balloon per footprint you are buying a large, thin sheet of presence, and density is purchasable rather than free.</p>
+<figure>
+<img src="assets/balloon-area-vs-bits.png" alt="Two stacked bar panels over the same seven technologies. Top: cost per km², where balloons have the shortest bars. Bottom: cost per Mbps, where balloons have among the longest." />
+<figcaption aria-hidden="true">Two stacked bar panels over the same seven technologies. Top: cost per km², where balloons have the shortest bars. Bottom: cost per Mbps, where balloons have among the longest.</figcaption>
+</figure>
+<p><em>Cost per unit, not a physical limit. Bonding adds capacity at proportional cost, so the balloon point moves along the iso-cost line rather than across it. Iridium is worse than the courier on both axes; nothing is cheap on both.</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>Technology</th>
+<th style="text-align: right;">$/km² per year</th>
+<th style="text-align: right;">$/Mbps per year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fibre, urban</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td>Fibre, rural</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>Fixed wireless</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td>Starlink</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">13–65</td>
+</tr>
+<tr class="odd">
+<td>Balloon, continuous 6°</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">156,000</td>
+</tr>
+<tr class="even">
+<td>Balloon courier, 300 km</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">19,000</td>
+</tr>
+<tr class="odd">
+<td>Iridium</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">~7,000,000</td>
+</tr>
+</tbody>
+</table>
+<p>The balloon courier dominates Iridium on both axes. It is 25–400× cheaper per km² than Starlink and 300–12,000× dearer per Mbps. Neither dominates the other; they are selling different things.</p>
+<h2 id="two-caveats-on-that-table">Two caveats on that table</h2>
+<p>The $/km² column depends entirely on the denominator. The courier’s 0.62 uses the corridor it serves, 30,000 km²; divide by the globe instead and the same service becomes 0.00004. Every row in the table would move by orders of magnitude under a different denominator, which is why the number is only useful with the basis written next to it.</p>
+<p>Iridium’s $/Mbps is close to meaningless, because a 340-byte message does not have a bitrate. It is there for order of magnitude, not precision.</p>
+<h2 id="aggregate-capacity-is-not-accessible-capacity">Aggregate capacity is not accessible capacity</h2>
+<p>In aggregate a 64,400-balloon fleet carries 167 Gbps. That sounds competitive until you notice that no single user can reach more than 2.6 Mbps of it. Multipath bonding changes the shape: <code>k</code> balloons give <code>k × 2.6 Mbps</code>, cost <code>k × $446</code>, and leave the cost per Mbps exactly where it was. Bonding buys capacity and resilience; it does not buy cheaper bits.</p>
+<p>The aggregate is real and inaccessible at the same time. That is what “thin” means.</p>
+<h2 id="what-this-means">What this means</h2>
+<p>The product is not bandwidth. It is presence over area, sold in slices: a nonce, a header, a relay sync, a settlement message. That is the traffic whose value per byte can justify the cost per Mbps.</p>
+<p>And it points at a business model rather than a technology: one gate, many buyers. A miner buys the header path, a village buys the evening passes, a relay buys the sync window. None of them needs a megabit. All of them need the link to be there when it matters.</p>
+<h2 id="assumptions">Assumptions</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Balloon capacity</td>
+<td>2.6 Mbps, bench-measured</td>
+</tr>
+<tr class="even">
+<td>Balloon footprint</td>
+<td>36,400 km² at 6° elevation</td>
+</tr>
+<tr class="odd">
+<td>Balloon cost</td>
+<td>$446 per balloon-year</td>
+</tr>
+<tr class="even">
+<td>Starlink density</td>
+<td>0.02–0.2 Mbps/km², shown as a range</td>
+</tr>
+<tr class="odd">
+<td>Telco prices</td>
+<td>published retail prices, not provider costs</td>
+</tr>
+<tr class="even">
+<td>Capacity figures</td>
+<td>average delivered, not peak</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>The comparison is arithmetic on published prices:</p>
+<ul>
+<li>Starlink per-beam capacity, if anyone has a reliable figure</li>
+<li>measured throughput at range, instead of the bench number</li>
+<li>bonding tests with real paths</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="balloon-cost-model.html">What does a balloon network cost?</a> — the model behind these numbers.</li>
+<li><a href="multiwan-bonding.html">Multi-WAN bonding</a> — why bonding changes capacity, not cost.</li>
+<li><a href="diagrams/make_cost_figures.py"><code>make_cost_figures.py</code></a> — the figures, if you want to change an assumption and rerun them.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="fips-for-tollgate.html">Next: How FIPS is useful to TollGate →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

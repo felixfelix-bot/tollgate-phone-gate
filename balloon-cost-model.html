@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a balloon network cost? — TollGate Thoughts</title>
+<meta name="description" content="The annual cost of spanning a corridor, a country or the globe, as a function of flight duration, range, revisit interval and production volume.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/balloon-cost-model.html">
+<meta property="og:title" content="What does a balloon network cost?">
+<meta property="og:description" content="The annual cost of spanning a corridor, a country or the globe, as a function of flight duration, range, revisit interval and production volume.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">model</p>
+            <h1>What does a balloon network cost?</h1>
+            <p class="lede">The annual cost of spanning a corridor, a country or the globe, as a function of flight duration, range, revisit interval and production volume.</p>
+            <p>A balloon network is not one product with one price. It is a trade between how much ground you cover, how often someone must be reachable, how long a balloon stays up, how far one balloon can see, and how many units you build. This note turns that trade into arithmetic.</p>
+<h2 id="this-is-not-a-new-idea">This is not a new idea</h2>
+<p>Pico balloons are a long-running amateur practice: Mylar envelopes of a few grams, floating at 10–18 km, tracked over amateur radio, sometimes circling the globe. The trackers are public and live — <a href="https://amateur.sondehub.org">SondeHub</a>, <a href="https://habhub.org">habhub</a>, <a href="https://aprs.fi">aprs.fi</a> — and any of them shows current flights without an account.</p>
+<figure>
+<img src="assets/balloon-boards.jpg" alt="Two green circuit boards side by side. Left, the underside with pads and vias. Right, the component side with an RF module, an ESP32 module and headers." />
+<figcaption aria-hidden="true">Two green circuit boards side by side. Left, the underside with pads and vias. Right, the component side with an RF module, an ESP32 module and headers.</figcaption>
+</figure>
+<p><em>Our v10 boards as delivered: five partially populated prototypes, not flight-qualified hardware.</em></p>
+<figure>
+<img src="assets/high-altitude-balloon.jpg" alt="A small white balloon high in a clear blue sky." />
+<figcaption aria-hidden="true">A small white balloon high in a clear blue sky.</figcaption>
+</figure>
+<p><em>An amateur high-altitude balloon above Itajubá, Brazil. A pico payload is smaller still. Photo: Py4nf, CC BY 4.0.</em></p>
+<p>What is new here is not the balloon. It is charging for the link.</p>
+<h2 id="the-equation">The equation</h2>
+<pre><code>annual cost = balloons × (365 ÷ flight duration) × cost per flight
+            + base stations × (cost per station ÷ station life)
+            + operations</code></pre>
+<h2 id="cost-per-flight">Cost per flight</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th style="text-align: right;">EUR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Radio, MCU, PCB, GPS, solar and power</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td>Envelope (from a 10-pack)</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td>Helium</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td>Sealer, tape, consumables</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>Launch labour, 30 min</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>~97</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That is <strong>$110 per flight</strong>, or about <strong>$90</strong> with 30% tracker recovery. At a 90-day flight, <strong>$446 per balloon-year</strong>. Helium is 29% and does not get cheaper with volume.</p>
+<h2 id="what-volume-actually-changes">What volume actually changes</h2>
+<p>PCB fabrication is priced by area times quantity, but the headline prices at five and ten boards are promotional. The repo measured the real structure: a 4-layer board at quantity 5 costs <strong>$8.00</strong> if its largest dimension is 102 mm or less, and <strong>$31.50–31.60</strong> at 102.5 mm. A $23.60 step, for one millimetre. One captured order also carried <strong>$23.21 of shipping on $13.30 of boards</strong>.</p>
+<p>For our 0.4 mm solar connector, per-board cost <em>falls</em> with quantity, because the $18.80 ENIG charge is per order rather than per board:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Boards</th>
+<th style="text-align: right;">Per board</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">$4.43</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">$2.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">$1.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">$1.55</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="assets/balloon-batch-cost.png" alt="Line chart. Fabrication only rises from a promotional $0.40 per board at five to a flat $1.09 at thirty and beyond. With ENIG and SS24, per-board falls from $4.43 to $1.55." />
+<figcaption aria-hidden="true">Line chart. Fabrication only rises from a promotional $0.40 per board at five to a flat $1.09 at thirty and beyond. With ENIG and SS24, per-board falls from $4.43 to $1.55.</figcaption>
+</figure>
+<p><em>The fixed charge amortises. The fabrication rate underneath is flat at about $1.09.</em></p>
+<p>So volume helps by amortising fixed fees, not by giving a steep unit discount, and above thirty boards the fabrication rate does not move. At $1.55 the board is under 2% of the $110 flight: helium and components set the price, not how many boards you order.</p>
+<p>Base stations will carry the same per-order fixed fees.</p>
+<h2 id="corridors-cheap-balloons-expensive-sites">Corridors: cheap balloons, expensive sites</h2>
+<p>A daisy chain is ground links along a route, with balloons bridging the gaps. A balloon crosses the route once per orbit:</p>
+<pre><code>balloons ≈ chain length ÷ (drift speed × revisit interval)</code></pre>
+<figure>
+<img src="assets/balloon-corridor-cost.png" alt="Line chart of annual cost against chain length. A 1,000 km chain with a three-day pass costs $450 for one balloon; with base stations it is about $1,000." />
+<figcaption aria-hidden="true">Line chart of annual cost against chain length. A 1,000 km chain with a three-day pass costs $450 for one balloon; with base stations it is about $1,000.</figcaption>
+</figure>
+<p><em>Balloon cost only. A 1,000 km chain with a three-day pass is one balloon and $450 a year.</em></p>
+<p>Then add the ground segment. Stations 150 km apart at <strong>€200–500</strong> with a five-year life give seven stations on 1,000 km: about <strong>$540 a year</strong>, nearly doubling the total to <strong>~$990</strong>. The equator needs 267 stations and lands near <strong>$23,000</strong>, of which the balloons are $2,700.</p>
+<p>The station figure is provisional. The design is frozen at receive-chain level (<a href="https://github.com/felixfelix-bot/balloon-fresh/blob/main/docs/BASE-STATION-PCBA-D14-FREEZE.md"><code>BASE-STATION-PCBA-D14-FREEZE.md</code></a>), nothing is built, and there is no final BOM. If the v1 receive chain is what ships, €200–500 is more likely a floor than a midpoint.</p>
+<figure>
+<img src="assets/balloon-cost-breakdown.png" alt="Stacked bar: base stations 55%, balloon hardware 24%, helium 13%, labour 8%." />
+<figcaption aria-hidden="true">Stacked bar: base stations 55%, balloon hardware 24%, helium 13%, labour 8%.</figcaption>
+</figure>
+<p><em>The sites cost more than everything that flies.</em></p>
+<h2 id="regions-you-cannot-buy-a-country">Regions: you cannot buy a country</h2>
+<p>A ground track is a line, not a disc. A corridor is served by tracks that cross it; a country only by tracks that happen to fall inside. With free drift you cannot aim, so the fleet covers the globe whether or not you care about the rest of it.</p>
+<figure>
+<img src="assets/balloon-area-cost.png" alt="Two panels. Top: annual cost against area. A steered fleet rises from $450 for Northern Ireland to $29 million for the globe; a free-drifting fleet costs $2.2M at the horizon, $9.3M at 3° and $28.7M at 6°, whatever the target area." />
+<figcaption aria-hidden="true">Two panels. Top: annual cost against area. A steered fleet rises from $450 for Northern Ireland to $29 million for the globe; a free-drifting fleet costs $2.2M at the horizon, $9.3M at 3° and $28.7M at 6°, whatever the target area.</figcaption>
+</figure>
+<p><em>The green curve is what people imagine. The amber lines are what free drift delivers.</em></p>
+<p>At 99% coverage and a 6° footprint, free drift needs <strong>64,400 balloons and $28.7 million a year</strong> — for Northern Ireland, for France, or for the planet. Steered, Northern Ireland is <strong>$794</strong>, France <strong>$31,100</strong>, Europe <strong>$574,000</strong>. The gap is the value of station-keeping, which pico balloons do not have.</p>
+<h2 id="the-balloon-keeps-earning-when-it-drifts">The balloon keeps earning when it drifts</h2>
+<p>That sounds like bad news for the operator. It is not, because coverage and revenue are different questions.</p>
+<p>A TollGate seller prices access in bytes or minutes and is paid in ecash to its own key. Nothing depends on where the balloon is, whose land it is over, or whether the operator has a local company. A balloon that drifts out of your village is not a stranded asset; it is a seller that moved to a new market with the same key. The low-layer work already supports this: a prepaid account keyed by npub, ecash accepted offline with bounded exposure, settlement when the next link appears.</p>
+<p>The limit is demand, not reach. A balloon over ocean or empty land earns nothing, so revenue tracks the traffic under its track while cost tracks the fleet. That asymmetry is the case for delay-tolerant, high-value traffic rather than mass-market access.</p>
+<h2 id="flight-duration-is-the-lever">Flight duration is the lever</h2>
+<figure>
+<img src="assets/balloon-duration-lever.png" alt="Line chart of annual cost against flight duration for fleets of one, 186 and 4,881 balloons." />
+<figcaption aria-hidden="true">Line chart of annual cost against flight duration for fleets of one, 186 and 4,881 balloons.</figcaption>
+</figure>
+<p><em>Doubling flight time halves annual cost. Nothing else in the model scales this cleanly.</em></p>
+<p>Thirty days costs $1,340 for one balloon, ninety days $450, a year $110. Endurance is the only variable that improves every tier at once.</p>
+<h2 id="what-1000-buys">What $1,000 buys</h2>
+<figure>
+<img src="assets/balloon-budget.png" alt="Grouped bars. For a three-day pass, $1,000 covers 16,128 km of balloons only or 1,738 km with stations; daily 5,376 or 1,430 km; continuous 483 or 387 km." />
+<figcaption aria-hidden="true">Grouped bars. For a three-day pass, $1,000 covers 16,128 km of balloons only or 1,738 km with stations; daily 5,376 or 1,430 km; continuous 483 or 387 km.</figcaption>
+</figure>
+<p><em>Once the stations are included, the revisit interval barely matters: the sites dominate.</em></p>
+<h2 id="what-this-means">What this means</h2>
+<p>The cost model points at a courier, not a broadband layer. Continuous coverage of a country costs what continuous coverage of the planet costs, because a free-drifting fleet cannot be aimed. A corridor with delay tolerance costs a few thousand a year, and once the base stations are counted, the sites rather than the balloons dominate the bill.</p>
+<p>Whether that is worth paying depends on what the link is compared to. That is the next note.</p>
+<h2 id="assumptions">Assumptions</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Altitude</td>
+<td>12 km</td>
+</tr>
+<tr class="even">
+<td>Ground track</td>
+<td>100 km/h, free-floating, no station-keeping</td>
+</tr>
+<tr class="odd">
+<td>Footprint radii</td>
+<td>391 km at the horizon, 189 km at 3°, 108 km at 6°</td>
+</tr>
+<tr class="even">
+<td>Cost per flight</td>
+<td>$110 (≈€97 BOM plus labour); $90 with 30% recovery</td>
+</tr>
+<tr class="odd">
+<td>Flight duration</td>
+<td>90 days nominal; 30 and 365 in the sensitivity</td>
+</tr>
+<tr class="even">
+<td>Base station</td>
+<td>$385 capex, 150 km spacing, 5-year life — <strong>provisional, not built</strong></td>
+</tr>
+<tr class="odd">
+<td>Coverage target</td>
+<td>99%, <code>−ln(0.01) × Earth ÷ footprint</code></td>
+</tr>
+<tr class="even">
+<td>Currency</td>
+<td>USD; BOM figures in EUR at roughly 1.1</td>
+</tr>
+</tbody>
+</table>
+<p>Excluded: site acquisition, backhaul, regulatory work, insurance, recovery logistics, helium supply risk, and the failure modes a real flight programme discovers.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>These are first-order numbers with stated assumptions:</p>
+<ul>
+<li>real supplier quotes at volume, instead of modelled unit costs</li>
+<li>a base-station BOM once the design is built</li>
+<li>recovery and failure data from actual flights</li>
+<li>measured long-range throughput to replace the bench figure</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/felixfelix-bot/balloon-fresh/blob/main/bom/BOM.md"><code>BOM.md</code></a> — the bill of materials these numbers come from.</li>
+<li><a href="https://github.com/felixfelix-bot/balloon-fresh/blob/main/docs/analysis/board-cost-scaling/model_bare_board_cost.py"><code>model_bare_board_cost.py</code></a> — the board-cost model.</li>
+<li><a href="https://github.com/felixfelix-bot/balloon-fresh/blob/main/docs/BASE-STATION-PCBA-D14-FREEZE.md"><code>BASE-STATION-PCBA-D14-FREEZE.md</code></a> — the base station, frozen but unbuilt.</li>
+<li>If you have supplier pricing or flight data, that is the missing input.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="balloon-comparison.html">Next: What does a balloon network compare to? →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

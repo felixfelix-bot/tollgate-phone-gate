@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>TollGate Thoughts</title><link>https://c03rad0r.github.io/tollgate-thoughts/</link><description>Notes on TollGate.</description><item><title>What does a balloon network compare to?</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/balloon-comparison.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/balloon-comparison.html</guid>
+        <description>Cost per km², cost per Mbps, and why balloons buy surface rather than throughput.</description></item><item><title>What does a balloon network cost?</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/balloon-cost-model.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/balloon-cost-model.html</guid>
+        <description>The annual cost of spanning a corridor, a country or the globe, as a function of flight duration, range, revisit interval and production volume.</description></item><item><title>Balloons and Bitcoin</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/balloons-bitcoin.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/balloons-bitcoin.html</guid>
+        <description>Pico balloons, FLRC, and why expensive low-bandwidth transport fits remote mining.</description></item><item><title>ESP32 TollGate and adoption</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/esp32-adoption.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/esp32-adoption.html</guid>
+        <description>A cheap gate, 11 Mbps in AP+STA mode, and what still stands between the prototype and a user.</description></item><item><title>ESP32 and bitaxe: cheap gates and hash-rate payments</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/esp32-bitaxe.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/esp32-bitaxe.html</guid>
+        <description>An ESP32 captive portal prototype, the bitaxe captive portal, and ehash vouchers for hash rate.</description></item><item><title>How FIPS is useful to TollGate</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/fips-for-tollgate.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/fips-for-tollgate.html</guid>
+        <description>Self-generated identity, no public-IP authority, chained TollGates, and FIPS exit nodes for mobile gateways.</description></item><item><title>FLRC, UDP, custom boards and bent-pipe radios</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/flrc-udp-custom-boards-bent-pipe.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/flrc-udp-custom-boards-bent-pipe.html</guid>
+        <description>FLRC at 2.6 Mbps on the desk, UDP over LR2021, custom boards, and the balloon as a paid bent pipe under FIPS.</description></item><item><title>Low-layer TollGate under FIPS</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/low-layer-fips.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/low-layer-fips.html</guid>
+        <description>Researching per-transport metering: L0/L1/L2, bent-pipe radios and denial-of-service cost.</description></item><item><title>Mint on the TollGate</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/mint-on-gate.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/mint-on-gate.html</guid>
+        <description>Issuing megabytes on the router, sold for cash, so onboarding needs no wallet — with a voluntary swap to sats later.</description></item><item><title>Multi-WAN bonding</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/multiwan-bonding.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/multiwan-bonding.html</guid>
+        <description>MPTCP bonding in daily use; the missing pieces are the UI and a bonding server that accepts ecash.</description></item><item><title>Landing the OpenWrt feed</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/openwrt-feed.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/openwrt-feed.html</guid>
+        <description>The feed exists; the remaining work is cleanup, a clean PR, and maintenance across the OpenWrt device zoo.</description></item><item><title>The phone can&#x27;t be a TollGate</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/phone-as-tollgate.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/phone-as-tollgate.html</guid>
+        <description>Two models for selling internet from a phone, what Android actually permits, and an experiment that rules out one of them.</description></item><item><title>SparsePool, nonces and Bitcoin synergies</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/sparse-pool-nonces.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/sparse-pool-nonces.html</guid>
+        <description>A nonce is a bearer instrument; a miner needs very little data to produce useful work and pay for connectivity.</description></item><item><title>The machines that test the machines</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/testing.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/testing.html</guid>
+        <description>Four test venues, a bench with serial consoles, and a two-minute cycle that runs before a person touches a router.</description></item><item><title>Thanks</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/thanks.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/thanks.html</guid>
+        <description>The people whose work TollGate is built on, credited where it lives.</description></item><item><title>What we still don&#x27;t know</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/unknowns.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/unknowns.html</guid>
+        <description>The assumptions behind the balloon numbers, ranked by what resolving each would change.</description></item></channel></rss>

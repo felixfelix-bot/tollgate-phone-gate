@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Annual cost against flight duration</title>
+<desc id="d">Log-log line chart with three fleets of one, 186 and 4881 balloons. Cost is inversely proportional to flight duration, so doubling flight time halves annual cost.</desc>
+<rect width="700" height="500" fill="#fdfcf9"/>
+<text x="96" y="44" font-size="20" font-weight="700" fill="#14181f">Flight duration is the lever</text>
+<text x="96" y="66" font-size="12.5" fill="#5b6472">Annual cost falls as 1 / duration. Nothing else scales this cleanly.</text>
+<line x1="96" y1="400.0" x2="662" y2="400.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="404.0" font-size="11" text-anchor="end" fill="#5b6472">$100</text>
+<line x1="96" y1="350.0" x2="662" y2="350.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="354.0" font-size="11" text-anchor="end" fill="#5b6472">$1k</text>
+<line x1="96" y1="300.0" x2="662" y2="300.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="304.0" font-size="11" text-anchor="end" fill="#5b6472">$10k</text>
+<line x1="96" y1="250.0" x2="662" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="254.0" font-size="11" text-anchor="end" fill="#5b6472">$100k</text>
+<line x1="96" y1="200.0" x2="662" y2="200.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="204.0" font-size="11" text-anchor="end" fill="#5b6472">$1M</text>
+<line x1="96" y1="150.0" x2="662" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="154.0" font-size="11" text-anchor="end" fill="#5b6472">$10M</text>
+<line x1="96" y1="100.0" x2="662" y2="100.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="86" y="104.0" font-size="11" text-anchor="end" fill="#5b6472">$100M</text>
+<line x1="96.0" y1="100" x2="96.0" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="96.0" y="420" font-size="11" text-anchor="middle" fill="#5b6472">7 d</text>
+<line x1="304.31948386488784" y1="100" x2="304.31948386488784" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="304.31948386488784" y="420" font-size="11" text-anchor="middle" fill="#5b6472">30 d</text>
+<line x1="461.5821463930301" y1="100" x2="461.5821463930301" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="461.5821463930301" y="420" font-size="11" text-anchor="middle" fill="#5b6472">90 d</text>
+<line x1="560.8038393079021" y1="100" x2="560.8038393079021" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="560.8038393079021" y="420" font-size="11" text-anchor="middle" fill="#5b6472">180 d</text>
+<line x1="662.0" y1="100" x2="662.0" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+<text x="662.0" y="420" font-size="11" text-anchor="middle" fill="#5b6472">365 d</text>
+<rect x="96" y="100" width="566" height="300" fill="none" stroke="#b8c0cc" stroke-width="1.2"/>
+<path d="M96.0,312.1L105.6,313.5L115.2,315.0L124.8,316.4L134.3,317.9L143.9,319.3L153.5,320.8L163.1,322.3L172.7,323.7L182.3,325.2L191.9,326.6L201.5,328.1L211.0,329.5L220.6,331.0L230.2,332.4L239.8,333.9L249.4,335.3L259.0,336.8L268.6,338.2L278.1,339.7L287.7,341.2L297.3,342.6L306.9,344.1L316.5,345.5L326.1,347.0L335.7,348.4L345.3,349.9L354.8,351.3L364.4,352.8L374.0,354.2L383.6,355.7L393.2,357.2L402.8,358.6L412.4,360.1L421.9,361.5L431.5,363.0L441.1,364.4L450.7,365.9L460.3,367.3L469.9,368.8L479.5,370.2L489.0,371.7L498.6,373.1L508.2,374.6L517.8,376.1L527.4,377.5L537.0,379.0L546.6,380.4L556.2,381.9L565.7,383.3L575.3,384.8L584.9,386.2L594.5,387.7L604.1,389.1L613.7,390.6L623.3,392.1L632.8,393.5L642.4,395.0L652.0,396.4L661.6,397.9" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M96.0,198.6L105.6,200.0L115.2,201.5L124.8,203.0L134.3,204.4L143.9,205.9L153.5,207.3L163.1,208.8L172.7,210.2L182.3,211.7L191.9,213.1L201.5,214.6L211.0,216.0L220.6,217.5L230.2,219.0L239.8,220.4L249.4,221.9L259.0,223.3L268.6,224.8L278.1,226.2L287.7,227.7L297.3,229.1L306.9,230.6L316.5,232.0L326.1,233.5L335.7,235.0L345.3,236.4L354.8,237.9L364.4,239.3L374.0,240.8L383.6,242.2L393.2,243.7L402.8,245.1L412.4,246.6L421.9,248.0L431.5,249.5L441.1,250.9L450.7,252.4L460.3,253.9L469.9,255.3L479.5,256.8L489.0,258.2L498.6,259.7L508.2,261.1L517.8,262.6L527.4,264.0L537.0,265.5L546.6,266.9L556.2,268.4L565.7,269.9L575.3,271.3L584.9,272.8L594.5,274.2L604.1,275.7L613.7,277.1L623.3,278.6L632.8,280.0L642.4,281.5L652.0,282.9L661.6,284.4" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M96.0,127.6L105.6,129.1L115.2,130.6L124.8,132.0L134.3,133.5L143.9,134.9L153.5,136.4L163.1,137.8L172.7,139.3L182.3,140.7L191.9,142.2L201.5,143.6L211.0,145.1L220.6,146.6L230.2,148.0L239.8,149.5L249.4,150.9L259.0,152.4L268.6,153.8L278.1,155.3L287.7,156.7L297.3,158.2L306.9,159.6L316.5,161.1L326.1,162.5L335.7,164.0L345.3,165.5L354.8,166.9L364.4,168.4L374.0,169.8L383.6,171.3L393.2,172.7L402.8,174.2L412.4,175.6L421.9,177.1L431.5,178.5L441.1,180.0L450.7,181.5L460.3,182.9L469.9,184.4L479.5,185.8L489.0,187.3L498.6,188.7L508.2,190.2L517.8,191.6L527.4,193.1L537.0,194.5L546.6,196.0L556.2,197.4L565.7,198.9L575.3,200.4L584.9,201.8L594.5,203.3L604.1,204.7L613.7,206.2L623.3,207.6L632.8,209.1L642.4,210.5L652.0,212.0L661.6,213.4" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="112" y1="336" x2="132" y2="336" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="139" y="340" font-size="11.5" fill="#14181f">one balloon</text>
+<line x1="112" y1="354" x2="132" y2="354" stroke="#15803d" stroke-width="2.6"/>
+<text x="139" y="358" font-size="11.5" fill="#14181f">186 balloons</text>
+<line x1="112" y1="372" x2="132" y2="372" stroke="#b45309" stroke-width="2.6"/>
+<text x="139" y="376" font-size="11.5" fill="#14181f">4,881 balloons</text>
+<circle cx="304.3" cy="343.7" r="4" fill="#1d4ed8"/>
+<text x="314.31948386488784" y="333.67178525524815" font-size="11.5" text-anchor="start" fill="#14181f">30 days · $1,340</text>
+<circle cx="461.6" cy="367.5" r="4" fill="#1d4ed8"/>
+<text x="471.5821463930301" y="357.5278479912313" font-size="11.5" text-anchor="start" fill="#14181f">90 days · $450</text>
+<circle cx="662.0" cy="397.9" r="4" fill="#1d4ed8"/>
+<text x="648.0" y="381.9303657420888" font-size="11.5" text-anchor="end" fill="#14181f">365 days · $110</text>
+<text x="379.0" y="448" font-size="12" text-anchor="middle" fill="#14181f">flight duration (days)</text>
+<text x="34" y="250.0" font-size="12" text-anchor="middle" fill="#14181f" transform="rotate(-90 34 250.0)">annual cost (USD)</text>
+<text x="96" y="484" font-size="11" fill="#5b6472">30 to 90 days cuts cost threefold. 90 to 365 days cuts it fourfold more.</text>
+</svg>

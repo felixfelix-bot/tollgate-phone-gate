@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">The Hermes fleet and FIPS ingress</title>
+<desc id="d">A laptop reaches the fleet over a FIPS mesh using self-assigned IPv6 addresses. Control hosts: T14 (console and OpenBao), x280 (test manager and lease), ai-legion (labgrid coordinator), ai-legion-small (PoE farm), hermes-nvme (CI runner), cobrador (bench gateway). Bench devices: E750, COVR, MT3000, COMFAST, ESP32 and an Android phone; the MT6000 is production and excluded.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7931a"/></marker><marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="760" height="560" fill="#fdfcf9"/>
+<text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">The Hermes fleet</text>
+<text x="36" y="71" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">Hosts are reached over FIPS. No public ingress, no tunnel service.</text>
+<rect x="36" y="100" width="150" height="64" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="111.0" y="130.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#14181f">laptop</text>
+<text x="111.0" y="148.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">FIPS client</text>
+<line x1="190" y1="132" x2="250" y2="132" stroke="#6d28d9" stroke-width="2" marker-end="url(#ahP)"/>
+<rect x="254" y="100" width="220" height="64" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="364.0" y="130.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#6d28d9">FIPS mesh</text>
+<text x="364.0" y="148.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">IPv6 ULA, self-assigned</text>
+<line x1="478" y1="132" x2="540" y2="132" stroke="#6d28d9" stroke-width="2" marker-end="url(#ahP)"/>
+<rect x="544" y="100" width="180" height="64" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="634.0" y="130.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#14181f">any host</text>
+<text x="634.0" y="148.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">by npub, not by IP</text>
+<text x="36" y="214" font-size="12" font-weight="700" text-anchor="start" fill="#4b5563">Control plane</text>
+<rect x="36" y="228" width="226" height="62" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="149.0" y="257.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#14181f">T14</text>
+<text x="149.0" y="275.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">console + OpenBao</text>
+<rect x="280" y="228" width="226" height="62" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="393.0" y="257.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#14181f">x280</text>
+<text x="393.0" y="275.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">test manager, lease</text>
+<rect x="524" y="228" width="226" height="62" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="637.0" y="257.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#14181f">ai-legion</text>
+<text x="637.0" y="275.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">labgrid coordinator</text>
+<rect x="36" y="306" width="226" height="62" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="149.0" y="335.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#14181f">ai-legion-small</text>
+<text x="149.0" y="353.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">PoE farm host</text>
+<rect x="280" y="306" width="226" height="62" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="393.0" y="335.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#14181f">hermes-nvme</text>
+<text x="393.0" y="353.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">CI runner</text>
+<rect x="524" y="306" width="226" height="62" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="637.0" y="335.0" font-size="12.5" font-weight="600" text-anchor="middle" fill="#14181f">cobrador</text>
+<text x="637.0" y="353.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">bench gateway</text>
+<text x="36" y="420" font-size="12" font-weight="700" text-anchor="start" fill="#4b5563">Bench</text>
+<rect x="36" y="434" width="688" height="46" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="380.0" y="462.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#14181f"></text>
+<text x="60" y="462" font-size="12" font-weight="400" text-anchor="start" fill="#14181f">E750 · COVR-X1860 · MT3000 · COMFAST · ESP32 · Android phone</text>
+<text x="548" y="462" font-size="10" font-weight="400" text-anchor="start" fill="#b91c1c">MT6000: production, excluded</text>
+<text x="36" y="508" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Serial consoles: 115200 8N1, 3.3 V. The MT3000 is on T440, the MT6000 on x280.</text>
+<text x="36" y="528" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">The bench is a single-owner resource: every run takes the lease, and radios are off when idle.</text>
+</svg>

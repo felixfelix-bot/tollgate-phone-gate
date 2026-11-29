@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The machines that test the machines — TollGate Thoughts</title>
+<meta name="description" content="Four test venues, a bench with serial consoles, and a two-minute cycle that runs before a person touches a router.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/testing.html">
+<meta property="og:title" content="The machines that test the machines">
+<meta property="og:description" content="Four test venues, a bench with serial consoles, and a two-minute cycle that runs before a person touches a router.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">in use</p>
+            <h1>The machines that test the machines</h1>
+            <p class="lede">Four test venues, a bench with serial consoles, and a two-minute cycle that runs before a person touches a router.</p>
+            <p>Every router change used to mean a person, a cable and twenty minutes. Flash, log in, buy a voucher, check the portal, put it back. Do that four times per release and the day is gone.</p>
+<p>That is no longer how it works. A commit now starts a chain that ends with evidence, and the first human to look at it is looking at results rather than doing setup.</p>
+<h2 id="four-venues-one-suite">Four venues, one suite</h2>
+<p>The same pytest suite and the same router abstraction run in four places: a local QEMU VM, an Android VM, a cloud VM, and the physical bench.</p>
+<figure>
+<img src="assets/venue-matrix.png" alt="Matrix of four venues and what each is for" />
+<figcaption aria-hidden="true">Matrix of four venues and what each is for</figcaption>
+</figure>
+<p><em>QEMU for logic, Cuttlefish for phone UX, the cloud for full runs, hardware for the radio.</em></p>
+<p>The backend is a flag (<code>go</code>, <code>rust-basic</code>, <code>rust</code>), not a separate test suite. The client is a flag too: a physical phone over adb, Cuttlefish, a container, or the local WiFi.</p>
+<h2 id="the-pipeline">The pipeline</h2>
+<figure>
+<img src="assets/test-pipeline.png" alt="Six stages from commit to evidence, then a human" />
+<figcaption aria-hidden="true">Six stages from commit to evidence, then a human</figcaption>
+</figure>
+<p><em>Six stages run unattended. The human is the last box, not the second one.</em></p>
+<p>A commit that fails early never reaches the bench. A run that fails at the bench publishes its own logs, screenshots and JUnit, so the first person to see it already has the evidence.</p>
+<h2 id="the-hermes-fleet">The Hermes fleet</h2>
+<figure>
+<img src="assets/hermes-fleet.png" alt="Hosts reached over FIPS, with the bench below" />
+<figcaption aria-hidden="true">Hosts reached over FIPS, with the bench below</figcaption>
+</figure>
+<p><em>No public ingress and no tunnel service: hosts are reached over FIPS by npub.</em></p>
+<p>x280 is the only host that runs tests against the lab routers. T14 is a console and runs the OpenBao store. ai-legion is the labgrid coordinator; ai-legion-small is the PoE farm; hermes-nvme is the CI runner; cobrador is the bench gateway. The MT6000 is production and is deliberately not in the test inventory.</p>
+<h2 id="how-the-bench-is-wired">How the bench is wired</h2>
+<figure>
+<img src="assets/bench-wiring.png" alt="Serial, LAN and PoE paths to the devices" />
+<figcaption aria-hidden="true">Serial, LAN and PoE paths to the devices</figcaption>
+</figure>
+<p><em>Firmware goes over the network; serial is the way back when a flash goes wrong.</em></p>
+<p>Serial consoles run at 115200 8N1, 3.3 V. The MT3000 is on T440, the MT6000 on x280. Radios are off whenever the bench is idle, and every router-touching run takes the shared lease first.</p>
+<h2 id="what-the-bench-is-allowed-to-touch">What the bench is allowed to touch</h2>
+<figure>
+<img src="assets/secrets-trust.png" alt="OpenBao AppRole to a read-only test path" />
+<figcaption aria-hidden="true">OpenBao AppRole to a read-only test path</figcaption>
+</figure>
+<p><em>Leases, not copies. Production keys are outside the policy.</em></p>
+<p>OpenBao runs on T14 and issues an AppRole to x280 that can read only <code>secret/data/fleet/test-routers-*</code>. Router passwords live there and are not rotated on the bench. SSH is key-only: ten fleet keys plus one lease-scoped bench key; password authentication is off.</p>
+<h2 id="infrastructure-as-code">Infrastructure as code</h2>
+<figure>
+<img src="assets/iac-layers.png" alt="Five layers, from hosts to a single entry point" />
+<figcaption aria-hidden="true">Five layers, from hosts to a single entry point</figcaption>
+</figure>
+<p><em>Ansible for hosts, Pulumi and SHC for cloud, OpenBao for secrets, pytest and labgrid for tests.</em></p>
+<p>Every venue can be rebuilt from the repository. The entry point is one command, and the same command is what CI calls.</p>
+<h2 id="the-measured-cycle">The measured cycle</h2>
+<figure>
+<img src="assets/cycle-timings.png" alt="Stacked bar: acquire 6 s, flash 95 s, setup 19 s, test 10 s" />
+<figcaption aria-hidden="true">Stacked bar: acquire 6 s, flash 95 s, setup 19 s, test 10 s</figcaption>
+</figure>
+<p><em>A full reinstall cycle on the COVR rig: about two minutes ten seconds, measured three times.</em></p>
+<p>The slow part is the reinstall, not the assertions. That is the right shape: if the test phase were the slow part, the tests would be the thing to fix.</p>
+<h2 id="coverage">Coverage</h2>
+<figure>
+<img src="assets/coverage-matrix.png" alt="Three backends against three venues, all supported" />
+<figcaption aria-hidden="true">Three backends against three venues, all supported</figcaption>
+</figure>
+<p><em>Backend and venue are switches. The same tests run everywhere.</em></p>
+<h2 id="the-same-pattern-on-our-own-model-calls">The same pattern on our own model calls</h2>
+<p>The fleet also routes its own work. Requests go through hard eligibility filters, then a flat market of model providers where every provider is equal and the cheapest healthy one wins. A Kalman filter tracks price and burn, and a small decision model, <a href="https://github.com/jaredpalmer/kev">Kev</a>, chooses among the candidates that are already eligible.</p>
+<figure>
+<img src="assets/market-router.png" alt="Request, filters, market state, Kev, dispatch" />
+<figcaption aria-hidden="true">Request, filters, market state, Kev, dispatch</figcaption>
+</figure>
+<p><em>Code owns the hard filters. Kev judges among the eligible. A deterministic scorer is the fallback.</em></p>
+<p>The scale is why it matters: 3,014 decisions in 29.5 hours came from only 80 unique inputs. Caching by content hash removed about 97% of the work, and no human made any of those calls.</p>
+<h2 id="what-still-needs-a-human">What still needs a human</h2>
+<p>New hardware, a radio that misbehaves in a way no assertion describes, and the decision about whether a result is good enough to ship. The bench narrows that to judgement; it does not replace it.</p>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/OpenTollGate/physical-router-test-automation"><code>physical-router-test-automation</code></a> — the suite, the labgrid environments, the bench scripts.</li>
+<li><a href="https://gitworkshop.dev/npub1nng5mxkdh2mu593twukfr7j3fk5wxfy0v8ujf0e5g8nwwtzlphhqksqpew/relay.ngit.dev/merchant-routing-engine"><code>merchant-routing-engine</code></a> — the flat-market router.</li>
+<li><a href="https://github.com/c03rad0r/cvm-kalman-server"><code>cvm-kalman-server</code></a> — the Kalman state over ContextVM, with a live dashboard.</li>
+<li><a href="https://github.com/jaredpalmer/kev"><code>kev</code></a> — the decision models.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="unknowns.html">Next: What we still don’t know →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

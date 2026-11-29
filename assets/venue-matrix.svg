@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Venue comparison matrix</title>
+<desc id="d">Four columns for QEMU, Cuttlefish, SHC cloud and physical lab; rows for hardware needed, what each catches, cost per run and whether a human is needed.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14181f"/></marker><marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7931a"/></marker><marker id="ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect width="760" height="500" fill="#fdfcf9"/>
+<text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">Four venues, one suite</text>
+<text x="36" y="71" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">The same pytest tests and the same router abstraction run in all four.</text>
+<rect x="176" y="112" width="133" height="60" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="242.5" y="140.0" font-size="12" font-weight="600" text-anchor="middle" fill="#6d28d9">Local QEMU</text>
+<text x="242.5" y="158.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">2 min</text>
+<rect x="319" y="112" width="133" height="60" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="385.5" y="140.0" font-size="12" font-weight="600" text-anchor="middle" fill="#6d28d9">Cuttlefish</text>
+<text x="385.5" y="158.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">Android VM</text>
+<rect x="462" y="112" width="133" height="60" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="528.5" y="140.0" font-size="12" font-weight="600" text-anchor="middle" fill="#6d28d9">SHC cloud</text>
+<text x="528.5" y="158.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">~25 min</text>
+<rect x="605" y="112" width="133" height="60" rx="9" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="671.5" y="140.0" font-size="12" font-weight="600" text-anchor="middle" fill="#6d28d9">Physical lab</text>
+<text x="671.5" y="158.0" font-size="10.5" font-weight="400" text-anchor="middle" fill="#4b5563">real hardware</text>
+<text x="36" y="212" font-size="11.5" font-weight="600" text-anchor="start" fill="#4b5563">Hardware needed</text>
+<rect x="176" y="188" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="242.5" y="219.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">a Linux host</text>
+<rect x="319" y="188" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="385.5" y="219.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">a Linux host</text>
+<rect x="462" y="188" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="528.5" y="219.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">an API key</text>
+<rect x="605" y="188" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="671.5" y="219.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">routers + serial</text>
+<text x="36" y="280" font-size="11.5" font-weight="600" text-anchor="start" fill="#4b5563">Catches</text>
+<rect x="176" y="256" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="242.5" y="287.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">logic, packaging</text>
+<rect x="319" y="256" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="385.5" y="287.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">phone UX, portal</text>
+<rect x="462" y="256" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="528.5" y="287.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">full e2e, upgrades</text>
+<rect x="605" y="256" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="671.5" y="287.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">radio, timing</text>
+<text x="36" y="348" font-size="11.5" font-weight="600" text-anchor="start" fill="#4b5563">Cost per run</text>
+<rect x="176" y="324" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="242.5" y="355.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">free</text>
+<rect x="319" y="324" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="385.5" y="355.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">free</text>
+<rect x="462" y="324" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="528.5" y="355.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">~$0.01</text>
+<rect x="605" y="324" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="671.5" y="355.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">bench time</text>
+<text x="36" y="416" font-size="11.5" font-weight="600" text-anchor="start" fill="#4b5563">Human needed</text>
+<rect x="176" y="392" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="242.5" y="423.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">no</text>
+<rect x="319" y="392" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="385.5" y="423.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">no</text>
+<rect x="462" y="392" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="528.5" y="423.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">no</text>
+<rect x="605" y="392" width="133" height="52" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="671.5" y="423.0" font-size="11" font-weight="500" text-anchor="middle" fill="#14181f">no</text>
+<text x="36" y="478" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">The physical lab is the only venue that can see a real radio, and the only one that costs bench time.</text>
+</svg>

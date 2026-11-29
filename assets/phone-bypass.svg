@@ -1,0 +1,116 @@
+<svg viewBox="0 0 1250 700" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+    <defs>
+      <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#eceef2" stroke-width="0.5"/></pattern>
+      <marker id="e1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#34d399"/></marker>
+      <marker id="e2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#fb7185"/></marker>
+      <marker id="e3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#22d3ee"/></marker>
+    </defs>
+    <rect width="1250" height="700" fill="#fdfcf9"/><rect width="1250" height="700" fill="url(#g)"/>
+
+    <!-- ============ PANEL A: the gateway model — BLOCKED ============ -->
+    <rect x="20" y="20" width="600" height="330" rx="8" fill="#f9fafb" stroke="#be123c"/>
+    <text x="34" y="42" font-size="11.5" fill="#fb7185">A · GATEWAY MODEL — what Android forbids</text>
+    <text x="34" y="60" font-size="8" fill="#525a68">Customers bring nothing. The phone must intercept and forward their IP.</text>
+
+    <rect x="38" y="76" width="126" height="64" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+    <text x="48" y="94" font-size="8.5" fill="#14181f">keyless device</text>
+    <text x="48" y="108" font-size="7.5" fill="#0e7490">no app, no key</text>
+    <text x="48" y="120" font-size="7.5" fill="#0e7490">plain IP, DHCP lease</text>
+    <text x="48" y="132" font-size="7" fill="#475569">192.168.43.7</text>
+
+    <line x1="168" y1="108" x2="216" y2="108" stroke="#0e7490" stroke-width="1.4" marker-end="url(#e3)"/>
+    <text x="170" y="100" font-size="6.5" fill="#0e7490">IP fwd</text>
+
+    <rect x="220" y="76" width="160" height="120" rx="6" fill="#fdf2f5" stroke="#be123c"/>
+    <text x="230" y="94" font-size="8.5" fill="#14181f">seller phone</text>
+    <text x="230" y="110" font-size="7.5" fill="#9f1239">tethering stack</text>
+    <text x="230" y="122" font-size="7" fill="#9f1239">forwards in kernel</text>
+    <text x="230" y="138" font-size="7.5" fill="#fb7185">✗ bypasses the tun</text>
+    <text x="230" y="152" font-size="7" fill="#9f1239">"packets routed to</text>
+    <text x="230" y="163" font-size="7" fill="#9f1239"> the interface" — AOSP</text>
+    <text x="230" y="180" font-size="7.5" fill="#fb7185">✗ cannot see clients</text>
+    <text x="230" y="191" font-size="6.5" fill="#9f1239">SoftApCallback = SystemApi</text>
+
+    <line x1="384" y1="108" x2="424" y2="108" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#e2)"/>
+    <text x="386" y="100" font-size="6.5" fill="#9f1239">leaks</text>
+
+    <rect x="428" y="76" width="172" height="64" rx="6" fill="#f4f5f7" stroke="#94a3b8"/>
+    <text x="438" y="94" font-size="8.5" fill="#334155">upstream / internet</text>
+    <text x="438" y="110" font-size="7.5" fill="#4b5563">no fips, no metering</text>
+    <text x="438" y="122" font-size="7.5" fill="#4b5563">no way to bill it</text>
+
+    <text x="38" y="222" font-size="8" fill="#9f1239">The customer's traffic never enters the app. There is nothing to count,</text>
+    <text x="38" y="236" font-size="8" fill="#9f1239">nothing to drop, nothing to sell. Root (iptables) is the only repair.</text>
+
+    <rect x="38" y="252" width="562" height="82" rx="6" fill="#fdf2f5" stroke="#be123c" stroke-dasharray="3,3"/>
+    <text x="50" y="272" font-size="8.5" fill="#fb7185">WHO THIS RULES OUT — every "phone as gateway" plan</text>
+    <text x="50" y="290" font-size="8" fill="#9f1239">• fips2go as a seller to keyless customers — no (it is per-app, split-tunnel)</text>
+    <text x="50" y="304" font-size="8" fill="#9f1239">• Myco as a gateway — no (app-sharing overlay, same platform limits)</text>
+    <text x="50" y="318" font-size="8" fill="#9f1239">• TollGate-on-Android selling to devices without fips — no, without root</text>
+
+    <!-- ============ PANEL B: the peer model — WORKS ============ -->
+    <rect x="630" y="20" width="600" height="330" rx="8" fill="#f9fafb" stroke="#15803d"/>
+    <text x="644" y="42" font-size="11.5" fill="#34d399">B · PEER MODEL — what Android allows, and fips already does</text>
+    <text x="644" y="60" font-size="8" fill="#525a68">Every customer runs fips. No interception is needed because there is nothing to intercept.</text>
+
+    <rect x="648" y="76" width="126" height="78" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="658" y="94" font-size="8.5" fill="#14181f">customer phone</text>
+    <text x="658" y="108" font-size="7.5" fill="#15803d">runs fips2go</text>
+    <text x="658" y="122" font-size="7.5" fill="#15803d">own key, own fd…</text>
+    <text x="658" y="136" font-size="7" fill="#3f6212">binds socket to Wi-Fi</text>
+    <text x="658" y="148" font-size="7" fill="#3f6212">explicitly (by design)</text>
+
+    <line x1="778" y1="106" x2="826" y2="106" stroke="#15803d" stroke-width="1.4" marker-end="url(#e1)"/>
+    <text x="780" y="98" font-size="6.5" fill="#15803d">UDP</text>
+
+    <rect x="830" y="76" width="160" height="120" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+    <text x="840" y="94" font-size="8.5" fill="#14181f">seller phone</text>
+    <text x="840" y="110" font-size="7.5" fill="#15803d">fips2go as a node</text>
+    <text x="840" y="126" font-size="7.5" fill="#15803d">✓ packet arrives on a</text>
+    <text x="840" y="138" font-size="7" fill="#3f6212">   socket, not as fwd IP</text>
+    <text x="840" y="152" font-size="7.5" fill="#15803d">✓ can peer, route, sell</text>
+    <text x="840" y="168" font-size="7" fill="#3f6212">open SSID w/ NO internet</text>
+    <text x="840" y="180" font-size="7" fill="#3f6212">= no "bypass" to worry about</text>
+
+    <line x1="994" y1="106" x2="1034" y2="106" stroke="#15803d" stroke-width="1.4" marker-end="url(#e1)"/>
+    <text x="996" y="98" font-size="6.5" fill="#15803d">fips</text>
+
+    <rect x="1038" y="76" width="176" height="78" rx="6" fill="#fff8ec" stroke="#b45309"/>
+    <text x="1048" y="94" font-size="8.5" fill="#14181f">fips-exitd + internet</text>
+    <text x="1048" y="110" font-size="7.5" fill="#7c2d12">meter per IDENTITY</text>
+    <text x="1048" y="124" font-size="7.5" fill="#7c2d12">not per address</text>
+    <text x="1048" y="140" font-size="7" fill="#6f2f0a">the valve lives here</text>
+
+    <text x="648" y="222" font-size="8" fill="#334155">fips's own access model already skips the problem: an open SSID that</text>
+    <text x="648" y="236" font-size="8" fill="#334155">serves <tspan fill="#14181f">no internet at all</tspan>, DHCP + mDNS only. The phone keeps cellular as</text>
+    <text x="648" y="250" font-size="8" fill="#334155">its default route; fips apps bind to Wi-Fi explicitly. Normal apps never</text>
+    <text x="648" y="264" font-size="8" fill="#334155">notice. Nothing is intercepted, so nothing is bypassed.</text>
+
+    <rect x="648" y="278" width="566" height="56" rx="6" fill="#ecfdf3" stroke="#15803d" stroke-dasharray="3,3"/>
+    <text x="660" y="296" font-size="8" fill="#15803d">The catch, stated plainly: every customer must run fips.</text>
+    <text x="660" y="312" font-size="8" fill="#15803d">That is not a workaround — it is the admission ticket, and it is free.</text>
+    <text x="660" y="326" font-size="7.5" fill="#3f6212">Zero-install customers are served by an exit account or a QR token, not by the phone.</text>
+
+    <!-- ============ the distinction bar ============ -->
+    <rect x="20" y="366" width="1210" height="150" rx="8" fill="#f9fafb" stroke="#c7ced9"/>
+    <text x="34" y="388" font-size="11" fill="#334155">THE ONE SENTENCE THAT MATTERS</text>
+
+    <text x="34" y="414" font-size="9" fill="#fb7185">BLOCKED:  intercepting packets that other devices send toward the internet   (kernel forwarding, not routed to a tun)</text>
+    <text x="34" y="438" font-size="9" fill="#34d399">ALLOWED:  receiving UDP that another device addresses to you                 (a normal socket bound to an interface)</text>
+
+    <text x="34" y="468" font-size="8.5" fill="#4b5563">A gateway needs the first. A mesh peer needs only the second. Android forbids exactly one of them — and the one</text>
+    <text x="34" y="482" font-size="8.5" fill="#4b5563">it forbids is the one fips's design never asked for.</text>
+    <text x="34" y="504" font-size="8" fill="#475569">Independent corroboration: GrapheneOS maintainers state hotspot traffic is not routed through the VPN on stock Android;</text>
+    <text x="34" y="516" font-size="8" fill="#475569">VPNHotspot ships its whole product behind "root required" for this reason; AOSP VpnService says "routed to the interface".</text>
+
+    <!-- ============ what to build ============ -->
+    <rect x="20" y="532" width="1210" height="150" rx="8" fill="#fff8ec" stroke="#b45309"/>
+    <text x="34" y="554" font-size="10.5" fill="#14181f">SO WHAT DOES A PHONE-AS-TOLLGATE ACTUALLY SELL?</text>
+    <text x="34" y="576" font-size="8.5" fill="#7c2d12">Not "internet for your laptop." That needs a gateway. What a phone can sell is <tspan fill="#14181f">access to a paid exit, bought and</tspan></text>
+    <text x="34" y="590" font-size="8.5" fill="#7c2d12"><tspan fill="#14181f">metered by identity</tspan>, for devices that already speak fips — plus a QR/token lane for the ones that don't.</text>
+
+    <text x="34" y="618" font-size="8.5" fill="#4b5563">1 · <tspan fill="#14181f">Rooted Android</tspan> — a real gateway is possible (iptables + SoftAp). Same platform as a router, in a pocket.</text>
+    <text x="34" y="636" font-size="8.5" fill="#4b5563">2 · <tspan fill="#14181f">Stock Android, fips peers only</tspan> — works today, no root, no bypass problem. This is fips2go/Myco/TollGate territory.</text>
+    <text x="34" y="654" font-size="8.5" fill="#4b5563">3 · <tspan fill="#14181f">Keyless customers</tspan> — never through the phone's forwarding. Use a Cashu token the exit redeems, or an account they hold.</text>
+    <text x="34" y="672" font-size="7.5" fill="#6f2f0a">Choosing (2) means accepting that your customers have fips. Choosing (1) means owning the device. There is no third option on stock Android.</text>
+  </svg>

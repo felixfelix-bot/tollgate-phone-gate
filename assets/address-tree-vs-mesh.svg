@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="960" viewBox="0 0 700 960" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">The tree was for addresses; the network is a mesh</title>
+<desc id="d">Two panels. Top: IANA allocates address blocks down to regional registries, ISPs and a subscriber who receives one public address, with a NAT box beneath where private addresses are invisible outside. Bottom: six FIPS nodes — a phone, three TollGates, an exit and a server — connected as a mesh, each deriving its IPv6 address from its own key, with paid hops marked on several edges.</desc>
+<rect width="700" height="960" fill="#fdfcf9"/>
+<text x="36" y="50" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">1 · Addresses were a tree</text>
+<text x="36" y="76" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">Public addresses have to be unique, so they are allocated from the top.</text>
+<text x="36" y="94" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">A household gets one; NAT recycles private space underneath it.</text>
+<rect x="236" y="128" width="228" height="48" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="350.0" y="150.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">IANA</text>
+<text x="350.0" y="168.0" font-size="11" font-weight="400" text-anchor="middle" fill="#4b5563">the global pool</text>
+<rect x="236" y="196" width="228" height="48" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="350.0" y="218.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">Regional registries</text>
+<text x="350.0" y="236.0" font-size="11" font-weight="400" text-anchor="middle" fill="#4b5563">RIPE · ARIN · APNIC</text>
+<rect x="236" y="264" width="228" height="48" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="350.0" y="286.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">ISP / LIR</text>
+<text x="350.0" y="304.0" font-size="11" font-weight="400" text-anchor="middle" fill="#4b5563">an allocated block</text>
+<rect x="236" y="332" width="228" height="48" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="350.0" y="354.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">You</text>
+<text x="350.0" y="372.0" font-size="11" font-weight="400" text-anchor="middle" fill="#4b5563">one public address</text>
+<line x1="350.0" y1="176" x2="350.0" y2="188" stroke="#14181f" stroke-width="2"/><path d="M345.0,182 L350.0,190 L355.0,182 Z" fill="#14181f"/>
+<line x1="350.0" y1="244" x2="350.0" y2="256" stroke="#14181f" stroke-width="2"/><path d="M345.0,250 L350.0,258 L355.0,250 Z" fill="#14181f"/>
+<line x1="350.0" y1="312" x2="350.0" y2="324" stroke="#14181f" stroke-width="2"/><path d="M345.0,318 L350.0,326 L355.0,318 Z" fill="#14181f"/>
+<rect x="236" y="400" width="228" height="48" rx="9" fill="#f9fafb" stroke="#c7ced9" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="350.0" y="422.0" font-size="14" font-weight="600" text-anchor="middle" fill="#4b5563">NAT</text>
+<text x="350.0" y="440.0" font-size="11" font-weight="400" text-anchor="middle" fill="#4b5563">192.168.x.x — invisible outside</text>
+<line x1="350.0" y1="380" x2="350.0" y2="392" stroke="#14181f" stroke-width="2"/><path d="M345.0,386 L350.0,394 L355.0,386 Z" fill="#14181f"/>
+<text x="36" y="476" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">Below the NAT box, nobody can reach you — including anyone who wants to pay you.</text>
+<line x1="36" y1="504" x2="664" y2="504" stroke="#e5e7eb" stroke-width="1.6"/>
+<text x="36" y="546" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">2 · With FIPS, the network is a mesh</text>
+<text x="36" y="572" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">Every TollGate is a FIPS node. It derives its IPv6 address from its own key,</text>
+<text x="36" y="590" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">so there is no public/private split, no NAT, and no parent to allocate from.</text>
+<line x1="162.0" y1="720.0" x2="324.0" y2="670.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="162.0" y1="720.0" x2="324.0" y2="800.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="324.0" y1="670.0" x2="324.0" y2="800.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="324.0" y1="670.0" x2="486.0" y2="735.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="324.0" y1="800.0" x2="486.0" y2="735.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="486.0" y1="735.0" x2="600.0" y2="660.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="486.0" y1="735.0" x2="600.0" y2="810.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="324.0" y1="670.0" x2="600.0" y2="660.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="324.0" y1="800.0" x2="600.0" y2="810.0" stroke="#c7ced9" stroke-width="1.8"/>
+<line x1="324.0" y1="670.0" x2="486.0" y2="735.0" stroke="#15803d" stroke-width="2.6"/>
+<text x="405.0" y="695.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15803d">ecash</text>
+<line x1="486.0" y1="735.0" x2="600.0" y2="660.0" stroke="#15803d" stroke-width="2.6"/>
+<text x="543.0" y="690.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15803d">ecash</text>
+<line x1="486.0" y1="735.0" x2="600.0" y2="810.0" stroke="#15803d" stroke-width="2.6"/>
+<text x="543.0" y="765.5" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15803d">ecash</text>
+<rect x="110" y="700" width="104" height="40" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="162.0" y="725.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">phone</text>
+<rect x="272" y="650" width="104" height="40" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="324.0" y="675.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">gate A</text>
+<rect x="272" y="780" width="104" height="40" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="324.0" y="805.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">gate B</text>
+<rect x="434" y="715" width="104" height="40" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="486.0" y="740.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">gate C</text>
+<rect x="548" y="640" width="104" height="40" rx="9" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+<text x="600.0" y="665.0" font-size="14" font-weight="600" text-anchor="middle" fill="#15803d">exit</text>
+<rect x="548" y="790" width="104" height="40" rx="9" fill="#ffffff" stroke="#c7ced9" stroke-width="1.6"/>
+<text x="600.0" y="815.0" font-size="14" font-weight="600" text-anchor="middle" fill="#14181f">server</text>
+<text x="36" y="872" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">Each node's address is derived from its key, so any node can reach any other.</text>
+<text x="36" y="896" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">Payment can follow any edge — not only upward, and not only to a parent.</text>
+<line x1="60" y1="926" x2="108" y2="926" stroke="#15803d" stroke-width="2.6"/>
+<text x="118" y="930" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">a paid hop</text>
+</svg>

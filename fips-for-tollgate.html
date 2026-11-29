@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FIPS is useful to TollGate — TollGate Thoughts</title>
+<meta name="description" content="Self-generated identity, no public-IP authority, chained TollGates, and FIPS exit nodes for mobile gateways.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/fips-for-tollgate.html">
+<meta property="og:title" content="How FIPS is useful to TollGate">
+<meta property="og:description" content="Self-generated identity, no public-IP authority, chained TollGates, and FIPS exit nodes for mobile gateways.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">prototype / integration</p>
+            <h1>How FIPS is useful to TollGate</h1>
+            <p class="lede">Self-generated identity, no public-IP authority, chained TollGates, and FIPS exit nodes for mobile gateways.</p>
+            <h2 id="what-it-is">What it is</h2>
+<p>FIPS is a mesh networking stack where identity is a public key, not an address assigned by an ISP. That changes what a TollGate network can become.</p>
+<p>With ordinary IP, a TollGate chain runs into NAT and private address ranges. If my gate connects to yours, your DHCP server gives me a private address. If the network grows, someone still needs a public IP address, and public addresses are allocated down a tree that starts at IANA. TollGate can move the cost of connectivity to users, but it cannot make the underlying address system self-sovereign.</p>
+<figure>
+<img src="assets/address-tree-vs-mesh.png" alt="Two panels. Top: IANA allocates blocks to regional registries, then ISPs, then a subscriber with one public address and a NAT box beneath. Bottom: six FIPS nodes, including three TollGates, connected as a mesh, each address derived from its own key." />
+<figcaption aria-hidden="true">Two panels. Top: IANA allocates blocks to regional registries, then ISPs, then a subscriber with one public address and a NAT box beneath. Bottom: six FIPS nodes, including three TollGates, connected as a mesh, each address derived from its own key.</figcaption>
+</figure>
+<p><em>Above: addresses are allocated downward, and everything behind NAT is unreachable. Below: every TollGate is a FIPS node, so there is no public/private split, no NAT, and no parent to pay.</em></p>
+<p>FIPS replaces that with a public key mapped to an IPv6 address. You generate the identity yourself. There is no private/public split that requires an authority to allocate space, and no central map that has to be current for routing to work.</p>
+<h2 id="what-exists-today">What exists today</h2>
+<p>TollGate can use FIPS as the transport instead of relying only on captive portals. The low-layer repository has a live three-node FIPS-local UDP service, exercised in the lab. FIPS exit nodes are also being developed: a node with a normal internet uplink can enforce per-user access for traffic that reaches it through FIPS.</p>
+<p>A phone cannot run the firewall rules a captive portal uses to open and close a session. A FIPS exit node enforces that policy outside the phone, which makes a phone-based gateway conceivable.</p>
+<h2 id="why-it-matters-to-tollgate-and-bitcoin">Why it matters to TollGate and Bitcoin</h2>
+<p>FIPS turns independent TollGates into a mesh that can bridge distance. People who do not know each other can each build a piece, and the pieces interoperate without a central ISP or address authority. TollGate is the payment path between them.</p>
+<p>For Bitcoin, that means connectivity infrastructure can be built and paid for by its users, including in places where no ISP will build. It also means a miner or node can be reachable without asking an authority for an address.</p>
+<p>Because every gate has its own identity, payment can follow any edge in the mesh, not only upward to a parent. A hop is billable because it carries your bytes, not because it owns your address.</p>
+<h2 id="status">Status</h2>
+<p><strong>Prototype / integration.</strong> The FIPS-local service and low-layer work are real prototypes. FIPS exit nodes are being developed by <strong>freaky (fr34aky)</strong>. Upstream FIPS behaviour is not controlled by this project, and no upstream changes are promised.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>The FIPS-local service and the lab work are real. Beyond that:</p>
+<ul>
+<li>FIPS exit nodes that enforce per-user access, which is freaky’s work</li>
+<li>a phone-based gateway, not just a phone client</li>
+<li>chained gates without NAT</li>
+<li>upstream conversations, without assuming they land</li>
+</ul>
+<h2 id="get-involved">Get involved</h2>
+<ul>
+<li><a href="https://github.com/c03rad0r/low-layer-tollgate-exploration"><code>low-layer-tollgate-exploration</code></a> — evidence and design.</li>
+<li><a href="https://github.com/jmcorgan/fips"><code>fips</code></a> — upstream.</li>
+<li><a href="https://github.com/fr34aky">freaky (fr34aky)</a> — exit nodes.</li>
+<li><a href="https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-suite-wrt"><code>tollgate-suite-wrt</code></a> and <a href="https://gitworkshop.dev/npub1hw6amg8p24ne08c9gdq8hhpqx0t0pwanpae9z25crn7m9uy7yarse465gr/relay.ngit.dev/tollgate-fleet"><code>tollgate-fleet</code></a> — Origami74’s integrations.</li>
+</ul>
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="low-layer-fips.html">Next: Low-layer TollGate under FIPS →</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>
