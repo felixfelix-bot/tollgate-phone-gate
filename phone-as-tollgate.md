@@ -250,6 +250,48 @@ with a byte counter** — a smaller, separate component. The three real items:
    either refunds or strands everyone, and both are money bugs. Your app needs its own persistent
    ledger because the exit's is memory-only too.
 
+## Proof of work as payment: measured, and it does not hold
+
+If a customer has no wallet and no app, one obvious idea is to let them mine their own ecash — hand
+them a block template, take the shares. It is worth killing properly rather than waving away, so it
+was measured.
+
+SHA-256d was compiled to `wasm32` with `clang -O3` (midstate, two compressions per nonce), run in
+V8, and self-checked by reproducing the genesis block hash. Result: **833 kH/s on one core** of an
+i5-8350U, which cross-checks against real in-browser phone measurements (Pixel 9 ≈ 837 kH/s, Galaxy
+S24 ≈ 1.24 MH/s, iPhone 12 ≈ 620 kH/s).
+
+At today's chain state (difficulty 145.09 T, hashprice ≈ $25.84/PH/day):
+
+| | value |
+|---|---|
+| one hash | $2.99e-19 |
+| a mid-range phone, full CPU, 24/7 | **$2.2e-8/day** |
+| 30 seconds of phone work | $7.5e-12 |
+| one sat (one 21 MiB step) | 1.99e15 hashes = **75 years of a Pixel 9** |
+| days to earn $0.50 | 23 million |
+
+The gap is about **eleven orders of magnitude**, and it is structural: block difficulty is a global
+constant you cannot negotiate, so a share's expected value is fixed at ~$1e-19 no matter what you
+price your access at.
+
+The variants that get proposed do not survive either:
+
+- **Anti-Sybil gate** — the only sound use, and weak: a phone at 0.84 MH/s against a GPU at 2.5 GH/s
+  is a 3,000× attacker advantage, and a few minutes of free-tier cloud VM mints a week of tokens.
+- **Pay expected value** — impossible. The payment is eight orders below one sat, the smallest
+  representable token.
+- **Lottery** — a ticket is worth $9e-12; to be worth $0.50 the jackpot must be ~$10^16.
+
+**Real ecash mining does exist**, and it is worth knowing about: `vnprc/hashpool` is a Stratum V2
+fork where each accepted share mints an **eHash** Cashu token, with a working CDK mint. But it is
+**testnet4-only and early**, and the Cashu blog's own announcement says "your ehash will be rugged."
+No project anywhere does browser → ecash.
+
+So: don't call it "mine and pay." If PoW appears at all it is *"prove you're human"* — difficulty 4–5,
+about a second — or a free tier gated by work rather than money. The honest mining path is an ASIC or
+a Bitaxe behind the gate, where the numbers are thin but real, not a browser.
+
 ## What FIPS already gives you
 
 ![Two panels. Left: a toolkit app containing a MAC and hotspot layer above the fips library, with
@@ -320,6 +362,72 @@ Meanwhile the zero-install path is not a PWA wallet — a Cashu token is a **bea
 can redeem it against the mint without the client doing any cryptography. Sell a QR, accept a pasted
 string. That works on any phone with a camera.
 
+### The tier-1 wallet has a prerequisite I understated
+
+I originally drew the captive-portal wallet as working from a plain-HTTP page. It does not, and this
+is the single hardest prerequisite in the design. It was measured on this LAN rather than assumed —
+a page served from `http://192.168.x.x` was probed for each API:
+
+| API | `http://192.168.x.x` | `https://192.168.x.x` |
+|---|---|---|
+| `crypto.subtle` | **`undefined`** | object |
+| Service Worker | **absent** | registers |
+| `caches` | **`undefined`** | object |
+| `navigator.storage` | **absent** | present |
+| `crypto.getRandomValues` | works | works |
+| `localStorage` / IndexedDB | work | work |
+
+That is by specification: W3C Secure Contexts grants "potentially trustworthy" only to `https`,
+`127.0.0.0/8`, `::1/128` and `localhost`. A 192.168 address is not on the list. So a plain-HTTP
+captive portal loses `crypto.subtle`, service workers, the camera and install prompts in one stroke.
+
+The trap underneath it: `crypto.getRandomValues` keeps working in an insecure context, so
+`if (crypto)` passes and `.digest()` throws later. And WebCrypto has no secp256k1 at all — only
+P-256/384/521 and Ed25519/X25519 — so Cashu's BDHKE and Schnorr need shipped WASM **regardless** of
+transport.
+
+The good news, also measured: Cashu does not need `crypto.subtle`. A hand-written NUT-00 BDHKE on
+`@noble/curves` produced byte-identical `B_` and `C` to cashu-ts, in an insecure origin where
+`subtle` was `undefined`. The crypto is not the blocker. **The certificate is.** A self-signed cert
+does not help either — nobody taps through a warning in a captive-portal mini-browser, so the portal
+needs a real CA-trusted name resolving to the router. That is a deployment problem, and it gates
+every tier above 0.
+
+## If value ever touches the browser
+
+One finding deserves to be a design rule rather than a caveat, because it is where a zero-install flow
+quietly loses money.
+
+A captive-portal tab is destroyed after authentication — that is normal captive-portal behaviour, not a
+bug. The WBA's captive-portal documentation states that browser behaviour varies in "memory usage,
+local storage, JavaScript support," and that written cookies are destroyed when the mini-browser
+closes. `navigator.storage.persist()` returned **false** for an ephemeral portal origin in testing, and
+a portal tab will essentially never be granted persistent storage.
+
+The loss scenario, spelled out:
+
+1. Customer connects, the portal generates a seed into IndexedDB, mints 64 sats, pays.
+2. The router sees a valid unspent token and provisions access.
+3. The captive-portal tab closes. **The change proofs are gone.**
+4. If the seed lived in the same evicted store, there is nothing to restore from.
+
+That is the default outcome, not an edge case. So the rule is: **never let the browser hold value
+across the auth boundary.** Value should exist only as (a) a BOLT11 invoice the user pays, or (b) a
+token the router has already accepted. No change, no leftovers. Price in exact sats per step so there
+is no change proof to lose, and use NUT-08 to sweep any Lightning overpayment — that is precisely what
+it is for.
+
+On iOS the pressure is stronger: WebKit's ITP deletes all script-writable storage after seven days of
+Safari use without interaction on the site. Home-Screen web apps are exempt from that cap, but a
+captive-portal tab is not, and an installed PWA is post-purchase by definition. (I had this backwards
+earlier — the seven-day cap does not apply to installed web apps, only to script-written cookies and to
+ordinary tabs.)
+
+One further note for anyone building the portal: Android's captive portal is a **WebView** by default,
+not real Chrome, unless the portal implements RFC 8908 and returns
+`x-android-use-custom-tabs: 361335020`. That is a cheap win with a large capability difference, and it
+was verified against AOSP.
+
 ## Verdict
 
 - **On stock Android: Model B is impossible.** Not "hard" — impossible. Two independent
@@ -387,6 +495,15 @@ Everything above came from source, not summaries.
   `src/node/mod.rs` `enable_app_owned_*`, `src/ipv6tun/tun.rs` Android platform stubs.
 - **Pool arithmetic**: computed, not assumed — the table above was generated by evaluating the actual
   `inner_ipv4()` bit logic against real addresses.
+- **Secure-context behaviour**: probed against a page served from this LAN over both plain HTTP and
+  HTTPS — `crypto.subtle`, service workers, `caches` and `navigator.storage` all absent over HTTP.
+  Crypto feasibility cross-checked by hand-writing NUT-00 BDHKE and byte-matching `B_` and `C`
+  against `cashu-ts` in an insecure origin.
+- **Proof-of-work numbers**: SHA-256d compiled to `wasm32` with `clang -O3`, run in V8, self-checked
+  by reproducing the genesis block hash; cross-checked against published in-browser phone hashrates.
+- **Browser capability matrix**: 20 API rows against iOS and Android behaviour, drawn from
+  caniuse/MDN BCD, WebKit's storage-policy posts and AOSP; uncertain items marked unverified rather
+  than guessed.
 
 **What I did not do:** run this on a physical Android device. There was no device and no Android SDK
 on this machine, so I confirmed the two walls at the API-definition level, which is where the

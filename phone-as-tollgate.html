@@ -254,6 +254,53 @@ inner = 100.64.(bits &gt;&gt; 8).(bits &amp; 0xFF)</code></pre>
 <li><strong>Pool addresses that vary bytes 1–3</strong> — a /48 per customer, as computed above.</li>
 <li><strong>State that survives being killed.</strong> Android kills background processes. A memory-only ledger either refunds or strands everyone, and both are money bugs. Your app needs its own persistent ledger because the exit’s is memory-only too.</li>
 </ol>
+<h2 id="proof-of-work-as-payment-measured-and-it-does-not-hold">Proof of work as payment: measured, and it does not hold</h2>
+<p>If a customer has no wallet and no app, one obvious idea is to let them mine their own ecash — hand them a block template, take the shares. It is worth killing properly rather than waving away, so it was measured.</p>
+<p>SHA-256d was compiled to <code>wasm32</code> with <code>clang -O3</code> (midstate, two compressions per nonce), run in V8, and self-checked by reproducing the genesis block hash. Result: <strong>833 kH/s on one core</strong> of an i5-8350U, which cross-checks against real in-browser phone measurements (Pixel 9 ≈ 837 kH/s, Galaxy S24 ≈ 1.24 MH/s, iPhone 12 ≈ 620 kH/s).</p>
+<p>At today’s chain state (difficulty 145.09 T, hashprice ≈ $25.84/PH/day):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>one hash</td>
+<td>$2.99e-19</td>
+</tr>
+<tr class="even">
+<td>a mid-range phone, full CPU, 24/7</td>
+<td><strong>$2.2e-8/day</strong></td>
+</tr>
+<tr class="odd">
+<td>30 seconds of phone work</td>
+<td>$7.5e-12</td>
+</tr>
+<tr class="even">
+<td>one sat (one 21 MiB step)</td>
+<td>1.99e15 hashes = <strong>75 years of a Pixel 9</strong></td>
+</tr>
+<tr class="odd">
+<td>days to earn $0.50</td>
+<td>23 million</td>
+</tr>
+</tbody>
+</table>
+<p>The gap is about <strong>eleven orders of magnitude</strong>, and it is structural: block difficulty is a global constant you cannot negotiate, so a share’s expected value is fixed at ~$1e-19 no matter what you price your access at.</p>
+<p>The variants that get proposed do not survive either:</p>
+<ul>
+<li><strong>Anti-Sybil gate</strong> — the only sound use, and weak: a phone at 0.84 MH/s against a GPU at 2.5 GH/s is a 3,000× attacker advantage, and a few minutes of free-tier cloud VM mints a week of tokens.</li>
+<li><strong>Pay expected value</strong> — impossible. The payment is eight orders below one sat, the smallest representable token.</li>
+<li><strong>Lottery</strong> — a ticket is worth $9e-12; to be worth $0.50 the jackpot must be ~$10^16.</li>
+</ul>
+<p><strong>Real ecash mining does exist</strong>, and it is worth knowing about: <code>vnprc/hashpool</code> is a Stratum V2 fork where each accepted share mints an <strong>eHash</strong> Cashu token, with a working CDK mint. But it is <strong>testnet4-only and early</strong>, and the Cashu blog’s own announcement says “your ehash will be rugged.” No project anywhere does browser → ecash.</p>
+<p>So: don’t call it “mine and pay.” If PoW appears at all it is <em>“prove you’re human”</em> — difficulty 4–5, about a second — or a free tier gated by work rather than money. The honest mining path is an ASIC or a Bitaxe behind the gate, where the numbers are thin but real, not a browser.</p>
 <h2 id="what-fips-already-gives-you">What FIPS already gives you</h2>
 <figure>
 <img src="assets/phone-fips-library.png" alt="Two panels. Left: a toolkit app containing a MAC and hotspot layer above the fips library, with the TUN handoff between them shown as app-owned, and a red box listing what fips should not learn. Right: the three separated layers — app, fips library, fips-exitd — and the list of what fips must add." />
@@ -287,6 +334,65 @@ Node::enable_app_owned_ble_radio() -&gt; Arc&lt;BleRadioSlot&gt;</code></pre>
 </ul>
 <p>Which is why the practical key is a <strong>small free allowance before payment</strong> (say 10 MB). Without it the customer cannot download the app they need in order to pay. That single design decision is what makes Model A usable at all.</p>
 <p>Meanwhile the zero-install path is not a PWA wallet — a Cashu token is a <strong>bearer string</strong>. The exit can redeem it against the mint without the client doing any cryptography. Sell a QR, accept a pasted string. That works on any phone with a camera.</p>
+<h3 id="the-tier-1-wallet-has-a-prerequisite-i-understated">The tier-1 wallet has a prerequisite I understated</h3>
+<p>I originally drew the captive-portal wallet as working from a plain-HTTP page. It does not, and this is the single hardest prerequisite in the design. It was measured on this LAN rather than assumed — a page served from <code>http://192.168.x.x</code> was probed for each API:</p>
+<table>
+<thead>
+<tr class="header">
+<th>API</th>
+<th><code>http://192.168.x.x</code></th>
+<th><code>https://192.168.x.x</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>crypto.subtle</code></td>
+<td><strong><code>undefined</code></strong></td>
+<td>object</td>
+</tr>
+<tr class="even">
+<td>Service Worker</td>
+<td><strong>absent</strong></td>
+<td>registers</td>
+</tr>
+<tr class="odd">
+<td><code>caches</code></td>
+<td><strong><code>undefined</code></strong></td>
+<td>object</td>
+</tr>
+<tr class="even">
+<td><code>navigator.storage</code></td>
+<td><strong>absent</strong></td>
+<td>present</td>
+</tr>
+<tr class="odd">
+<td><code>crypto.getRandomValues</code></td>
+<td>works</td>
+<td>works</td>
+</tr>
+<tr class="even">
+<td><code>localStorage</code> / IndexedDB</td>
+<td>work</td>
+<td>work</td>
+</tr>
+</tbody>
+</table>
+<p>That is by specification: W3C Secure Contexts grants “potentially trustworthy” only to <code>https</code>, <code>127.0.0.0/8</code>, <code>::1/128</code> and <code>localhost</code>. A 192.168 address is not on the list. So a plain-HTTP captive portal loses <code>crypto.subtle</code>, service workers, the camera and install prompts in one stroke.</p>
+<p>The trap underneath it: <code>crypto.getRandomValues</code> keeps working in an insecure context, so <code>if (crypto)</code> passes and <code>.digest()</code> throws later. And WebCrypto has no secp256k1 at all — only P-256/384/521 and Ed25519/X25519 — so Cashu’s BDHKE and Schnorr need shipped WASM <strong>regardless</strong> of transport.</p>
+<p>The good news, also measured: Cashu does not need <code>crypto.subtle</code>. A hand-written NUT-00 BDHKE on <code>@noble/curves</code> produced byte-identical <code>B_</code> and <code>C</code> to cashu-ts, in an insecure origin where <code>subtle</code> was <code>undefined</code>. The crypto is not the blocker. <strong>The certificate is.</strong> A self-signed cert does not help either — nobody taps through a warning in a captive-portal mini-browser, so the portal needs a real CA-trusted name resolving to the router. That is a deployment problem, and it gates every tier above 0.</p>
+<h2 id="if-value-ever-touches-the-browser">If value ever touches the browser</h2>
+<p>One finding deserves to be a design rule rather than a caveat, because it is where a zero-install flow quietly loses money.</p>
+<p>A captive-portal tab is destroyed after authentication — that is normal captive-portal behaviour, not a bug. The WBA’s captive-portal documentation states that browser behaviour varies in “memory usage, local storage, JavaScript support,” and that written cookies are destroyed when the mini-browser closes. <code>navigator.storage.persist()</code> returned <strong>false</strong> for an ephemeral portal origin in testing, and a portal tab will essentially never be granted persistent storage.</p>
+<p>The loss scenario, spelled out:</p>
+<ol type="1">
+<li>Customer connects, the portal generates a seed into IndexedDB, mints 64 sats, pays.</li>
+<li>The router sees a valid unspent token and provisions access.</li>
+<li>The captive-portal tab closes. <strong>The change proofs are gone.</strong></li>
+<li>If the seed lived in the same evicted store, there is nothing to restore from.</li>
+</ol>
+<p>That is the default outcome, not an edge case. So the rule is: <strong>never let the browser hold value across the auth boundary.</strong> Value should exist only as (a) a BOLT11 invoice the user pays, or (b) a token the router has already accepted. No change, no leftovers. Price in exact sats per step so there is no change proof to lose, and use NUT-08 to sweep any Lightning overpayment — that is precisely what it is for.</p>
+<p>On iOS the pressure is stronger: WebKit’s ITP deletes all script-writable storage after seven days of Safari use without interaction on the site. Home-Screen web apps are exempt from that cap, but a captive-portal tab is not, and an installed PWA is post-purchase by definition. (I had this backwards earlier — the seven-day cap does not apply to installed web apps, only to script-written cookies and to ordinary tabs.)</p>
+<p>One further note for anyone building the portal: Android’s captive portal is a <strong>WebView</strong> by default, not real Chrome, unless the portal implements RFC 8908 and returns <code>x-android-use-custom-tabs: 361335020</code>. That is a cheap win with a large capability difference, and it was verified against AOSP.</p>
 <h2 id="verdict">Verdict</h2>
 <ul>
 <li><strong>On stock Android: Model B is impossible.</strong> Not “hard” — impossible. Two independent signature/permission walls.</li>
@@ -315,6 +421,9 @@ Node::enable_app_owned_ble_radio() -&gt; Arc&lt;BleRadioSlot&gt;</code></pre>
 <li><strong>Exit accounting</strong>: <code>fips-exit</code> <code>src/main.rs</code> — <code>inner_ipv4()</code>, <code>seat()</code>, <code>by_v6</code>, <code>MAX_MEMBERS = 32</code>, <code>HOLD_DOWN = 300s</code>.</li>
 <li><strong>FIPS embedding</strong>: <code>fips-upstream</code> <code>Cargo.toml</code>, <code>.github/workflows/ci.yml</code> <code>android-check</code>, <code>src/node/mod.rs</code> <code>enable_app_owned_*</code>, <code>src/ipv6tun/tun.rs</code> Android platform stubs.</li>
 <li><strong>Pool arithmetic</strong>: computed, not assumed — the table above was generated by evaluating the actual <code>inner_ipv4()</code> bit logic against real addresses.</li>
+<li><strong>Secure-context behaviour</strong>: probed against a page served from this LAN over both plain HTTP and HTTPS — <code>crypto.subtle</code>, service workers, <code>caches</code> and <code>navigator.storage</code> all absent over HTTP. Crypto feasibility cross-checked by hand-writing NUT-00 BDHKE and byte-matching <code>B_</code> and <code>C</code> against <code>cashu-ts</code> in an insecure origin.</li>
+<li><strong>Proof-of-work numbers</strong>: SHA-256d compiled to <code>wasm32</code> with <code>clang -O3</code>, run in V8, self-checked by reproducing the genesis block hash; cross-checked against published in-browser phone hashrates.</li>
+<li><strong>Browser capability matrix</strong>: 20 API rows against iOS and Android behaviour, drawn from caniuse/MDN BCD, WebKit’s storage-policy posts and AOSP; uncertain items marked unverified rather than guessed.</li>
 </ul>
 <p><strong>What I did not do:</strong> run this on a physical Android device. There was no device and no Android SDK on this machine, so I confirmed the two walls at the API-definition level, which is where the constraint actually lives. A rooted phone would falsify or confirm it in five minutes: the fastest check is whether <code>setBlockedClientList</code> throws <code>SecurityException</code> on a non-platform-signed build.</p>
 
