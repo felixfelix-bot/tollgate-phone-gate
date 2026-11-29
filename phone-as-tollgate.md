@@ -158,11 +158,11 @@ iOS at all.**
 
 ## The bypass blocks IP forwarding. It does not block a UDP socket.
 
-![Two panels. Left, in red: the gateway model, where a keyless device's traffic is forwarded in the
-kernel and never enters the app's tun, so it cannot be counted or sold. Right, in green: the peer
-model, where a customer phone running fips binds a socket to the Wi-Fi interface and the packet
-arrives at the seller's node as an ordinary UDP datagram. A middle band states the one-sentence
-distinction.](assets/phone-bypass.png)
+![Two panels, same naming as the previous figure. Left, in green: Model A, the peer model, where
+customer and seller are both fips nodes and a customer phone's packet arrives at the seller's node as
+an ordinary UDP datagram. Right, in red: Model B, the gateway model, where only the seller runs fips
+and a keyless device's traffic is forwarded in the kernel, never entering the app's tun, so it cannot
+be counted or sold. A middle band states the one-sentence distinction.](assets/phone-bypass.png)
 
 That distinction is the whole thing, and it is narrower than "the phone can't be a gate."
 
