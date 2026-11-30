@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Why a relay inside the mesh: discovery without the public internet</title>
+<desc id="d">Two discovery paths. Without a mesh relay, an exit publishes its advert to public Nostr relays, and a client on a network with no internet cannot reach any of them, so it finds nothing. With a relay reachable only over fips, the exit publishes there as well, and a client that has mesh connectivity can query it directly, so finding works even with no public internet at all. mDNS is the third path, local only, after association. The relay carries the advert, not the traffic.</desc>
+
+<rect width="1240" height="720" fill="#fdfcf9"/>
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">Why a relay inside the mesh: finding exits with no public internet</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">A FIPS access network deliberately has no internet. A public relay is unreachable from it. So the advert needs somewhere else to live.</text>
+
+<!-- ============ BEFORE ============ -->
+<rect x="24" y="94" width="592" height="252" rx="10" fill="#fdf2f5" stroke="#9f1239" stroke-width="1.5"/>
+<text x="40" y="118" font-size="13" font-weight="700" fill="#9f1239">Before: only public relays</text>
+<text x="40" y="138" font-size="10.5" fill="#4b5563">Works from a laptop with internet. Finds nothing on a gate's Wi-Fi.</text>
+
+<rect x="44" y="156" width="140" height="56" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="56" y="176" font-size="10.5" font-weight="700" fill="#14181f">exit node</text>
+<text x="56" y="192" font-size="9.5" fill="#4b5563">publishes advert</text>
+
+<line x1="188" y1="184" x2="228" y2="184" stroke="#15803d" stroke-width="1.5"/>
+<text x="190" y="176" font-size="8" fill="#15803d">ok</text>
+
+<rect x="232" y="156" width="150" height="56" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="244" y="176" font-size="10.5" font-weight="700" fill="#14181f">public relays</text>
+<text x="244" y="192" font-size="9.5" fill="#4b5563">need the internet</text>
+
+<line x1="386" y1="184" x2="426" y2="184" stroke="#9f1239" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="388" y="176" font-size="12" fill="#9f1239">✗</text>
+
+<rect x="430" y="156" width="160" height="56" rx="6" fill="#ffffff" stroke="#9f1239"/>
+<text x="442" y="176" font-size="10.5" font-weight="700" fill="#14181f">client on the gate</text>
+<text x="442" y="192" font-size="9.5" fill="#9f1239">has no internet yet</text>
+
+<text x="44" y="240" font-size="10" fill="#4b5563">The client is on an open SSID that serves DHCP and mDNS and</text>
+<text x="44" y="256" font-size="10" fill="#4b5563">deliberately no upstream. It cannot reach a public relay, so "find"</text>
+<text x="44" y="272" font-size="10" fill="#4b5563">returns nothing — and this is exactly the moment it needs an exit.</text>
+
+<rect x="44" y="288" width="548" height="44" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="56" y="308" font-size="10" fill="#9f1239">The chicken-and-egg: finding an exit requires the internet the exit would provide.</text>
+<text x="56" y="324" font-size="9.5" fill="#525a68">Public relays are a single point of failure even when you do have connectivity — some refuse a busy address.</text>
+
+<!-- ============ AFTER ============ -->
+<rect x="636" y="94" width="580" height="252" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="652" y="118" font-size="13" font-weight="700" fill="#15803d">After: also a relay inside the mesh</text>
+<text x="652" y="138" font-size="10.5" fill="#4b5563">A relay reachable only over fips. No public internet needed at all.</text>
+
+<rect x="656" y="156" width="130" height="56" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="668" y="176" font-size="10.5" font-weight="700" fill="#14181f">exit node</text>
+<text x="668" y="192" font-size="9.5" fill="#4b5563">publishes to both</text>
+
+<line x1="790" y1="184" x2="826" y2="184" stroke="#15803d" stroke-width="1.5"/>
+
+<rect x="830" y="156" width="164" height="56" rx="6" fill="#ecfdf3" stroke="#15803d" stroke-width="1.4"/>
+<text x="842" y="176" font-size="10.5" font-weight="700" fill="#15803d">relay on the mesh</text>
+<text x="842" y="192" font-size="9.5" fill="#4b5563">fips-only reachable</text>
+
+<line x1="998" y1="184" x2="1034" y2="184" stroke="#15803d" stroke-width="1.5"/>
+
+<rect x="1038" y="156" width="162" height="56" rx="6" fill="#ffffff" stroke="#15803d"/>
+<text x="1050" y="176" font-size="10.5" font-weight="700" fill="#14181f">client on the gate</text>
+<text x="1050" y="192" font-size="9.5" fill="#15803d">finds it over fips</text>
+
+<text x="656" y="240" font-size="10" fill="#4b5563">If you have connectivity to the broader mesh, "find" works globally —</text>
+<text x="656" y="256" font-size="10" fill="#4b5563">the advert travels over the overlay, not over the internet. mDNS then</text>
+<text x="656" y="272" font-size="10" fill="#4b5563">covers the purely local case, once associated.</text>
+
+<rect x="656" y="288" width="544" height="44" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="668" y="308" font-size="10" fill="#15803d">The relay carries the advert, not the traffic. Data still goes exit-ward directly.</text>
+<text x="668" y="324" font-size="9.5" fill="#525a68">It also removes the public-relay single point of failure for anyone on the mesh.</text>
+
+<!-- ============ THREE PATHS ============ -->
+<rect x="24" y="366" width="1192" height="164" rx="10" fill="#f4f5f7" stroke="#525a68" stroke-width="1.5"/>
+<text x="40" y="390" font-size="13" font-weight="700" fill="#14181f">Three discovery paths, and when each one applies</text>
+
+<rect x="40" y="404" width="378" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="52" y="424" font-size="11" font-weight="700" fill="#15803d">1 · Nostr over the mesh (global)</text>
+<text x="52" y="444" font-size="10" fill="#4b5563">Works from anywhere with mesh connectivity.</text>
+<text x="52" y="460" font-size="10" fill="#4b5563">No public internet, no public relay needed.</text>
+<text x="52" y="478" font-size="10" fill="#15803d">New today. The answer to "if you can reach the mesh".</text>
+<text x="52" y="496" font-size="9.5" fill="#525a68">Finds exits beyond the local network.</text>
+
+<rect x="430" y="404" width="378" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="442" y="424" font-size="11" font-weight="700" fill="#0e7490">2 · mDNS (local)</text>
+<text x="442" y="444" font-size="10" fill="#4b5563">After association only. `_fips._udp.local.`</text>
+<text x="442" y="460" font-size="10" fill="#4b5563">Finds exits on the same L2 link.</text>
+<text x="442" y="478" font-size="10" fill="#0e7490">Arriving "later" per André. Native apps only.</text>
+<text x="442" y="496" font-size="9.5" fill="#525a68">No browser can ever resolve DNS-SD.</text>
+
+<rect x="820" y="404" width="380" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="832" y="424" font-size="11" font-weight="700" fill="#525a68">3 · Public relays (fallback)</text>
+<text x="832" y="444" font-size="10" fill="#4b5563">Needs real internet. Six are in the default list.</text>
+<text x="832" y="460" font-size="10" fill="#4b5563">Used when the mesh is not reachable.</text>
+<text x="832" y="478" font-size="10" fill="#9f1239">Unreliable: some refuse a busy source address.</text>
+<text x="832" y="496" font-size="9.5" fill="#525a68">The reason the mesh relay was added.</text>
+
+<!-- ============ WHY IT MATTERS ============ -->
+<rect x="24" y="546" width="1192" height="120" rx="10" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
+<text x="40" y="570" font-size="12.5" font-weight="700" fill="#0e7490">Why this mattered enough to change the format</text>
+<text x="40" y="592" font-size="10.5" fill="#4b5563">Exit adverts had to change shape: a relay on the mesh is asked over fips, and the answer has to be trusted without a</text>
+<text x="40" y="608" font-size="10.5" fill="#4b5563">certificate authority. So the advert is signed by the exit's own key and carries its npub — the same principle as the rest</text>
+<text x="40" y="624" font-size="10.5" fill="#4b5563">of the system: identity is a key, not an address. Anything built against the old advert shape is now stale.</text>
+<text x="40" y="648" font-size="10" fill="#9f1239">Practical consequence: our consumer client must be re-cut against the new format before any interop test is meaningful.</text>
+
+<text x="30" y="698" font-size="10" fill="#525a68">Verified in fips-exit docs/client.md: "a relay on the mesh first in the default list, which exits publish to and clients ask over fips alone, and six public relays after it".</text>
+
+</svg>

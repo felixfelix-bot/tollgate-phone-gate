@@ -133,6 +133,50 @@
 <li><strong>Phones</strong> can peer and buy, never sell — and they are the only class with Wi-Fi Aware.</li>
 <li><strong>ESP32s</strong> can peer and buy in principle, never sell, and need a routing node to reach anything that is also a leaf.</li>
 </ul>
+<h2 id="two-vocabularies-and-why-they-kept-colliding">Two vocabularies, and why they kept colliding</h2>
+<p>André uses A, B and C. This note, and the one before it, use A and B. They are <strong>not the same axis</strong>, and conflating them is what made the last few exchanges hard to follow.</p>
+<figure>
+<img src="assets/interop-abc.png" alt="Three columns. A: an Android phone running fips2go finds an exit itself, local or global, over Nostr. B: two Android phones find each other’s exit over mDNS on the OpenWrt Wi-Fi, with a warning that fips access points ship with client isolation on. C: a dumb client speaking only IPv4/IPv6 is carried by an OpenWrt router doing NAT to fips, so the router must own the whole ledger. A middle panel maps the three onto the earlier two models: A and B are both Model A, only C is Model B." />
+<figcaption aria-hidden="true">Three columns. A: an Android phone running fips2go finds an exit itself, local or global, over Nostr. B: two Android phones find each other’s exit over mDNS on the OpenWrt Wi-Fi, with a warning that fips access points ship with client isolation on. C: a dumb client speaking only IPv4/IPv6 is carried by an OpenWrt router doing NAT to fips, so the router must own the whole ledger. A middle panel maps the three onto the earlier two models: A and B are both Model A, only C is Model B.</figcaption>
+</figure>
+<p><em>Above: André’s axis is how much the buyer knows about fips. Mine is whether the buyer has a fips identity. Answer both and the confusion dissolves.</em></p>
+<p><strong>André’s axis — awareness:</strong></p>
+<ul>
+<li><strong>A</strong>: the phone finds and uses exits on its own. It knows everything.</li>
+<li><strong>B</strong>: two phones find each other’s exit over mDNS on the Wi-Fi. Both know everything.</li>
+<li><strong>C</strong>: the router carries clients that speak only IP. The client knows nothing.</li>
+</ul>
+<p><strong>My axis — identity:</strong> does the <em>buyer</em> hold a fips key?</p>
+<p>A and B both answer <strong>yes</strong>, so both are Model A in my naming. <strong>Only C is Model B.</strong> That is the whole of the confusion: A and B differ in <em>discovery</em> (global versus local) and in <em>who sells</em>, not in model. The vocabularies are orthogonal, and they answer different questions.</p>
+<h3 id="c-is-the-one-that-extends-the-market-and-the-one-that-costs-the-most">C is the one that extends the market, and the one that costs the most</h3>
+<p>Under C the router becomes both buyer and gate: it buys exit capacity from whatever exit it finds, then distributes it to clients that cannot speak fips at all. That is why André calls it the most work, and his own summary is the honest cost estimate:</p>
+<blockquote>
+<p>“You have to install the exit-client binary for OpenWRT and do all the client management. Who bought what package, has used how much data, etc pp.”</p>
+</blockquote>
+<p>Which is to say: <strong>accounting moves from the exit, where it already works, into the router, where it does not exist yet</strong> — alongside exit search, NAT to fips (<code>fips-gateway</code>, which needs <code>CAP_NET_ADMIN</code> and nftables), and whatever nobody has thought of. And a router doing both roles at once is currently <em>refused</em> by the client software, per its own known-gaps list.</p>
+<p>One correction worth making to my earlier framing: <strong>A, B and C are not alternatives.</strong> They can all run on the same router at the same time, because each is a different kind of client rather than a different network. That is André’s point, and he is right — it is a property of the router’s role, not of the topology.</p>
+<h3 id="b-has-a-conflict-with-fipss-own-default">B has a conflict with FIPS’s own default</h3>
+<p>André says B should work already “when mDNS is enabled on the SSIDs”. There is a catch in FIPS’s own documentation, and it is worth raising before anyone spends time on it:</p>
+<blockquote>
+<p>“AP client isolation is on, so clients cannot reach each other at L2 — two FIPS phones on one router still reach each other through the router at the overlay layer.”</p>
+</blockquote>
+<p>So on a stock FIPS access point, two phones <strong>cannot</strong> address each other directly at layer 2. B as described — phone finds phone over mDNS on the Wi-Fi — needs either client isolation turned off on that SSID, or the router relaying at the overlay layer. Neither is fatal; both are decisions. It is exactly the kind of thing that looks like it should work and does not.</p>
+<h2 id="why-a-relay-inside-the-mesh">Why a relay inside the mesh</h2>
+<p>André changed how exits are announced and found, and added a <strong>Nostr relay reachable only over fips</strong>. That sounds like plumbing; it is actually the fix for a chicken-and-egg problem at the heart of the product.</p>
+<figure>
+<img src="assets/interop-relay.png" alt="Two panels. Before: the exit publishes to public relays, but a client on a gate with no internet cannot reach them, so it finds nothing. After: the exit also publishes to a relay inside the mesh, and a client with mesh connectivity queries it directly, so finding works with no public internet at all. Below, three discovery paths — Nostr over the mesh for global, mDNS for local, public relays as an unreliable fallback." />
+<figcaption aria-hidden="true">Two panels. Before: the exit publishes to public relays, but a client on a gate with no internet cannot reach them, so it finds nothing. After: the exit also publishes to a relay inside the mesh, and a client with mesh connectivity queries it directly, so finding works with no public internet at all. Below, three discovery paths — Nostr over the mesh for global, mDNS for local, public relays as an unreliable fallback.</figcaption>
+</figure>
+<p><em>Above: finding an exit used to require the internet that the exit would provide. Not any more.</em></p>
+<p>A FIPS access network <strong>deliberately has no internet</strong>. A public relay is therefore unreachable from exactly the network whose whole purpose is to sell you connectivity. A client on such a network could not “find” anything.</p>
+<p>The mesh relay fixes that by moving the advert onto the overlay itself:</p>
+<ul>
+<li><strong>Nostr over the mesh</strong> — global, and needs no public internet at all. This is what “later also locally via mDNS” is layered on top of, not a replacement for.</li>
+<li><strong>mDNS</strong> — local, after association only, <code>_fips._udp.local.</code>. Arriving later, per André.</li>
+<li><strong>Public relays</strong> — the fallback, six in the default list, and unreliable: some refuse a source address that many nodes share.</li>
+</ul>
+<p>The relay carries <strong>the advert, not the traffic</strong>. Data still goes exit-ward directly.</p>
+<p>The consequence that matters for integration work: <strong>the advert format changed</strong>. Anything built against the old shape is stale, and that includes our consumer client. It has to be re-cut before any interop test is meaningful — otherwise you are testing against a format the exit no longer publishes.</p>
 <h2 id="where-the-device-classes-overlap">Where the device classes overlap</h2>
 <figure>
 <img src="assets/interop-overlap.png" alt="Three bands. Green overlap band: both classes can run fips as a library, peer over UDP, advertise with mDNS, and publish Nostr adverts. Blue router-only band: hold and drop forwarded packets, see and refuse individual hotspot clients, broadcast vendor IEs. Violet phone-only band: Wi-Fi Aware discovery with no AP, per-app split tunnel, BLE mesh links. Red band below: neither class can make a browser a peer, make mDNS readable from a browser, turn a MAC into an identity, or make iOS a seller." />

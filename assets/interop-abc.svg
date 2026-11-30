@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">André's A, B and C are an awareness axis, not a topology axis</title>
+<desc id="d">Three classes of buyer, same physical network. Class A: an Android phone running fips2go finds an exit itself and uses it, so it knows what fips is. Class B: two Android phones find each other's exit over mDNS on the OpenWrt Wi-Fi and connect, still fips-aware on both ends. Class C: the router carries all clients that speak only IP, so the client knows nothing. Below, a comparison with the earlier Model A and B: A and B both require the buyer to run fips, so they are both Model A; only C is Model B. The difference is who owns the exit and who meters.</desc>
+
+<rect width="1240" height="800" fill="#fdfcf9"/>
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">A, B, C is an awareness axis — not a topology axis</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">Same physical network. Three ways to reach an exit, differing in how much the client knows about fips.</text>
+
+<!-- ============ CLASS A ============ -->
+<rect x="24" y="96" width="382" height="286" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="40" y="120" font-size="13" font-weight="700" fill="#15803d">A · the customer finds the exit itself</text>
+<text x="40" y="140" font-size="10.5" fill="#4b5563">A phone already running fips2go. It knows what fips is.</text>
+
+<rect x="44" y="156" width="150" height="58" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="56" y="176" font-size="10.5" font-weight="700" fill="#14181f">Android phone</text>
+<text x="56" y="192" font-size="9.5" fill="#4b5563">runs fips2go</text>
+<text x="56" y="205" font-size="9.5" fill="#15803d">finds exits itself</text>
+
+<rect x="240" y="156" width="150" height="58" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="252" y="176" font-size="10.5" font-weight="700" fill="#14181f">an exit</text>
+<text x="252" y="192" font-size="9.5" fill="#4b5563">local or global</text>
+<text x="252" y="205" font-size="9.5" fill="#4b5563">found over Nostr</text>
+
+<line x1="196" y1="185" x2="236" y2="185" stroke="#15803d" stroke-width="1.5" marker-end="url(#none)"/>
+
+<text x="44" y="238" font-size="10" fill="#4b5563">The exit may be anywhere: a phone on the</text>
+<text x="44" y="254" font-size="10" fill="#4b5563">same Wi-Fi or a server on the far side of</text>
+<text x="44" y="270" font-size="10" fill="#4b5563">the mesh. The phone does the finding.</text>
+
+<rect x="44" y="292" width="346" height="72" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="56" y="312" font-size="10" font-weight="700" fill="#15803d">Awareness: full</text>
+<text x="56" y="330" font-size="9.5" fill="#4b5563">Both ends are fips nodes. Buyer runs software.</text>
+<text x="56" y="346" font-size="9.5" fill="#4b5563">This is what works today — fips2go v0.14.0.</text>
+<text x="56" y="360" font-size="9.5" fill="#4b5563">Metering: at the exit, by fips address.</text>
+
+<!-- ============ CLASS B ============ -->
+<rect x="430" y="96" width="382" height="286" rx="10" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
+<text x="446" y="120" font-size="13" font-weight="700" fill="#0e7490">B · two phones find each other locally</text>
+<text x="446" y="140" font-size="10.5" fill="#4b5563">Android to Android, exit announced over mDNS on the Wi-Fi.</text>
+
+<rect x="450" y="156" width="120" height="58" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="462" y="176" font-size="10.5" font-weight="700" fill="#14181f">phone · buyer</text>
+<text x="462" y="192" font-size="9.5" fill="#4b5563">fips2go</text>
+<text x="462" y="205" font-size="9.5" fill="#0e7490">subscribes mDNS</text>
+
+<rect x="628" y="156" width="120" height="58" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="640" y="176" font-size="10.5" font-weight="700" fill="#14181f">phone · exit</text>
+<text x="640" y="192" font-size="9.5" fill="#4b5563">announces itself</text>
+<text x="640" y="205" font-size="9.5" fill="#0e7490">local internet</text>
+
+<line x1="572" y1="185" x2="624" y2="185" stroke="#0e7490" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="576" y="178" font-size="8" fill="#0e7490">mDNS</text>
+
+<rect x="450" y="226" width="298" height="56" rx="6" fill="#fdf2f5" stroke="#9f1239" stroke-dasharray="3,3"/>
+<text x="462" y="244" font-size="9.5" font-weight="700" fill="#9f1239">Conflict: fips APs ship with client isolation ON</text>
+<text x="462" y="260" font-size="9" fill="#4b5563">clients "cannot reach each other at L2" — fips's own docs</text>
+<text x="462" y="274" font-size="9" fill="#4b5563">so B needs isolation off, or a router relay</text>
+
+<rect x="450" y="292" width="346" height="72" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="462" y="312" font-size="10" font-weight="700" fill="#0e7490">Awareness: full on both phones</text>
+<text x="462" y="330" font-size="9.5" fill="#4b5563">Still both ends fips — so still Model A in my naming.</text>
+<text x="462" y="346" font-size="9.5" fill="#4b5563">The difference is discovery (local) and who sells.</text>
+<text x="462" y="360" font-size="9.5" fill="#4b5563">Not built: the phone cannot be an exit yet.</text>
+
+<!-- ============ CLASS C ============ -->
+<rect x="836" y="96" width="380" height="286" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="852" y="120" font-size="13" font-weight="700" fill="#8a4a06">C · the router carries everyone else</text>
+<text x="852" y="140" font-size="10.5" fill="#4b5563">Clients that speak only IP. They know nothing.</text>
+
+<rect x="856" y="156" width="108" height="58" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="868" y="176" font-size="10" font-weight="700" fill="#14181f">dumb client</text>
+<text x="868" y="192" font-size="9" fill="#4b5563">IPv4/IPv6 only</text>
+<text x="868" y="205" font-size="9" fill="#9f1239">no fips, no app</text>
+
+<rect x="1004" y="156" width="108" height="58" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="1016" y="176" font-size="10" font-weight="700" fill="#14181f">OpenWrt</text>
+<text x="1016" y="192" font-size="9" fill="#4b5563">fips-gateway</text>
+<text x="1016" y="205" font-size="9" fill="#8a4a06">NAT to fips</text>
+
+<line x1="966" y1="185" x2="1000" y2="185" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="966" y="178" font-size="8" fill="#8a4a06">NAT</text>
+
+<rect x="856" y="226" width="344" height="56" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="868" y="244" font-size="9.5" font-weight="700" fill="#14181f">The router must own the whole ledger</text>
+<text x="868" y="260" font-size="9" fill="#4b5563">who bought what, how much they used, when to cut off</text>
+<text x="868" y="274" font-size="9" fill="#4b5563">— or open it to everyone and skip payment entirely</text>
+
+<rect x="856" y="292" width="344" height="72" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="868" y="312" font-size="10" font-weight="700" fill="#8a4a06">Awareness: none on the client</text>
+<text x="868" y="330" font-size="9.5" fill="#4b5563">Only class that is Model B. Also the most work:</text>
+<text x="868" y="346" font-size="9.5" fill="#4b5563">client accounting, exit search, NAT to fips, and</text>
+<text x="868" y="360" font-size="9.5" fill="#4b5563">fips-gateway (needs CAP_NET_ADMIN + nftables).</text>
+
+<!-- ============ MAPPING ============ -->
+<rect x="24" y="400" width="1192" height="150" rx="10" fill="#f4f5f7" stroke="#525a68" stroke-width="1.5"/>
+<text x="40" y="424" font-size="13" font-weight="700" fill="#14181f">How the three map onto the earlier two models</text>
+
+<text x="40" y="452" font-size="10.5" fill="#14181f">André's axis: how much does the buyer know about fips?</text>
+<text x="40" y="470" font-size="10" fill="#4b5563">A: everything, finds exits itself   ·   B: everything, finds exits locally   ·   C: nothing, router does it all</text>
+
+<text x="40" y="500" font-size="10.5" fill="#14181f">My axis: does the buyer have a fips identity?</text>
+<text x="40" y="518" font-size="10" fill="#15803d">A and B both answer yes → both are Model A in my naming. Only C is Model B.</text>
+<text x="40" y="538" font-size="10" fill="#4b5563">So A and B differ in <tspan font-style="italic">discovery</tspan> and <tspan font-style="italic">who sells</tspan>, not in model. The two vocabularies are orthogonal, and</text>
+<text x="40" y="554" font-size="10" fill="#4b5563">using both at once is what has been confusing — they answer different questions.</text>
+
+<!-- ============ WHAT C ADDS ============ -->
+<rect x="24" y="566" width="1192" height="104" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="40" y="590" font-size="12.5" font-weight="700" fill="#8a4a06">C is the one that extends the market to dumb devices — and the one that costs the most</text>
+<text x="40" y="612" font-size="10.5" fill="#4b5563">Under C the router becomes the buyer <tspan font-style="italic">and</tspan> the gate: it buys exit capacity from whatever exit it finds, then sells or distributes</text>
+<text x="40" y="628" font-size="10.5" fill="#4b5563">it to clients that cannot speak fips at all. That is why André calls it the most work — accounting moves from the</text>
+<text x="40" y="644" font-size="10.5" fill="#4b5563">exit, where it already works, into the router, where it does not exist yet.</text>
+<text x="40" y="662" font-size="10" fill="#9f1239">And a router doing both roles at once is currently refused by the client software.</text>
+
+<text x="30" y="712" font-size="11" font-weight="700" fill="#14181f">André's own summary of C, which is the honest cost estimate</text>
+<text x="30" y="734" font-size="10.5" fill="#4b5563">"You have to install the exit-client binary for OpenWRT and do all the client management. Who bought what package,</text>
+<text x="30" y="750" font-size="10.5" fill="#4b5563">has used how much data, etc pp."  — that is: per-client accounting, exit search, NAT to fips (fips-gateway), and more.</text>
+<text x="30" y="778" font-size="10" fill="#525a68">Note also: A, B and C are not alternatives. They can all run on the same router at the same time, because each is a different kind of client, not a different network.</text>
+
+</svg>
