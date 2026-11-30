@@ -19,7 +19,10 @@
         <description>Self-generated identity, no public-IP authority, chained TollGates, and FIPS exit nodes for mobile gateways.</description></item><item><title>FLRC, UDP, custom boards and bent-pipe radios</title>
         <link>https://c03rad0r.github.io/tollgate-thoughts/flrc-udp-custom-boards-bent-pipe.html</link>
         <guid>https://c03rad0r.github.io/tollgate-thoughts/flrc-udp-custom-boards-bent-pipe.html</guid>
-        <description>FLRC at 2.6 Mbps on the desk, UDP over LR2021, custom boards, and the balloon as a paid bent pipe under FIPS.</description></item><item><title>Low-layer TollGate under FIPS</title>
+        <description>FLRC at 2.6 Mbps on the desk, UDP over LR2021, custom boards, and the balloon as a paid bent pipe under FIPS.</description></item><item><title>Which device can sell to which</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/interop-matrix.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/interop-matrix.html</guid>
+        <description>A quadrant map of router and phone buyers and sellers, what each combination supports, and where Wi-Fi Aware, vendor elements and mDNS actually fit.</description></item><item><title>Low-layer TollGate under FIPS</title>
         <link>https://c03rad0r.github.io/tollgate-thoughts/low-layer-fips.html</link>
         <guid>https://c03rad0r.github.io/tollgate-thoughts/low-layer-fips.html</guid>
         <description>Researching per-transport metering: L0/L1/L2, bent-pipe radios and denial-of-service cost.</description></item><item><title>Mint on the TollGate</title>

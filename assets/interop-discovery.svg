@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Discovery: when can a device see that a gate is for sale, and before what?</title>
+<desc id="d">A timeline with four discovery stages: before association, at association, once connected without internet, and once on the mesh. Against each stage the table lists which technologies work on Android, on iOS, and on a router. Before association: Android reads vendor information elements through the public getInformationElements API and can use Wi-Fi Aware; iOS cannot read vendor IEs but has Wi-Fi Aware from iOS 26; a router can broadcast vendor IEs but cannot scan while its radio is an access point. At association: mDNS and the open !FIPS SSID with no internet, which all three can do. On the mesh: Nostr exit adverts kind 30078, plus the fips-only relay.</desc>
+
+<rect width="1240" height="800" fill="#fdfcf9"/>
+
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">Discovery has four stages, and each one admits different technology</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">"Can they see a TollGate before they connect" is really four questions. Only the first needs unusual hardware.</text>
+
+<!-- headers -->
+<text x="240" y="112" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1">ANDROID</text>
+<text x="500" y="112" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1">iOS</text>
+<text x="760" y="112" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1">ROUTER (OpenWrt)</text>
+<text x="1020" y="112" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1">VERDICT</text>
+
+<!-- STAGE 1: before association -->
+<rect x="24" y="128" width="1192" height="182" rx="10" fill="#f5f0ff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="40" y="152" font-size="13" font-weight="700" fill="#14181f">1 · Before association — the customer has not joined the network</text>
+<text x="40" y="172" font-size="10.5" fill="#4b5563">The only stage where a device can be told "internet for sale here" without connecting first.</text>
+
+<rect x="34" y="184" width="190" height="110" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="46" y="204" font-size="11" font-weight="700" fill="#14181f">Vendor IEs</text>
+<text x="46" y="222" font-size="10" fill="#4b5563">a 255-byte beacon field</text>
+<text x="46" y="240" font-size="10" fill="#4b5563">carrying a TollGate OUI</text>
+<text x="46" y="256" font-size="10" fill="#4b5563">(212121) + price hint</text>
+<text x="46" y="280" font-size="9.5" fill="#525a68">broadcast, unsigned</text>
+
+<rect x="240" y="184" width="240" height="110" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="252" y="204" font-size="11" font-weight="700" fill="#15803d">READ — public API</text>
+<text x="252" y="222" font-size="10" fill="#4b5563">ScanResult.getInformationElements()</text>
+<text x="252" y="236" font-size="9.5" fill="#4b5563">is public: id, idExt, bytes</text>
+<text x="252" y="256" font-size="10" fill="#4b5563">needs scanning permission, which</text>
+<text x="252" y="270" font-size="10" fill="#4b5563">an app can request</text>
+<text x="252" y="288" font-size="9.5" fill="#15803d">the answer to "see before connecting"</text>
+
+<rect x="500" y="184" width="240" height="110" rx="6" fill="#fdf2f5" stroke="#9f1239"/>
+<text x="512" y="204" font-size="11" font-weight="700" fill="#9f1239">NO API</text>
+<text x="512" y="222" font-size="10" fill="#4b5563">no beacon/IE access on iOS</text>
+<text x="512" y="240" font-size="10" fill="#4b5563">a saved network's SSID is the</text>
+<text x="512" y="256" font-size="10" fill="#4b5563">most an app can see</text>
+<text x="512" y="280" font-size="9.5" fill="#525a68">this is why the SSID name matters</text>
+
+<rect x="760" y="184" width="240" height="110" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="772" y="204" font-size="11" font-weight="700" fill="#15803d">BROADCAST — yes</text>
+<text x="772" y="222" font-size="10" fill="#4b5563">hostapd can add a vendor IE</text>
+<text x="772" y="238" font-size="10" fill="#4b5563">TollGate already does this</text>
+<text x="772" y="260" font-size="10" fill="#9f1239">but cannot scan: an AP radio is</text>
+<text x="772" y="276" font-size="10" fill="#9f1239">not also a scanner</text>
+<text x="772" y="290" font-size="9.5" fill="#525a68">a router advertises, never detects</text>
+
+<rect x="1020" y="184" width="184" height="110" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="1032" y="204" font-size="11" font-weight="700" fill="#14181f">BOTH DIRECTIONS</text>
+<text x="1032" y="222" font-size="10" fill="#4b5563">Android reads, router</text>
+<text x="1032" y="236" font-size="10" fill="#4b5563">broadcasts. Works today</text>
+<text x="1032" y="250" font-size="10" fill="#4b5563">with zero new code.</text>
+<text x="1032" y="274" font-size="10" fill="#9f1239">iOS cannot participate.</text>
+
+<!-- STAGE 1b: wifi aware -->
+<rect x="24" y="322" width="1192" height="112" rx="10" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
+<text x="40" y="346" font-size="13" font-weight="700" fill="#14181f">1b · Wi-Fi Aware — discovery with no access point at all</text>
+
+<rect x="240" y="356" width="240" height="66" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="252" y="374" font-size="10.5" font-weight="700" fill="#15803d">YES — publish/subscribe</text>
+<text x="252" y="392" font-size="10" fill="#4b5563">WifiAwareManager is a public API;</text>
+<text x="252" y="406" font-size="10" fill="#4b5563">needs ACCESS_WIFI_STATE + CHANGE_WIFI_STATE</text>
+
+<rect x="500" y="356" width="240" height="66" rx="6" fill="#fff8ec" stroke="#8a4a06"/>
+<text x="512" y="374" font-size="10.5" font-weight="700" fill="#8a4a06">iOS 26+ — with a caveat</text>
+<text x="512" y="392" font-size="10" fill="#4b5563">Apple's docs scope it to certified</text>
+<text x="512" y="406" font-size="10" fill="#4b5563">accessories, not app-to-app discovery</text>
+
+<rect x="760" y="356" width="240" height="66" rx="6" fill="#f4f5f7" stroke="#c7ced9"/>
+<text x="772" y="374" font-size="10.5" font-weight="700" fill="#525a68">NOT AVAILABLE</text>
+<text x="772" y="392" font-size="10" fill="#4b5563">no NAN support in hostapd, no</text>
+<text x="772" y="406" font-size="10" fill="#4b5563">OpenWrt package. Needs a driver.</text>
+
+<rect x="1020" y="356" width="184" height="66" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="1032" y="374" font-size="10.5" font-weight="700" fill="#14181f">PHONE-TO-PHONE</text>
+<text x="1032" y="392" font-size="10" fill="#4b5563">only. A router cannot join, so</text>
+<text x="1032" y="406" font-size="10" fill="#4b5563">this is not a discovery layer for gates.</text>
+
+<!-- STAGE 2: associated, no internet -->
+<rect x="24" y="446" width="1192" height="128" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="40" y="470" font-size="13" font-weight="700" fill="#14181f">2 · Associated to an open SSID that serves no internet — the FIPS access model</text>
+<text x="40" y="490" font-size="10.5" fill="#4b5563">The customer connects, gets a lease, and nothing else. This is by design, not a failure.</text>
+
+<rect x="34" y="500" width="442" height="60" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="46" y="520" font-size="10.5" fill="#14181f">Phone keeps cellular as its default route</text>
+<text x="46" y="538" font-size="10" fill="#4b5563">Android/iOS mark the Wi-Fi "connected, no internet".</text>
+<text x="46" y="552" font-size="10" fill="#4b5563">FIPS apps bind their sockets to Wi-Fi explicitly.</text>
+
+<rect x="490" y="500" width="330" height="60" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="502" y="520" font-size="10.5" fill="#14181f">What a keyless customer gets: nothing yet</text>
+<text x="502" y="538" font-size="10" fill="#4b5563">A phone without fips sees a dead network and leaves.</text>
+<text x="502" y="552" font-size="10" fill="#4b5563">So this SSID is for peers, not for a first-time buyer.</text>
+
+<rect x="834" y="500" width="370" height="60" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="846" y="520" font-size="10.5" fill="#14181f">Where mDNS works: after association</text>
+<text x="846" y="538" font-size="10" fill="#4b5563">_fips._udp.local. with TXT npub/scope/version — real code in fips.</text>
+<text x="846" y="552" font-size="10" fill="#4b5563">No browser can resolve DNS-SD, ever. Native apps only.</text>
+
+<!-- STAGE 3: on the mesh -->
+<rect x="24" y="586" width="1192" height="112" rx="10" fill="#f4f5f7" stroke="#525a68" stroke-width="1.5"/>
+<text x="40" y="610" font-size="13" font-weight="700" fill="#14181f">3 · On the mesh — global discovery, independent of the LAN</text>
+
+<rect x="34" y="622" width="372" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="46" y="642" font-size="10.5" fill="#14181f">Nostr exit adverts · kind 30078, d=fips-exit</text>
+<text x="46" y="660" font-size="10" fill="#4b5563">access=paid, prices, packages, payment methods, country.</text>
+<text x="46" y="674" font-size="10" fill="#4b5563">fips2go v0.14.0 reads these and buys.</text>
+
+<rect x="420" y="622" width="372" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="432" y="642" font-size="10.5" fill="#14181f">A relay reachable only over fips</text>
+<text x="432" y="660" font-size="10" fill="#4b5563">Added for exactly this: if you can reach the mesh you can find</text>
+<text x="432" y="674" font-size="10" fill="#4b5563">exits without any public relay being reachable.</text>
+
+<rect x="806" y="622" width="398" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="818" y="642" font-size="10.5" fill="#14181f">TollGate's advert is a different kind: 10021 on :2121</text>
+<text x="818" y="660" font-size="10" fill="#4b5563">Signed Nostr event served over HTTP from the gate, not published</text>
+<text x="818" y="674" font-size="10" fill="#4b5563">to a relay. Two discovery worlds; nobody has joined them yet.</text>
+
+<text x="30" y="732" font-size="11" font-weight="700" fill="#14181f">What this means for your four quadrants</text>
+<text x="30" y="754" font-size="10.5" fill="#4b5563">A phone buying from a phone needs Wi-Fi Aware, because there is no shared access point to carry a beacon. A router</text>
+<text x="30" y="770" font-size="10.5" fill="#4b5563">selling to phones needs vendor IEs plus a real HTTP endpoint, and iOS customers will never see the IEs.</text>
+
+</svg>

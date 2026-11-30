@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="828" viewBox="0 0 1240 828" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Where phones and routers overlap, and where they will never overlap</title>
+<desc id="d">Three bands. In the green overlap band, what both device classes can do: run fips as a library, peer over UDP, advertise with mDNS, publish Nostr adverts, host an exit account. In the router-only band: hold and drop forwarded packets, read hotspot clients, broadcast vendor IEs, run OpenWrt network mode. In the phone-only band: Wi-Fi Aware discovery, a per-app split tunnel, and reaching the mesh over BLE. A last band states what neither class can do.</desc>
+
+<rect width="1240" height="828" fill="#fdfcf9"/>
+
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">The overlap is narrow, and it is the part that matters</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">Both classes can run fips. Only one can gate a customer who doesn't.</text>
+
+<!-- ============ OVERLAP ============ -->
+<rect x="24" y="88" width="1192" height="230" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="40" y="112" font-size="13" font-weight="700" fill="#15803d">BOTH — this is the shared ground the product must be built on</text>
+
+<rect x="40" y="126" width="282" height="86" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="52" y="146" font-size="11" font-weight="700" fill="#14181f">Run fips as a library</text>
+<text x="52" y="164" font-size="10" fill="#4b5563">crate fips-mesh, [lib] name="fips"</text>
+<text x="52" y="180" font-size="10" fill="#4b5563">CI cross-compiles aarch64-linux-android</text>
+<text x="52" y="196" font-size="10" fill="#4b5563">and armv7; libc-only on the exit</text>
+
+<rect x="334" y="126" width="282" height="86" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="346" y="146" font-size="11" font-weight="700" fill="#14181f">Peer over UDP</text>
+<text x="346" y="164" font-size="10" fill="#4b5563">an ordinary socket, bound to the</text>
+<text x="346" y="180" font-size="10" fill="#4b5563">interface of your choosing</text>
+<text x="346" y="196" font-size="10" fill="#4b5563">no root, no tun, no netfilter</text>
+
+<rect x="628" y="126" width="282" height="86" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="640" y="146" font-size="11" font-weight="700" fill="#14181f">Advertise with mDNS</text>
+<text x="640" y="164" font-size="10" fill="#4b5563">_fips._udp.local., TXT npub/scope/v</text>
+<text x="640" y="180" font-size="10" fill="#4b5563">works after association only, and</text>
+<text x="640" y="196" font-size="10" fill="#4b5563">never inside a browser</text>
+
+<rect x="922" y="126" width="282" height="86" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="934" y="146" font-size="11" font-weight="700" fill="#14181f">Publish and read Nostr</text>
+<text x="934" y="164" font-size="10" fill="#4b5563">exit adverts kind 30078, signed</text>
+<text x="934" y="180" font-size="10" fill="#4b5563">by the exit's key, plus the</text>
+<text x="934" y="196" font-size="10" fill="#4b5563">fips-only relay for mesh-local find</text>
+
+<rect x="40" y="222" width="1164" height="82" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="52" y="242" font-size="11" font-weight="700" fill="#14181f">The consequence: Model A between two fips-capable devices is a protocol question, not a platform question</text>
+<text x="52" y="262" font-size="10.5" fill="#4b5563">A router and a phone share everything needed to buy and sell exit access: keys, a mesh socket, an advert channel,</text>
+<text x="52" y="278" font-size="10.5" fill="#4b5563">and the accounts. What neither one supplies alone is the *other* end. A phone must still become an exit.</text>
+<text x="52" y="294" font-size="10.5" fill="#15803d">And a phone can be a peer without ever owning a packet that isn't its own — which is why A survives the bypass.</text>
+
+<!-- ============ ROUTER ONLY ============ -->
+<rect x="24" y="334" width="580" height="216" rx="10" fill="#eff8fb" stroke="#0e7490" stroke-width="1.5"/>
+<text x="40" y="358" font-size="13" font-weight="700" fill="#0e7490">ROUTER ONLY — the gateway duties</text>
+<text x="40" y="378" font-size="10.5" fill="#4b5563">All of these need netfilter or AP control, which only a router has.</text>
+
+<rect x="40" y="392" width="548" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="52" y="412" font-size="11" font-weight="700" fill="#14181f">Hold, count and drop a customer's forwarded packets</text>
+<text x="52" y="430" font-size="10" fill="#4b5563">netfilter/nftables. The whole of Model B is here — a phone</text>
+<text x="52" y="444" font-size="10" fill="#4b5563">cannot do this, because tethering bypasses the tun.</text>
+
+<rect x="40" y="462" width="548" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="52" y="482" font-size="11" font-weight="700" fill="#14181f">See and refuse individual hotspot clients</text>
+<text x="52" y="500" font-size="10" fill="#4b5563">Android hides these behind @SystemApi @hide, and the permission</text>
+<text x="52" y="514" font-size="10" fill="#4b5563">NETWORK_SETTINGS is protectionLevel=signature. iOS has no API.</text>
+
+<rect x="40" y="532" width="548" height="14" rx="0" fill="none"/>
+<text x="40" y="544" font-size="10.5" fill="#4b5563">Routers can also broadcast vendor IEs (beacons) — phones cannot.</text>
+
+<!-- ============ PHONE ONLY ============ -->
+<rect x="624" y="334" width="592" height="216" rx="10" fill="#f5f0ff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="640" y="358" font-size="13" font-weight="700" fill="#6d28d9">PHONE ONLY — discovery without an access point</text>
+<text x="640" y="378" font-size="10.5" fill="#4b5563">The things a router cannot do, and that matter for phone-to-phone.</text>
+
+<rect x="640" y="392" width="560" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="412" font-size="11" font-weight="700" fill="#14181f">Wi-Fi Aware: discover and pair with no AP anywhere</text>
+<text x="652" y="430" font-size="10" fill="#4b5563">Public API on Android; iOS 26+ for certified accessories.</text>
+<text x="652" y="444" font-size="10" fill="#4b5563">No hostapd/OpenWrt support — a router can never join.</text>
+
+<rect x="640" y="462" width="560" height="62" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="652" y="482" font-size="11" font-weight="700" fill="#14181f">Per-app split tunnel: only the apps you choose use the mesh</text>
+<text x="652" y="500" font-size="10" fill="#4b5563">fips2go's shape. The rest of the phone keeps normal internet.</text>
+<text x="652" y="514" font-size="10" fill="#4b5563">A router has no per-app concept — it gates whole hosts.</text>
+
+<rect x="640" y="532" width="560" height="14" rx="0" fill="none"/>
+<text x="640" y="544" font-size="10.5" fill="#4b5563">Phones can also carry a mesh link over BLE, which a router cannot.</text>
+
+<!-- ============ NEITHER ============ -->
+<rect x="24" y="566" width="1192" height="148" rx="10" fill="#fdf2f5" stroke="#9f1239" stroke-width="1.5"/>
+<text x="40" y="590" font-size="13" font-weight="700" fill="#9f1239">NEITHER — limits that no amount of glue removes</text>
+<text x="40" y="612" font-size="10.5" fill="#4b5563">These are the constraints that shape the product rather than the code.</text>
+
+<text x="40" y="636" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">A browser is never a peer.</tspan> No raw sockets, no TUN, no UDP on the mesh. A PWA can pay; it cannot be routed.</text>
+<text x="40" y="656" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">mDNS is never reachable from a browser.</tspan> No DNS-SD API exists on any platform, at any tier.</text>
+<text x="40" y="676" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">A MAC is never an identity.</tspan> fips authenticates a key per link; TollGate derives MAC from pubkey, never the reverse.</text>
+<text x="40" y="696" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">iOS is not a seller.</tspan> No hotspot control, no fips-exitd build, no exit role on the phone.</text>
+
+<text x="30" y="744" font-size="11" font-weight="700" fill="#14181f">The rule of thumb</text>
+<text x="30" y="766" font-size="10.5" fill="#4b5563">If the device doing the selling has netfilter, you can offer B to customers who own nothing. If it doesn't, you can only</text>
+<text x="30" y="782" font-size="10.5" fill="#4b5563">offer A, to customers who already run fips. Phones can peer with routers and with each other; only routers can gateway.</text>
+
+<text x="30" y="810" font-size="9.5" fill="#525a68">Verified against AOSP (ScanResult.getInformationElements is public; WifiAwareManager is public and permissioned; NETWORK_SETTINGS is signature) and Apple Developer docs (Wi-Fi Aware at iOS 26.0+, scoped to certified accessories).</text>
+
+</svg>

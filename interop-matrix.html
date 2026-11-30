@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which device can sell to which — TollGate Thoughts</title>
+<meta name="description" content="A quadrant map of router and phone buyers and sellers, what each combination supports, and where Wi-Fi Aware, vendor elements and mDNS actually fit.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/interop-matrix.html">
+<meta property="og:title" content="Which device can sell to which">
+<meta property="og:description" content="A quadrant map of router and phone buyers and sellers, what each combination supports, and where Wi-Fi Aware, vendor elements and mDNS actually fit.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">research / integration</p>
+            <h1>Which device can sell to which</h1>
+            <p class="lede">A quadrant map of router and phone buyers and sellers, what each combination supports, and where Wi-Fi Aware, vendor elements and mDNS actually fit.</p>
+            <p>A router can be a gate. A phone cannot. That single fact reshapes the whole integration, and it means “can TollGate and FIPS interoperate” is not one question but four: <strong>who is buying, and who is selling?</strong></p>
+<p>This note maps the four combinations, states plainly which model each one supports, and then separates the three discovery technologies people keep conflating — Wi-Fi Aware, vendor information elements, and mDNS — because they work at <em>different stages</em> and only one of them can reach a customer before they connect.</p>
+<h2 id="the-four-quadrants">The four quadrants</h2>
+<figure>
+<img src="assets/interop-quadrants.png" alt="A two by two matrix. Rows are who buys, router or phone; columns are who sells, phone or router. Each cell says whether model A, where both ends are fips nodes, and model B, where only the seller is one, are possible. Router buying from a router is green and easiest. Phone buying from a router is green and supports both models. Router buying from a phone is amber, blocked on two unwritten components. Phone buying from a phone is red." />
+<figcaption aria-hidden="true">A two by two matrix. Rows are who buys, router or phone; columns are who sells, phone or router. Each cell says whether model A, where both ends are fips nodes, and model B, where only the seller is one, are possible. Router buying from a router is green and easiest. Phone buying from a router is green and supports both models. Router buying from a phone is amber, blocked on two unwritten components. Phone buying from a phone is red.</figcaption>
+</figure>
+<p><em>Above: the cell that decides the product is the top-left one — a router buying from a phone. It is the only quadrant where both sides are missing something.</em></p>
+<p>Two things fall out of the matrix immediately.</p>
+<p><strong>B does not exist between two routers, or between a router and a phone buying from it.</strong> Model B is defined by the <em>buyer</em> having no fips identity. If the buyer is a router, it is itself a fips node by construction, so both ends are fips and you are back in A. B only arises where the buyer is a keyless device — a phone, a laptop, a guest.</p>
+<p><strong>Only one quadrant supports both A and B: a phone buying from a router.</strong> That is why routers are load-bearing for this whole programme. They are the only devices that can serve both the customer who installed fips2go and the customer who brought nothing but a phone.</p>
+<h3 id="router-buys-from-a-router-easiest-and-it-is-only-packaging">Router buys from a router — easiest, and it is only packaging</h3>
+<p>Both ends are Linux-class, so the code that exists already runs:</p>
+<ul>
+<li>seller: <code>fips-exitd</code> v0.3.0 — libc only, entirely userspace, no nftables.</li>
+<li>buyer: <code>fips-exit-client</code> phases 1–3, which are merged: the daemon, the Linux apps mode, and finding and choosing an exit.</li>
+</ul>
+<p>What is missing is a musl build for OpenWrt, and the network mode (<code>client.md</code> phase 5). Neither is new protocol work. This is the quadrant to test first because nothing is unwritten but the <code>.ipk</code>.</p>
+<h3 id="phone-buys-from-a-router-both-models-live">Phone buys from a router — both models live</h3>
+<p><strong>A works today.</strong> fips2go v0.14.0, released this morning, finds a paid exit on Nostr, shows its country and price, and buys access with a Cashu token, a Lightning invoice, or an on-chain payment. The seller side needs <code>fips-exitd</code> on OpenWrt, which is packaging rather than code. The customer installs an app; that is the entire cost of A.</p>
+<p><strong>B works because a router has netfilter.</strong> It can hold, count and drop a keyless customer’s packets, so the customer installs nothing. That is <code>client.md</code>’s “a network” mode — the OpenWrt mode — and it is phase 5 of eight.</p>
+<h3 id="router-buys-from-a-phone-design-only">Router buys from a phone — design only</h3>
+<p>Blocked on two things that do not exist:</p>
+<ul>
+<li><strong>the phone cannot be an exit.</strong> <code>fips2go</code> refuses its own npub as an exit (<code>shim/src/exit.rs:377</code>: <em>“exit node npub: that is this phone’s own npub”</em>). It is a guard in the route setter, so it is a deliberate product decision rather than a missing branch.</li>
+<li><strong><code>fips-exitd</code> has no Android build.</strong> Releases are <code>x86_64-unknown-linux-gnu</code> and <code>aarch64-unknown-linux-gnu</code> — glibc, not bionic.</li>
+</ul>
+<p>And on the router side there is no fips <em>client</em> that could consume it. André offered the phone half on the call; nothing is written for it yet.</p>
+<h3 id="phone-buys-from-a-phone-the-one-that-cannot-happen-on-android">Phone buys from a phone — the one that cannot happen on Android</h3>
+<p><strong>B is structurally dead</strong>, for the reason covered in the previous note: hotspot traffic is forwarded in the kernel and never enters the seller’s tun, so there is nothing to meter and no way to cut it off.</p>
+<p><strong>A would need an exit on the seller’s phone</strong>, which is the same two blockers as above. André’s offer covers the product guard; the Android build of <code>fips-exitd</code> is a separate porting question.</p>
+<h2 id="discovery-three-technologies-three-different-stages">Discovery: three technologies, three different stages</h2>
+<figure>
+<img src="assets/interop-discovery.png" alt="Four discovery stages as horizontal bands. Before association: vendor information elements, with a green Android column showing the public getInformationElements API, a red iOS column showing no API, and a green router column showing broadcast but no scanning. A second band shows Wi-Fi Aware as phone-only. Associated with no internet: the FIPS open SSID, where a phone keeps cellular as its default route and mDNS works after association. On the mesh: Nostr exit adverts kind 30078, the fips-only relay, and TollGate’s kind 10021 served over :2121 as a separate world." />
+<figcaption aria-hidden="true">Four discovery stages as horizontal bands. Before association: vendor information elements, with a green Android column showing the public getInformationElements API, a red iOS column showing no API, and a green router column showing broadcast but no scanning. A second band shows Wi-Fi Aware as phone-only. Associated with no internet: the FIPS open SSID, where a phone keeps cellular as its default route and mDNS works after association. On the mesh: Nostr exit adverts kind 30078, the fips-only relay, and TollGate’s kind 10021 served over :2121 as a separate world.</figcaption>
+</figure>
+<p>“Can a customer see a TollGate before they connect” is really four questions, one per stage. Getting them apart removes most of the confusion in the discussion.</p>
+<h3 id="stage-1-before-association-vendor-ies-are-the-only-real-answer">Stage 1 — before association: vendor IEs are the only real answer</h3>
+<p>A <strong>vendor information element</strong> is a 255-byte field in a Wi-Fi beacon. TollGate already broadcasts one with OUI <code>212121</code> and a price hint, unsigned, as a hint that the signed advert on <code>:2121</code> is authoritative.</p>
+<p>The surprising finding, from AOSP source: <strong>Android can read them, publicly.</strong></p>
+<pre class="java"><code>public List&lt;InformationElement&gt; getInformationElements()</code></pre>
+<p><code>ScanResult.InformationElement</code> is a public class with public <code>id</code>, <code>idExt</code> and <code>bytes</code> fields, and <code>getInformationElements()</code> itself is a public, non-hidden API. The EID <em>constants</em> are hidden; the payload access is not. So an Android app can inspect a beacon’s vendor IEs without joining the network, given only scanning permission — which an app can request.</p>
+<p><strong>iOS cannot.</strong> There is no beacon or IE access at all; the most an app can see is a saved network’s SSID. That is why the SSID <em>name</em> has to carry meaning on iOS, and why the <code>!FIPS</code> naming convention (sorting to the top of pickers) matters there and not on Android.</p>
+<p>And the asymmetry that matters: <strong>a router can broadcast but not scan.</strong> An AP radio is not also a scanner. So a router advertises, a phone detects — never the reverse.</p>
+<h3 id="stage-1b-wi-fi-aware-phone-only-and-it-changes-the-phone-to-phone-case">Stage 1b — Wi-Fi Aware: phone-only, and it changes the phone-to-phone case</h3>
+<p>Android’s <code>WifiAwareManager</code> is a public API with publish and subscribe sessions and an <code>attach(AttachCallback)</code> entry point that needs <code>ACCESS_WIFI_STATE</code> and <code>CHANGE_WIFI_STATE</code> — ordinary permissions an app can request, not signature-gated ones.</p>
+<p>Apple ships Wi-Fi Aware at <strong>iOS 26.0+, iPadOS 26.0+ and Mac Catalyst 26.0+</strong>. Its own documentation describes it as pairing with <strong>“Wi-Fi Aware certified accessories”</strong>, which is a narrower scope than Android’s app-to-app discovery. Treat it as a hardware-accessory channel rather than a general phone-to-phone one until that is confirmed.</p>
+<p><strong>OpenWrt has no NAN support</strong> — not in hostapd, not as a package. So Wi-Fi Aware can never be the way a router advertises itself.</p>
+<p>That gives a clean conclusion: <strong>phone-to-phone discovery needs Wi-Fi Aware, because there is no shared access point to carry a beacon.</strong> Router-to-phone discovery needs vendor IEs plus a real HTTP endpoint.</p>
+<h3 id="stage-2-associated-no-internet-where-mdns-actually-lives">Stage 2 — associated, no internet: where mDNS actually lives</h3>
+<p>FIPS’s access model is an open <code>!FIPS</code> SSID that <strong>deliberately serves no internet</strong>. The phone keeps cellular as its default route, marks the Wi-Fi “connected, no internet”, and ordinary apps never notice it exists. FIPS apps bind their sockets to Wi-Fi explicitly.</p>
+<p>This is also the answer to “why doesn’t the tethering bypass kill fips”: nothing is being routed, so nothing is bypassed. The phone is peering, not forwarding.</p>
+<p>mDNS works here — <code>_fips._udp.local.</code> with TXT records carrying npub, discovery scope and protocol version. That is real, shipped code in fips, not a proposal. Two constraints:</p>
+<ul>
+<li>it only works <strong>after association</strong>, so it cannot answer the before-connecting question;</li>
+<li><strong>no browser can resolve DNS-SD, ever</strong>, on any platform. Native apps only. A PWA will never see an mDNS advert.</li>
+</ul>
+<h3 id="stage-3-on-the-mesh-global-discovery-independent-of-the-lan">Stage 3 — on the mesh: global discovery, independent of the LAN</h3>
+<ul>
+<li><strong>Exit adverts are kind 30078</strong>, <code>d=fips-exit</code>, carrying <code>access=paid</code>, prices, packages, payment methods and country. fips2go v0.14.0 reads them and buys.</li>
+<li><strong>A relay reachable only over fips</strong> was added for exactly the case where a public relay is unreachable: if you can reach the mesh, you can find exits without touching the public internet.</li>
+<li><strong>TollGate’s advert is a different kind — 10021, served on <code>:2121</code>.</strong> It is a signed Nostr event fetched over HTTP from the gate itself, not published to a relay. Two discovery worlds, and nobody has joined them yet.</li>
+</ul>
+<p>That last point is the real interop gap, and it is not a networking problem. A TollGate gate publishes kind 10021 over HTTP; a fips exit publishes kind 30078 to a relay. A router that wants to buy from a phone, and a phone that wants to buy from a TollGate gate, need one discovery vocabulary, and today there are two.</p>
+<h2 id="where-the-device-classes-overlap">Where the device classes overlap</h2>
+<figure>
+<img src="assets/interop-overlap.png" alt="Three bands. Green overlap band: both classes can run fips as a library, peer over UDP, advertise with mDNS, and publish Nostr adverts. Blue router-only band: hold and drop forwarded packets, see and refuse individual hotspot clients, broadcast vendor IEs. Violet phone-only band: Wi-Fi Aware discovery with no AP, per-app split tunnel, BLE mesh links. Red band below: neither class can make a browser a peer, make mDNS readable from a browser, turn a MAC into an identity, or make iOS a seller." />
+<figcaption aria-hidden="true">Three bands. Green overlap band: both classes can run fips as a library, peer over UDP, advertise with mDNS, and publish Nostr adverts. Blue router-only band: hold and drop forwarded packets, see and refuse individual hotspot clients, broadcast vendor IEs. Violet phone-only band: Wi-Fi Aware discovery with no AP, per-app split tunnel, BLE mesh links. Red band below: neither class can make a browser a peer, make mDNS readable from a browser, turn a MAC into an identity, or make iOS a seller.</figcaption>
+</figure>
+<p>The overlap is narrow, and it is exactly the part the product should be built on:</p>
+<ul>
+<li><strong>run fips as a library</strong> — the crate is <code>fips-mesh</code> with <code>[lib] name = "fips"</code>, and CI cross-compiles it for <code>aarch64-linux-android</code> and <code>armv7-linux-androideabi</code>;</li>
+<li><strong>peer over UDP</strong> — an ordinary socket, bound to an interface, no root, no tun, no netfilter;</li>
+<li><strong>advertise with mDNS</strong>, and <strong>publish and read Nostr</strong>.</li>
+</ul>
+<p>Both classes can therefore buy and sell <strong>exit access between fips nodes</strong>. What neither supplies alone is the other end: a phone still has to become an exit.</p>
+<h2 id="so-when-is-each-model-available">So when is each model available?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>combination</th>
+<th>model A</th>
+<th>model B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>router → router</td>
+<td>yes — packaging only</td>
+<td>n/a (both ends fips)</td>
+</tr>
+<tr class="even">
+<td>phone → router</td>
+<td>yes, today with fips2go</td>
+<td>yes — OpenWrt network mode</td>
+</tr>
+<tr class="odd">
+<td>router → phone</td>
+<td>not built on either side</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>phone → phone</td>
+<td>needs an exit on the phone</td>
+<td>impossible on stock Android</td>
+</tr>
+</tbody>
+</table>
+<p>And the two discovery rules:</p>
+<ul>
+<li><strong>Vendor IEs:</strong> Android can read them before associating; iOS cannot read them at all; routers can broadcast but never scan. Use them to make a router visible to an Android customer who has not connected yet.</li>
+<li><strong>Wi-Fi Aware:</strong> phone-to-phone only. It solves the case with no shared access point, and it cannot help a router advertise.</li>
+</ul>
+<h2 id="what-is-genuinely-blocked-and-what-is-just-unfinished">What is genuinely blocked, and what is just unfinished</h2>
+<p><strong>Blocked by the platform:</strong></p>
+<ul>
+<li>Model B on a phone — kernel forwarding bypasses the tun, so a phone cannot meter another device’s traffic. Root changes this; nothing else does.</li>
+<li>iOS as a seller — no hotspot control, no <code>fips-exitd</code> build, no exit role.</li>
+<li>A browser as a peer — no raw sockets, no TUN, no UDP on the mesh. It can pay; it cannot be routed.</li>
+</ul>
+<p><strong>Unfinished, not blocked:</strong></p>
+<ul>
+<li><code>fips-exitd</code> and <code>fips</code> on musl/OpenWrt — packaging, and both are libc-only.</li>
+<li>A fips client for the router, so it can buy — <code>client.md</code> phase 5.</li>
+<li>An exit role on the phone — André offered it; <code>fips2go</code>’s guard is one line, but the Android build of <code>fips-exitd</code> is a separate question.</li>
+<li>One discovery vocabulary instead of two.</li>
+</ul>
+<h2 id="the-one-blocker-nobody-has-named-yet">The one blocker nobody has named yet</h2>
+<p>A router that both <strong>sells</strong> and <strong>buys</strong> must run <code>fips-exitd</code> <em>and</em> <code>fips-exit-client</code>. From <code>client.md</code>’s own known-gaps list:</p>
+<blockquote>
+<p>“An exit and a client on the same node: in the apps’ mode both see each other’s tunnel packets on their raw sockets and drop them, counted as refused. <strong>The whole machine’s mode is refused there.</strong>”</p>
+</blockquote>
+<p>So a router doing both is an explicitly unsupported configuration today. It is probably solvable — separate network namespaces, or distinct fips identities — but it is a design question for André, and it sits directly in the middle of “routers should buy and sell”.</p>
+<p>The second one is not technical at all: <strong>who takes the money.</strong> <code>fips-exit-pay</code> already has a shop — packages, Lightning, on-chain, Cashu, Spilman channels. TollGate has its own Cashu rail. If TollGate pays the exit while the customer pays TollGate, TollGate holds prepaid float on every exit it fronts. If the exit pays TollGate a referral fee instead, TollGate never holds customer money but is no longer really selling internet. That is a business decision that determines the architecture, and it is worth settling before any integration code gets written.</p>
+<h2 id="method">Method</h2>
+<ul>
+<li><strong>fips2go</strong>: <code>shim/src/exit.rs:377</code> (the exit guard), and the v0.14.0 release notes — find exits, buy with Cashu / invoice / on-chain, the app holds no money.</li>
+<li><strong>fips-exit</strong>: <code>Cargo.toml</code> (libc only), <code>docs/client.md</code> (phases 1–3 done, phases 4–8 open, the three modes, known gaps including exit-and-client-on-one-node), release assets (glibc only).</li>
+<li><strong>Android</strong>: AOSP <code>ScanResult.java</code> — <code>getInformationElements()</code> is a public API returning a public <code>InformationElement</code> class; and <code>WifiAwareManager.java</code> — a public API, permissioned with <code>ACCESS_WIFI_STATE</code> and <code>CHANGE_WIFI_STATE</code>.</li>
+<li><strong>Apple</strong>: the Wi-Fi Aware documentation JSON — introduced at iOS/iPadOS/Mac Catalyst 26.0, scoped to certified accessories.</li>
+<li><strong>fips discovery</strong>: <code>src/mdns/mod.rs</code> — <code>_fips._udp.local.</code>, TXT keys for npub, scope and version.</li>
+</ul>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

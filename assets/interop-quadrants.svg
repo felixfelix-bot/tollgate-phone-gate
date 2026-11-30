@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="812" viewBox="0 0 1240 812" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">The four buyer-seller quadrants, and which model works in each</title>
+<desc id="d">A two by two matrix. Rows are who buys, router or phone. Columns are who sells, phone or router. Each cell states whether model A, where both ends are fips nodes, and model B, where only the seller runs fips, are possible. Buying from a router works today for a phone with fips2go and for a router in principle. Buying from a phone is not built on either side. Selling from a phone to a phone is blocked twice over on Android.</desc>
+
+<rect width="1240" height="812" fill="#fdfcf9"/>
+
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">Four quadrants: who buys, who sells</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">A = both ends are fips nodes. B = only the seller is. The cell that decides the product is the top-left one.</text>
+
+<!-- column headers -->
+<text x="272" y="106" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1.1">SELLER: PHONE</text>
+<text x="760" y="106" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1.1">SELLER: ROUTER</text>
+
+<!-- row labels -->
+<text x="30" y="150" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1.1">BUYER:</text>
+<text x="30" y="168" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1.1">ROUTER</text>
+<text x="30" y="482" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1.1">BUYER:</text>
+<text x="30" y="500" font-size="11" font-weight="700" fill="#525a68" letter-spacing="1.1">PHONE</text>
+
+<!-- ================= CELL 1: router buys from phone ================= -->
+<rect x="262" y="120" width="480" height="330" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="278" y="146" font-size="12.5" font-weight="700" fill="#14181f">Router buys from a phone</text>
+<text x="278" y="164" font-size="10.5" fill="#4b5563">This is the case that made you ask the question.</text>
+
+<rect x="276" y="178" width="452" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="288" y="198" font-size="11" font-weight="700" fill="#8a4a06">A · both ends fips</text>
+<text x="288" y="216" font-size="10.5" fill="#4b5563">Blocked on two things that do not exist yet:</text>
+<text x="288" y="234" font-size="10.5" fill="#9f1239">• the phone cannot be an exit — fips2go refuses</text>
+<text x="298" y="248" font-size="10" fill="#9f1239">  its own npub as an exit (shim/src/exit.rs:377)</text>
+<text x="288" y="266" font-size="10.5" fill="#9f1239">• fips-exitd is glibc x86_64/aarch64 only — no Android build</text>
+<text x="288" y="282" font-size="10.5" fill="#4b5563">…and the router side needs a fips client that does not exist.</text>
+
+<rect x="276" y="300" width="452" height="66" rx="6" fill="#f4f5f7" stroke="#c7ced9"/>
+<text x="288" y="320" font-size="11" font-weight="700" fill="#525a68">B · only seller fips</text>
+<text x="288" y="338" font-size="10.5" fill="#4b5563">Not a B case: a router that buys must itself be a fips</text>
+<text x="288" y="354" font-size="10.5" fill="#4b5563">node, so both ends are fips by construction.</text>
+
+<rect x="276" y="378" width="452" height="58" rx="6" fill="#fdf2f5" stroke="#9f1239"/>
+<text x="288" y="398" font-size="10.5" font-weight="700" fill="#9f1239">VERDICT  design-only · needs A′ from fr34aky + router client</text>
+<text x="288" y="416" font-size="10" fill="#4b5563">André offered this on the call; nothing is written for it.</text>
+
+<!-- ================= CELL 2: phone buys from phone ================= -->
+<rect x="760" y="120" width="470" height="330" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="776" y="146" font-size="12.5" font-weight="700" fill="#14181f">Router buys from a router</text>
+<text x="776" y="164" font-size="10.5" fill="#4b5563">The easiest quadrant, and nothing but packaging is missing.</text>
+
+<rect x="774" y="178" width="442" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="786" y="198" font-size="11" font-weight="700" fill="#15803d">A · both ends fips</text>
+<text x="786" y="216" font-size="10.5" fill="#4b5563">Both ends are Linux-class, so the code that exists runs:</text>
+<text x="786" y="234" font-size="10.5" fill="#15803d">• seller: fips-exitd v0.3.0 (libc only, userspace, no nftables)</text>
+<text x="786" y="250" font-size="10.5" fill="#15803d">• buyer: fips-exit-client phases 1–3 — daemon, apps, find/choose</text>
+<text x="786" y="272" font-size="10.5" fill="#4b5563">Missing: musl builds for OpenWrt, and the network mode (phase 5).</text>
+
+<rect x="774" y="300" width="442" height="66" rx="6" fill="#f4f5f7" stroke="#c7ced9"/>
+<text x="786" y="320" font-size="11" font-weight="700" fill="#525a68">B · only seller fips</text>
+<text x="786" y="338" font-size="10.5" fill="#4b5563">Same as above: the buyer router is a fips node, so both</text>
+<text x="786" y="354" font-size="10.5" fill="#4b5563">ends are fips. B does not arise between routers.</text>
+
+<rect x="774" y="378" width="442" height="58" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="786" y="398" font-size="10.5" font-weight="700" fill="#15803d">VERDICT  buildable now · prove the chain with a .ipk, not new code</text>
+<text x="786" y="416" font-size="10" fill="#4b5563">This is the quadrant to test first, because nothing is unwritten but packaging.</text>
+
+<!-- ================= CELL 3: phone buys from phone ================= -->
+<rect x="262" y="470" width="480" height="310" rx="10" fill="#fdf2f5" stroke="#9f1239" stroke-width="1.5"/>
+<text x="278" y="496" font-size="12.5" font-weight="700" fill="#14181f">Phone buys from a phone</text>
+<text x="278" y="514" font-size="10.5" fill="#4b5563">The Android ISP idea. Blocked for two unrelated reasons.</text>
+
+<rect x="276" y="528" width="452" height="104" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="288" y="548" font-size="11" font-weight="700" fill="#9f1239">A · both ends fips</text>
+<text x="288" y="566" font-size="10.5" fill="#4b5563">Would need the seller phone to be an exit:</text>
+<text x="288" y="584" font-size="10.5" fill="#9f1239">• fips2go refuses to be one — it is a guard in the route setter</text>
+<text x="288" y="600" font-size="10.5" fill="#9f1239">• fips-exitd has no Android build (glibc targets only)</text>
+<text x="288" y="618" font-size="10.5" fill="#4b5563">André offered to lift the first; the second is a porting question.</text>
+
+<rect x="276" y="642" width="452" height="70" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="288" y="662" font-size="11" font-weight="700" fill="#9f1239">B · only seller fips</text>
+<text x="288" y="680" font-size="10.5" fill="#4b5563">Structurally impossible on stock Android: hotspot traffic is</text>
+<text x="288" y="696" font-size="10.5" fill="#4b5563">forwarded in the kernel and never enters the seller's tun.</text>
+
+<rect x="276" y="722" width="452" height="44" rx="6" fill="#fdf2f5" stroke="#9f1239"/>
+<text x="288" y="740" font-size="10.5" font-weight="700" fill="#9f1239">VERDICT  B dead on Android · A needs an exit on the phone</text>
+<text x="288" y="756" font-size="10" fill="#4b5563">B revives only with a rooted phone or a device you ship.</text>
+
+<!-- ================= CELL 4: phone buys from router ================= -->
+<rect x="760" y="470" width="470" height="310" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="776" y="496" font-size="12.5" font-weight="700" fill="#14181f">Phone buys from a router</text>
+<text x="776" y="514" font-size="10.5" fill="#4b5563">Both models work here, which is why the router matters.</text>
+
+<rect x="774" y="528" width="442" height="104" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="786" y="548" font-size="11" font-weight="700" fill="#15803d">A · both ends fips</text>
+<text x="786" y="566" font-size="10.5" fill="#15803d">Works today: fips2go v0.14.0 finds a paid exit, buys with a</text>
+<text x="786" y="582" font-size="10.5" fill="#15803d">Cashu token, an invoice, or on-chain, and tunnels through it.</text>
+<text x="786" y="600" font-size="10.5" fill="#4b5563">Seller side needs fips-exitd on OpenWrt — packaging, not code.</text>
+<text x="786" y="618" font-size="10.5" fill="#4b5563">The customer installs an app. That is the whole cost of A.</text>
+
+<rect x="774" y="642" width="442" height="70" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="786" y="662" font-size="11" font-weight="700" fill="#15803d">B · only seller fips</text>
+<text x="786" y="680" font-size="10.5" fill="#4b5563">Works, because a router has netfilter: it can hold, count and</text>
+<text x="786" y="696" font-size="10.5" fill="#4b5563">drop a keyless customer's packets. The customer installs nothing.</text>
+
+<rect x="774" y="722" width="442" height="44" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="786" y="740" font-size="10.5" font-weight="700" fill="#15803d">VERDICT  the only quadrant where both A and B are live</text>
+<text x="786" y="756" font-size="10" fill="#4b5563">A is a packaging job; B is client.md phase 5 (OpenWrt network mode).</text>
+
+<!-- legend -->
+<text x="30" y="798" font-size="10" fill="#525a68">Green: works, or works once packaged.  Amber: designed, nothing written.  Red: blocked on the platform or on a product guard, not on effort.</text>
+
+</svg>
