@@ -82,7 +82,7 @@
 <text x="442" y="424" font-size="11" font-weight="700" fill="#0e7490">2 · mDNS (local)</text>
 <text x="442" y="444" font-size="10" fill="#4b5563">After association only. `_fips._udp.local.`</text>
 <text x="442" y="460" font-size="10" fill="#4b5563">Finds exits on the same L2 link.</text>
-<text x="442" y="478" font-size="10" fill="#0e7490">Arriving "later" per Freaky. Native apps only.</text>
+<text x="442" y="478" font-size="10" fill="#0e7490">Arriving "later" per freaky. Native apps only.</text>
 <text x="442" y="496" font-size="9.5" fill="#525a68">No browser can ever resolve DNS-SD.</text>
 
 <rect x="820" y="404" width="380" height="112" rx="6" fill="#ffffff" stroke="#c7ced9"/>

@@ -38,7 +38,7 @@
 
 <rect x="276" y="378" width="452" height="58" rx="6" fill="#fdf2f5" stroke="#9f1239"/>
 <text x="288" y="398" font-size="10.5" font-weight="700" fill="#9f1239">VERDICT  design-only · needs A′ from fr34aky + router client</text>
-<text x="288" y="416" font-size="10" fill="#4b5563">Freaky offered this on the call; nothing is written for it.</text>
+<text x="288" y="416" font-size="10" fill="#4b5563">freaky offered this on the call; nothing is written for it.</text>
 
 <!-- ================= CELL 2: phone buys from phone ================= -->
 <rect x="760" y="120" width="470" height="330" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
@@ -71,7 +71,7 @@
 <text x="288" y="566" font-size="10.5" fill="#4b5563">Would need the seller phone to be an exit:</text>
 <text x="288" y="584" font-size="10.5" fill="#9f1239">• fips2go refuses to be one — it is a guard in the route setter</text>
 <text x="288" y="600" font-size="10.5" fill="#9f1239">• fips-exitd has no Android build (glibc targets only)</text>
-<text x="288" y="618" font-size="10.5" fill="#4b5563">Freaky offered to lift the first; the second is a porting question.</text>
+<text x="288" y="618" font-size="10.5" fill="#4b5563">freaky offered to lift the first; the second is a porting question.</text>
 
 <rect x="276" y="642" width="452" height="70" rx="6" fill="#ffffff" stroke="#c7ced9"/>
 <text x="288" y="662" font-size="11" font-weight="700" fill="#9f1239">B · only seller fips</text>
