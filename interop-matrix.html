@@ -126,12 +126,12 @@
 <p><strong>ESP32 ↔︎ router is the realistic pairing for the hardware you already have.</strong> The WiFi STA + mDNS path to a daemon is the best-tested ESP32 transport, and a router is the natural full node to put on the other end. What is missing is only the router’s musl build.</p>
 <p><strong>x86 → ESP32 selling is possible today and has never been tried.</strong> <code>fips-exitd</code> on an x86 machine can sell to any fips peer, and an ESP32 is a fips peer. Nobody has run an ESP32 actually buying and using an exit. That is a cheap experiment with hardware already in the lab.</p>
 <h3 id="the-one-rule-that-covers-all-four-classes">The one rule that covers all four classes</h3>
-<p>If the device doing the selling has netfilter, it can offer B to customers who own nothing. If it does not, it can only offer A, to customers who already run fips.</p>
+<p>If the device doing the selling can forward packets, it can offer B to customers who own nothing. That is a question about <em>forwarding</em>, not about netfilter: a Linux box uses nftables, a phone could use a tun plus NAT, an ESP32 uses its own stack’s NAPT. Only a device that cannot forward at all is limited to A — and no class here is in that position.</p>
 <p>That gives a clean division:</p>
 <ul>
 <li><strong>Routers and x86 machines</strong> can sell, gateway, meter and cut off. They can serve both A and B.</li>
-<li><strong>Phones</strong> can peer and buy, never sell — and they are the only class with Wi-Fi Aware.</li>
-<li><strong>ESP32s</strong> can peer and buy in principle, never sell, and need a routing node to reach anything that is also a leaf.</li>
+<li><strong>Phones</strong> can peer, buy <strong>and sell</strong> — selling to another fips node needs an exit role in the app, not a platform feature. They are the only class with Wi-Fi Aware.</li>
+<li><strong>ESP32s</strong> can peer, buy and sell too: they run their own IP stack, so NAPT forwarding, a DHCP server and a captive portal are all ordinary firmware. They need a routing node to reach another leaf only when no full node is in between — a leaf carrying traffic <em>for a hotspot client</em> is doing the routing itself.</li>
 </ul>
 <h2 id="two-vocabularies-and-why-they-kept-colliding">Two vocabularies, and why they kept colliding</h2>
 <p>freaky uses A, B and C. This note, and the one before it, use A and B. They are <strong>not the same axis</strong>, and conflating them is what made the last few exchanges hard to follow.</p>
@@ -242,7 +242,8 @@
 <li><strong>peer over UDP</strong> — an ordinary socket, bound to an interface, no root, no tun, no netfilter;</li>
 <li><strong>advertise with mDNS</strong>, and <strong>publish and read Nostr</strong>.</li>
 </ul>
-<p>Both classes can therefore buy and sell <strong>exit access between fips nodes</strong>. What neither supplies alone is the other end: a phone still has to become an exit.</p>
+<p>Both classes can therefore buy and sell <strong>exit access between fips nodes</strong>. The one thing neither supplies is software: on a phone, fips2go has to actually implement the exit role, and on an ESP32 the firmware has to implement it. Neither is forbidden by the hardware.</p>
+<p>That distinction matters, because I stated it wrongly in an earlier draft. “Phones cannot sell” is not a property of the phone; it is a property of the app that happens to be installed on one today.</p>
 <h2 id="so-when-is-each-model-available">So when is each model available?</h2>
 <table>
 <colgroup>
@@ -275,8 +276,8 @@
 </tr>
 <tr class="even">
 <td>phone → phone</td>
-<td>needs an exit on the phone</td>
-<td>impossible on stock Android</td>
+<td>an exit role in the app — no platform obstacle</td>
+<td>impossible on stock Android (keyless case)</td>
 </tr>
 <tr class="odd">
 <td>x86 → x86</td>
@@ -300,7 +301,7 @@
 </tr>
 <tr class="odd">
 <td>ESP32 → phone</td>
-<td>needs a routing node in between</td>
+<td>yes once the phone runs a full fips node — untested</td>
 <td>n/a</td>
 </tr>
 <tr class="even">
@@ -318,15 +319,15 @@
 <h2 id="what-is-genuinely-blocked-and-what-is-just-unfinished">What is genuinely blocked, and what is just unfinished</h2>
 <p><strong>Blocked by the platform:</strong></p>
 <ul>
-<li>Model B on a phone — kernel forwarding bypasses the tun, so a phone cannot meter another device’s traffic. Root changes this; nothing else does.</li>
-<li>iOS as a seller — no hotspot control, no <code>fips-exitd</code> build, no exit role.</li>
+<li><strong>Model B on a stock Android phone</strong> — kernel forwarding bypasses the tun, so a <em>keyless</em> hotspot client’s traffic cannot be metered. Root changes this; nothing else does. Note the narrowness: this blocks only the keyless case, on Android only.</li>
 <li>A browser as a peer — no raw sockets, no TUN, no UDP on the mesh. It can pay; it cannot be routed.</li>
 </ul>
-<p><strong>Unfinished, not blocked:</strong></p>
+<p><strong>Unfinished, not blocked — and this list was too short in an earlier draft:</strong></p>
 <ul>
 <li><code>fips-exitd</code> and <code>fips</code> on musl/OpenWrt — packaging, and both are libc-only.</li>
 <li>A fips client for the router, so it can buy — <code>client.md</code> phase 5.</li>
-<li>An exit role on the phone — freaky offered it; <code>fips2go</code>’s guard is one line, but the Android build of <code>fips-exitd</code> is a separate question.</li>
+<li><strong>An exit role in the phone app.</strong> Not an Android limitation: a phone’s own traffic goes through the VPN interface normally, so a phone serving a <em>fips</em> customer is just an app that terminates and forwards packets. It needs an exit implementation in <code>fips2go</code>, and a forwarding path for the traffic.</li>
+<li><strong>An exit role and a forwarding path in ESP32 firmware.</strong> An ESP32 runs its own IP stack, so <code>esp_netif</code> NAPT, a DHCP server and a captive portal are ordinary firmware — the same recipe as any OpenWrt-style hotspot, and the mechanism behind two working patterns: the phone-announces-an-exit case and the esp32-with-a-captive-portal case.</li>
 <li>One discovery vocabulary instead of two.</li>
 </ul>
 <h2 id="the-one-blocker-nobody-has-named-yet">The one blocker nobody has named yet</h2>
@@ -338,7 +339,7 @@
 <p>The second one is not technical at all: <strong>who takes the money.</strong> <code>fips-exit-pay</code> already has a shop — packages, Lightning, on-chain, Cashu, Spilman channels. TollGate has its own Cashu rail. If TollGate pays the exit while the customer pays TollGate, TollGate holds prepaid float on every exit it fronts. If the exit pays TollGate a referral fee instead, TollGate never holds customer money but is no longer really selling internet. That is a business decision that determines the architecture, and it is worth settling before any integration code gets written.</p>
 <h2 id="method">Method</h2>
 <ul>
-<li><strong>fips2go</strong>: <code>shim/src/exit.rs:377</code> (the exit guard), and the v0.14.0 release notes — find exits, buy with Cashu / invoice / on-chain, the app holds no money.</li>
+<li><strong>fips2go</strong>: <code>shim/src/exit.rs:329</code> — a <em>client-side</em> guard that refuses to select your own npub as your exit, which is loop prevention, not a refusal to serve as an exit. Reading it as the latter was my error. Plus the v0.14.0 release notes: find exits, buy with Cashu / invoice / on-chain.</li>
 <li><strong>fips-exit</strong>: <code>Cargo.toml</code> (libc only), <code>docs/client.md</code> (phases 1–3 done, phases 4–8 open, the three modes, known gaps including exit-and-client-on-one-node), release assets (glibc only).</li>
 <li><strong>Android</strong>: AOSP <code>ScanResult.java</code> — <code>getInformationElements()</code> is a public API returning a public <code>InformationElement</code> class; and <code>WifiAwareManager.java</code> — a public API, permissioned with <code>ACCESS_WIFI_STATE</code> and <code>CHANGE_WIFI_STATE</code>.</li>
 <li><strong>Apple</strong>: the Wi-Fi Aware documentation JSON — introduced at iOS/iPadOS/Mac Catalyst 26.0, scoped to certified accessories.</li>

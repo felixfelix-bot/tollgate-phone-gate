@@ -65,7 +65,7 @@
 <tbody>
 <tr class="odd">
 <td>1.1</td>
-<td><code>fips-exitd</code> accounts: <code>put</code>, <code>grant</code>, <code>until</code>, <code>usage</code>, <code>drop</code>, <code>check</code>, <code>stat</code></td>
+<td><code>fips-exitd</code> accounts: <code>put</code>, <code>until</code>, <code>usage</code>, <code>drop</code>, <code>check</code>, <code>stat</code></td>
 <td><strong>done</strong> — v0.3.0</td>
 </tr>
 <tr class="even">
@@ -95,8 +95,51 @@
 </tr>
 <tr class="odd">
 <td>1.7</td>
-<td>Exit node on Android (A′ enabler)</td>
-<td><strong>question</strong> — fips2go refuses its own npub; <code>fips-exitd</code> has no Android build</td>
+<td>Exit role in the phone app (A′ enabler)</td>
+<td><strong>open</strong> — not an Android limit; <code>fips2go</code> has no exit implementation and no forwarding path</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-esp32-firmware-microfips">1b · ESP32 firmware (<code>microfips</code>)</h2>
+<p>An ESP32 runs its own IP stack, so the things a router does with netfilter are ordinary firmware here. None of it exists in microfips yet, and none of it is prevented by the chip.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1b.1</td>
+<td><code>esp_netif</code> NAPT so the board can forward for hotspot clients</td>
+<td><strong>open</strong> — available in ESP-IDF, not wired into microfips</td>
+</tr>
+<tr class="even">
+<td>1b.2</td>
+<td>DHCP server + captive portal on a soft-AP</td>
+<td><strong>open</strong> — proven pattern on this class of hardware</td>
+</tr>
+<tr class="odd">
+<td>1b.3</td>
+<td>Exit role in firmware (sell to a fips peer)</td>
+<td><strong>open</strong> — microfips has peer sessions but no exit path</td>
+</tr>
+<tr class="even">
+<td>1b.4</td>
+<td>Byte counting per client</td>
+<td><strong>open</strong> — the meter, once NAPT exists</td>
+</tr>
+<tr class="odd">
+<td>1b.5</td>
+<td>Production keys (currently deterministic test keys)</td>
+<td><strong>open</strong> — blocks any real sale</td>
 </tr>
 </tbody>
 </table>
@@ -153,7 +196,7 @@
 <tr class="even">
 <td>2.8</td>
 <td>fips2go as an exit</td>
-<td><strong>question</strong> — guard at <code>shim/src/exit.rs:377</code>; freaky offered to lift it</td>
+<td><strong>open</strong> — needs an exit role plus a forwarding path; freaky offered it. The <code>exit.rs:329</code> guard is loop prevention, not a refusal</td>
 </tr>
 <tr class="odd">
 <td>2.9</td>
@@ -189,8 +232,8 @@
 </tr>
 <tr class="odd">
 <td>3.3</td>
-<td>Payment → grant wiring (TollGate decides, exit applies)</td>
-<td><strong>open</strong> — the design question below (#5.1) gates it</td>
+<td>Payment → access wiring (TollGate decides, exit applies)</td>
+<td><strong>open</strong> — the design question below (#5.1) blocks it</td>
 </tr>
 <tr class="even">
 <td>3.4</td>
@@ -346,26 +389,31 @@
 <td>Needs 2.8 and 2.5</td>
 </tr>
 <tr class="odd">
+<td>6.4b</td>
+<td>ESP32 with a captive portal, carrying keyless clients via NAPT</td>
+<td>Firmware, not hardware: <code>esp_netif</code> NAPT + DHCP + portal. Pattern already proven in the field</td>
+</tr>
+<tr class="even">
 <td>6.5</td>
 <td>Phone → phone over mDNS on a shared SSID</td>
 <td><strong>Needs client isolation off</strong>, or the router relaying at the overlay</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>6.6</td>
 <td>Advert path: does fips2go find a router exit over the mesh relay <em>and</em> over mDNS?</td>
 <td>Discovery is the newest code</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>6.7</td>
 <td>libc boundary: musl OpenWrt ↔︎ bionic Android</td>
 <td>Different libc and network stacks, same protocol</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>6.8</td>
 <td>Protocol version: microfips tracks <strong>fips v0.5.0</strong>, <code>fips-exitd</code> is much newer</td>
 <td>An untested skew under every ESP32 claim</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>6.9</td>
 <td>Cut-off timing: does <code>until</code> actually stop a customer on time?</td>
 <td>The meter is a poll; one packet per thread can slip past</td>
