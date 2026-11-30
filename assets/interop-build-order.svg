@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">A taxonomy splits a product; a build order stacks it</title>
+<desc id="d">Left panel: my two models as a mutually exclusive choice, which forces the question "which one do we build". Right panel: André's A, B and C as a stack, where each level includes the one below. A is a client that knows fips. B adds a phone that can be an exit. C adds a gateway for clients that know only IP. A translation strip maps his letters to mine: his A is my A, his B is my A-prime which had no letter, his C is my B. A lower panel splits his C into C-metered, which is accounting work, and C-open, a sponsored hotspot that needs almost none of it.</desc>
+
+<rect width="1240" height="800" fill="#fdfcf9"/>
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">A taxonomy splits a product. A build order stacks it.</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">Same letters, different question. That is why the last few exchanges went in circles.</text>
+
+<!-- ============ LEFT: my taxonomy ============ -->
+<rect x="24" y="94" width="380" height="266" rx="10" fill="#f4f5f7" stroke="#525a68" stroke-width="1.5"/>
+<text x="40" y="118" font-size="12.5" font-weight="700" fill="#14181f">Mine asked: what is the customer?</text>
+<text x="40" y="138" font-size="10.5" fill="#4b5563">Two variants, mutually exclusive.</text>
+
+<rect x="44" y="156" width="340" height="70" rx="6" fill="#ffffff" stroke="#15803d"/>
+<text x="58" y="176" font-size="11" font-weight="700" fill="#15803d">A · the customer has a key</text>
+<text x="58" y="194" font-size="10" fill="#4b5563">peer on the mesh, buys in fips</text>
+<text x="58" y="210" font-size="10" fill="#4b5563">customer installs software</text>
+
+<text x="200" y="248" font-size="12" font-weight="700" fill="#525a68">either</text>
+<text x="212" y="264" font-size="12" font-weight="700" fill="#525a68">or</text>
+
+<rect x="44" y="276" width="340" height="70" rx="6" fill="#ffffff" stroke="#8a4a06"/>
+<text x="58" y="296" font-size="11" font-weight="700" fill="#8a4a06">B · the customer has nothing</text>
+<text x="58" y="314" font-size="10" fill="#4b5563">keyless, carried by the seller</text>
+<text x="58" y="330" font-size="10" fill="#4b5563">seller needs netfilter</text>
+
+<text x="40" y="368" font-size="10" fill="#9f1239">Forces the question: which one do we build?</text>
+
+<!-- ============ RIGHT: his build order ============ -->
+<rect x="432" y="94" width="784" height="266" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="448" y="118" font-size="12.5" font-weight="700" fill="#14181f">His asked: what must the path understand?</text>
+<text x="448" y="138" font-size="10.5" fill="#4b5563">Each level includes the one below it. Nothing is exclusive.</text>
+
+<!-- C bottom -->
+<rect x="448" y="152" width="500" height="48" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="462" y="172" font-size="11" font-weight="700" fill="#15803d">A · the client knows fips</text>
+<text x="462" y="190" font-size="10" fill="#4b5563">fips2go finds and uses exits itself — this works today</text>
+
+<!-- B middle -->
+<rect x="448" y="208" width="660" height="48" rx="6" fill="#eff8fb" stroke="#0e7490"/>
+<text x="462" y="228" font-size="11" font-weight="700" fill="#0e7490">B · a phone can be the exit</text>
+<text x="462" y="246" font-size="10" fill="#4b5563">another phone finds it by mDNS on the shared SSID and connects directly</text>
+
+<!-- A top -->
+<rect x="448" y="264" width="752" height="48" rx="6" fill="#fff8ec" stroke="#8a4a06"/>
+<text x="462" y="284" font-size="11" font-weight="700" fill="#8a4a06">C · a gateway for clients that know only IP</text>
+<text x="462" y="302" font-size="10" fill="#4b5563">the router carries dumb devices — the only level that reaches an ESP32 or a laptop</text>
+
+<text x="448" y="336" font-size="10" fill="#15803d">A build order: ship A, then B adds a role, then C adds a gateway. All three can run at once on one router.</text>
+
+<!-- ============ TRANSLATION ============ -->
+<rect x="24" y="378" width="1192" height="132" rx="10" fill="#fdfcf9" stroke="#c7ced9" stroke-width="1.5"/>
+<text x="40" y="402" font-size="12.5" font-weight="700" fill="#14181f">The translation, so the two vocabularies stop colliding</text>
+
+<text x="40" y="428" font-size="10" font-weight="700" fill="#525a68">HIS</text>
+<text x="180" y="428" font-size="10" font-weight="700" fill="#525a68">MINE</text>
+<text x="340" y="428" font-size="10" font-weight="700" fill="#525a68">MEANING</text>
+
+<text x="40" y="452" font-size="10.5" fill="#15803d">A</text>
+<text x="180" y="452" font-size="10.5" fill="#15803d">A</text>
+<text x="340" y="452" font-size="10" fill="#4b5563">client knows fips and finds exits itself — the two agree</text>
+
+<text x="40" y="474" font-size="10.5" fill="#0e7490">B</text>
+<text x="180" y="474" font-size="10.5" fill="#0e7490">A′</text>
+<text x="340" y="474" font-size="10" fill="#4b5563">a phone is the exit, another finds it locally — I had no letter for this</text>
+
+<text x="40" y="496" font-size="10.5" fill="#8a4a06">C</text>
+<text x="180" y="496" font-size="10.5" fill="#8a4a06">B</text>
+<text x="340" y="496" font-size="10" fill="#4b5563">keyless client, seller gates — this is the model I called B</text>
+
+<!-- ============ C SPLITS ============ -->
+<rect x="24" y="528" width="1192" height="150" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="40" y="552" font-size="12.5" font-weight="700" fill="#8a4a06">His C is two products wearing one letter</text>
+
+<rect x="40" y="566" width="570" height="98" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="54" y="586" font-size="11" font-weight="700" fill="#8a4a06">C metered — an accounting system</text>
+<text x="54" y="604" font-size="10" fill="#4b5563">The router must know who bought what, how much they used,</text>
+<text x="54" y="620" font-size="10" fill="#4b5563">and when to cut them off. Per-client accounting that does</text>
+<text x="54" y="636" font-size="10" fill="#4b5563">not exist yet. This is the work André is describing.</text>
+<text x="54" y="654" font-size="9.5" fill="#9f1239">Needs: ledger, exit search, NAT to fips, cutoff policy</text>
+
+<rect x="626" y="566" width="574" height="98" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="640" y="586" font-size="11" font-weight="700" fill="#15803d">C open — a sponsored hotspot</text>
+<text x="640" y="604" font-size="10" fill="#4b5563">Everyone gets out, nobody is metered, whoever runs the router</text>
+<text x="640" y="620" font-size="10" fill="#4b5563">pays the exit. Needs a fips uplink and almost none of the above.</text>
+<text x="640" y="636" font-size="10" fill="#4b5563">Same transport, nothing else in common.</text>
+<text x="640" y="654" font-size="9.5" fill="#15803d">Needs: fips-gateway + a paid exit, no ledger</text>
+
+<!-- ============ TWO OPEN QUESTIONS ============ -->
+<rect x="24" y="694" width="1192" height="90" rx="10" fill="#fdf2f5" stroke="#9f1239" stroke-width="1.5"/>
+<text x="40" y="716" font-size="12" font-weight="700" fill="#9f1239">Two open questions that sit under all of this</text>
+<text x="40" y="738" font-size="10.5" fill="#4b5563">1 · Must a C router hold a fips identity separate from its exit identity, or can fips-gateway and fips-exitd share one on a box?</text>
+<text x="40" y="756" font-size="10.5" fill="#4b5563">2 · The TollGate vendor IE is 21:21:21, whose first octet has the multicast bit set — is that a valid OUI, and does it collide with anything?</text>
+<text x="40" y="774" font-size="9.5" fill="#525a68">Both are one-line questions to André with large consequences. Neither is answered by code reading.</text>
+
+</svg>

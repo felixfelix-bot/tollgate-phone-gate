@@ -7,7 +7,10 @@
         <description>The annual cost of spanning a corridor, a country or the globe, as a function of flight duration, range, revisit interval and production volume.</description></item><item><title>Balloons and Bitcoin</title>
         <link>https://c03rad0r.github.io/tollgate-thoughts/balloons-bitcoin.html</link>
         <guid>https://c03rad0r.github.io/tollgate-thoughts/balloons-bitcoin.html</guid>
-        <description>Pico balloons, FLRC, and why expensive low-bandwidth transport fits remote mining.</description></item><item><title>ESP32 TollGate and adoption</title>
+        <description>Pico balloons, FLRC, and why expensive low-bandwidth transport fits remote mining.</description></item><item><title>What still needs building</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/checklist.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/checklist.html</guid>
+        <description>A tracking checklist for TollGate × FIPS: what exists, what is in flight, what is designed, and what is only an idea — including Nostr service discovery as an opt-in.</description></item><item><title>ESP32 TollGate and adoption</title>
         <link>https://c03rad0r.github.io/tollgate-thoughts/esp32-adoption.html</link>
         <guid>https://c03rad0r.github.io/tollgate-thoughts/esp32-adoption.html</guid>
         <description>A cheap gate, 11 Mbps in AP+STA mode, and what still stands between the prototype and a user.</description></item><item><title>ESP32 and bitaxe: cheap gates and hash-rate payments</title>

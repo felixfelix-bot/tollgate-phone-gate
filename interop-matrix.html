@@ -148,12 +148,62 @@
 </ul>
 <p><strong>My axis — identity:</strong> does the <em>buyer</em> hold a fips key?</p>
 <p>A and B both answer <strong>yes</strong>, so both are Model A in my naming. <strong>Only C is Model B.</strong> That is the whole of the confusion: A and B differ in <em>discovery</em> (global versus local) and in <em>who sells</em>, not in model. The vocabularies are orthogonal, and they answer different questions.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>his</th>
+<th>mine</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>A</td>
+<td>client knows fips and finds exits itself — the two agree</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td><strong>A′</strong></td>
+<td>a phone is the exit, another finds it locally — I had no letter for this</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td><strong>B</strong></td>
+<td>keyless client, seller gates — the model I called B</td>
+</tr>
+</tbody>
+</table>
+<h3 id="his-axis-is-better-and-the-reason-is-structural">His axis is better, and the reason is structural</h3>
+<figure>
+<img src="assets/interop-build-order.png" alt="Left, grey: my two models as a mutually exclusive choice, which forces the question “which one do we build”. Right, green: his A, B and C as stacked bars of increasing width downward — A the client knows fips, B adds a phone as exit, C adds a gateway for clients that know only IP. A translation strip maps his letters to mine. Below, his C splits into C metered, an accounting system, and C open, a sponsored hotspot needing almost none of it." />
+<figcaption aria-hidden="true">Left, grey: my two models as a mutually exclusive choice, which forces the question “which one do we build”. Right, green: his A, B and C as stacked bars of increasing width downward — A the client knows fips, B adds a phone as exit, C adds a gateway for clients that know only IP. A translation strip maps his letters to mine. Below, his C splits into C metered, an accounting system, and C open, a sponsored hotspot needing almost none of it.</figcaption>
+</figure>
+<p><em>Above: a taxonomy splits a product; a build order stacks it. Only his C reaches an ESP32 or a laptop, because those know nothing but IP — which is exactly his definition of a C client.</em></p>
+<p>Mine asks <strong>what the customer is</strong>, which splits one product into two mutually exclusive variants and provokes “which do we build?”. His asks <strong>what the path must understand</strong>, and that stacks:</p>
+<ul>
+<li><strong>A</strong> — the client knows fips. Smallest step, available today.</li>
+<li><strong>B</strong> — plus a phone that can be an exit.</li>
+<li><strong>C</strong> — plus a gateway for clients that know only IP.</li>
+</ul>
+<p>Each level includes the one below. That is a build order, not a taxonomy, and it is the more useful artefact. It also explains why my framing kept stalling: I was asking people to choose between two shapes of the same thing, when the real answer is that they are layers of one deployment.</p>
 <h3 id="c-is-the-one-that-extends-the-market-and-the-one-that-costs-the-most">C is the one that extends the market, and the one that costs the most</h3>
 <p>Under C the router becomes both buyer and gate: it buys exit capacity from whatever exit it finds, then distributes it to clients that cannot speak fips at all. That is why André calls it the most work, and his own summary is the honest cost estimate:</p>
 <blockquote>
 <p>“You have to install the exit-client binary for OpenWRT and do all the client management. Who bought what package, has used how much data, etc pp.”</p>
 </blockquote>
 <p>Which is to say: <strong>accounting moves from the exit, where it already works, into the router, where it does not exist yet</strong> — alongside exit search, NAT to fips (<code>fips-gateway</code>, which needs <code>CAP_NET_ADMIN</code> and nftables), and whatever nobody has thought of. And a router doing both roles at once is currently <em>refused</em> by the client software, per its own known-gaps list.</p>
+<p><strong>But his C is two products wearing one letter</strong>, and separating them changes the effort estimate completely:</p>
+<ul>
+<li><strong>C metered</strong> is an <em>accounting system</em>. Per-client ledger, exit search, NAT to fips, cutoff policy. This is the work André is describing, and it is most of it.</li>
+<li><strong>C open</strong> is a <em>sponsored hotspot</em>. Everyone gets out, nobody is metered, whoever runs the router pays the exit. It needs <code>fips-gateway</code> plus a paid exit and almost none of the accounting.</li>
+</ul>
+<p>Same transport, nothing else in common. His own sentence already contains both — <em>“or have it open to everyone connected to it without a separate payment”</em> — and separating them means an operator can ship a working sponsored hotspot long before a metered one exists.</p>
 <p>One correction worth making to my earlier framing: <strong>A, B and C are not alternatives.</strong> They can all run on the same router at the same time, because each is a different kind of client rather than a different network. That is André’s point, and he is right — it is a property of the router’s role, not of the topology.</p>
 <h3 id="b-has-a-conflict-with-fipss-own-default">B has a conflict with FIPS’s own default</h3>
 <p>André says B should work already “when mDNS is enabled on the SSIDs”. There is a catch in FIPS’s own documentation, and it is worth raising before anyone spends time on it:</p>
@@ -176,6 +226,10 @@
 <li><strong>Public relays</strong> — the fallback, six in the default list, and unreliable: some refuse a source address that many nodes share.</li>
 </ul>
 <p>The relay carries <strong>the advert, not the traffic</strong>. Data still goes exit-ward directly.</p>
+<p>The address is a npub resolved over fips — verified in <code>docs/being-found.md</code>:</p>
+<pre><code>ws://npub1lx2m36mtzpvae7caw6tphqzhuyufg82y63p8lvd8n6nvkdkw0thq08hdpz.fips</code></pre>
+<p>No DNS, no certificate, no public relay, no internet. It sits in the default relay list, so clients ask it without configuration, and six public relays run alongside it so that one blocking relay cannot hide an exit.</p>
+<p>And the “later, locally via mDNS” part is <strong>not built yet</strong> — but it is precisely what makes his B possible at all, because phone-to-phone discovery is an mDNS answer on the shared SSID.</p>
 <p>The consequence that matters for integration work: <strong>the advert format changed</strong>. Anything built against the old shape is stale, and that includes our consumer client. It has to be re-cut before any interop test is meaningful — otherwise you are testing against a format the exit no longer publishes.</p>
 <h2 id="where-the-device-classes-overlap">Where the device classes overlap</h2>
 <figure>

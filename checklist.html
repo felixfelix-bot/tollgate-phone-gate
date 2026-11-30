@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What still needs building — TollGate Thoughts</title>
+<meta name="description" content="A tracking checklist for TollGate × FIPS: what exists, what is in flight, what is designed, and what is only an idea — including Nostr service discovery as an opt-in.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/checklist.html">
+<meta property="og:title" content="What still needs building">
+<meta property="og:description" content="A tracking checklist for TollGate × FIPS: what exists, what is in flight, what is designed, and what is only an idea — including Nostr service discovery as an opt-in.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">checklist / living document</p>
+            <h1>What still needs building</h1>
+            <p class="lede">A tracking checklist for TollGate × FIPS: what exists, what is in flight, what is designed, and what is only an idea — including Nostr service discovery as an opt-in.</p>
+            <p>A single page to stop the same gaps being rediscovered. Each item is one of five states:</p>
+<ul>
+<li><strong>done</strong> — merged, tested, usable.</li>
+<li><strong>in flight</strong> — written, not merged or not released.</li>
+<li><strong>designed</strong> — a document exists, no code.</li>
+<li><strong>open</strong> — decided to do, not started.</li>
+<li><strong>question</strong> — blocked on an answer, not on effort.</li>
+</ul>
+<p>Nothing here is a wish list. Everything is either in a repository or is a named question that someone has committed to answering.</p>
+<h2 id="terms-so-the-checklist-is-readable">Terms, so the checklist is readable</h2>
+<ul>
+<li><strong>A</strong> — the customer runs fips and finds an exit itself.</li>
+<li><strong>B</strong> — a phone is the exit; another phone finds it locally.</li>
+<li><strong>C</strong> — a gateway carries clients that know only IP. Splits into <strong>C metered</strong> (accounting) and <strong>C open</strong> (sponsored hotspot).</li>
+<li><strong>Model A</strong> — both ends hold a fips key. <strong>Model B</strong> — the buyer holds none.</li>
+</ul>
+<h2 id="exit-side-fips-exit-fips-exitd">1 · Exit side (<code>fips-exit</code>, <code>fips-exitd</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1</td>
+<td><code>fips-exitd</code> accounts: <code>put</code>, <code>grant</code>, <code>until</code>, <code>usage</code>, <code>drop</code>, <code>check</code>, <code>stat</code></td>
+<td><strong>done</strong> — v0.3.0</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>Per-client byte accounting and atomic usage report</td>
+<td><strong>in flight</strong> — PR #7 open</td>
+</tr>
+<tr class="odd">
+<td>1.3</td>
+<td><code>settle</code>-then-<code>drop</code>, or a readable post-life after <code>drop</code></td>
+<td><strong>open</strong> — <code>drop</code> still eats the last usage window</td>
+</tr>
+<tr class="even">
+<td>1.4</td>
+<td>Batch command for repush at scale</td>
+<td><strong>open</strong> — <code>MAX_MEMBERS = 32</code>, one <code>put</code> per account, memory-only ledger</td>
+</tr>
+<tr class="odd">
+<td>1.5</td>
+<td>musl / OpenWrt package for <code>fips-exitd</code></td>
+<td><strong>open</strong> — glibc x86_64 + aarch64 only today; libc-only, so packaging</td>
+</tr>
+<tr class="even">
+<td>1.6</td>
+<td>Inner-v4 pool that does not assume random bytes 1–3</td>
+<td><strong>open</strong> — a /48 per customer avoids it; needs stating in the exit’s docs</td>
+</tr>
+<tr class="odd">
+<td>1.7</td>
+<td>Exit node on Android (A′ enabler)</td>
+<td><strong>question</strong> — fips2go refuses its own npub; <code>fips-exitd</code> has no Android build</td>
+</tr>
+</tbody>
+</table>
+<h2 id="client-side-fips-exit-client-fips2go">2 · Client side (<code>fips-exit-client</code>, <code>fips2go</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2.1</td>
+<td>Client daemon, Linux</td>
+<td><strong>done</strong> — <code>client.md</code> phase 1</td>
+</tr>
+<tr class="even">
+<td>2.2</td>
+<td>Apps mode, Linux network namespace</td>
+<td><strong>done</strong> — phase 2</td>
+</tr>
+<tr class="odd">
+<td>2.3</td>
+<td>Finding and choosing an exit</td>
+<td><strong>done</strong> — phase 3</td>
+</tr>
+<tr class="even">
+<td>2.4</td>
+<td>Whole-machine mode (BPF mark, policy routing, fail-closed)</td>
+<td><strong>open</strong> — phase 4</td>
+</tr>
+<tr class="odd">
+<td>2.5</td>
+<td>A network / OpenWrt mode (fw4, netifd, UCI, procd)</td>
+<td><strong>open</strong> — phase 5. ETA “a few days” per André</td>
+</tr>
+<tr class="even">
+<td>2.6</td>
+<td>FreeBSD, macOS</td>
+<td><strong>open</strong> — phases 6–7</td>
+</tr>
+<tr class="odd">
+<td>2.7</td>
+<td>fips2go buys at a paid exit (Cashu / invoice / on-chain)</td>
+<td><strong>done</strong> — v0.14.0</td>
+</tr>
+<tr class="even">
+<td>2.8</td>
+<td>fips2go as an exit</td>
+<td><strong>question</strong> — guard at <code>shim/src/exit.rs:377</code>; André offered to lift it</td>
+</tr>
+<tr class="odd">
+<td>2.9</td>
+<td><code>fips-exit-pay find</code> on MIPS routers (TLS gap)</td>
+<td><strong>question</strong> — Rust TLS does not build for every OpenWrt target</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tollgate-side-tollgate-module-basic-go">3 · TollGate side (<code>tollgate-module-basic-go</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3.1</td>
+<td>Gate client speaking <code>fips-exitd</code>’s control socket</td>
+<td><strong>in flight</strong> — <code>pr/fips-exit-gate</code>, 116 tests, 19 modules green, <strong>no PR open yet</strong></td>
+</tr>
+<tr class="even">
+<td>3.2</td>
+<td>Tested against a real <code>fips-exitd</code>, not a fake</td>
+<td><strong>open</strong> — everything so far is against a test double</td>
+</tr>
+<tr class="odd">
+<td>3.3</td>
+<td>Payment → grant wiring (TollGate decides, exit applies)</td>
+<td><strong>open</strong> — the design question below (#5.1) gates it</td>
+</tr>
+<tr class="even">
+<td>3.4</td>
+<td>Identity handover: how the gate learns the buyer’s npub / fd</td>
+<td><strong>open</strong> — no mechanism exists</td>
+</tr>
+<tr class="odd">
+<td>3.5</td>
+<td>Any reference to fips exits in the codebase</td>
+<td><strong>open</strong> — zero today; <code>wireless_gateway_manager</code> manages uplinks, a different concept</td>
+</tr>
+<tr class="even">
+<td>3.6</td>
+<td>Re-cut the consumer client against the new advert format</td>
+<td><strong>open</strong> — the relay change made the old shape stale</td>
+</tr>
+</tbody>
+</table>
+<h2 id="discovery">4 · Discovery</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4.1</td>
+<td>Vendor IE broadcast (<code>dd 06 21 21 21</code>)</td>
+<td><strong>done</strong> — unsigned hint</td>
+</tr>
+<tr class="even">
+<td>4.2</td>
+<td>Signed kind-10021 advert on <code>:2121</code></td>
+<td><strong>done</strong> — but never published to a relay</td>
+</tr>
+<tr class="odd">
+<td>4.3</td>
+<td><strong>Publish TollGate service adverts to Nostr relays (opt-in)</strong></td>
+<td><strong>open — requested</strong></td>
+</tr>
+<tr class="even">
+<td>4.4</td>
+<td>mDNS local exit discovery for phones (his “later”)</td>
+<td><strong>open</strong> — needed for B to work at all</td>
+</tr>
+<tr class="odd">
+<td>4.5</td>
+<td>One discovery vocabulary shared by TollGate and fips exits</td>
+<td><strong>open</strong> — two worlds today: kind 10021 over HTTP, kind 30078 on relays</td>
+</tr>
+<tr class="even">
+<td>4.6</td>
+<td>Wi-Fi Aware for phone-to-phone pre-association discovery</td>
+<td><strong>open</strong> — Android public API; iOS 26 scoped to certified accessories; no OpenWrt support</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-detail-tollgate-services-on-nostr-relays-opt-in">4.3 in detail — TollGate services on Nostr relays, opt-in</h3>
+<p>Today a TollGate gate <em>builds</em> a signed kind-10021 advert and serves it on <code>:2121</code>, and it is <strong>never sent anywhere</strong>. That means a client has to be on the gate’s LAN to discover it. Publishing to relays would make TollGate services discoverable the same way fips exits already are.</p>
+<p>Deliberately <strong>opt-in</strong>, because publishing is a privacy decision, not a default:</p>
+<ul>
+<li><strong>Opt-in, off by default.</strong> An operator publishes only if they choose to; the gate’s existence is not leaked by upgrading.</li>
+<li><strong>Reuse the existing signed event.</strong> kind 10021 is already built and signed; this is a transport addition, not a new format.</li>
+<li><strong>Same relay model as exits.</strong> A relay reachable over fips first (works with no internet, which is the case that matters), then public relays as fallback.</li>
+<li><strong>What it buys:</strong> a client on the mesh can find a nearby TollGate before associating, and a fips exit and a TollGate become discoverable in one place.</li>
+<li><strong>What it costs:</strong> a published advert is a public statement that a gate exists at a location. That is exactly why it must not be the default.</li>
+</ul>
+<h2 id="questions-blocking-work">5 · Questions blocking work</h2>
+<p>These are not tasks. They are answers somebody owes, and each one gates real effort.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5.1</td>
+<td><strong>Who takes the money?</strong> <code>fips-exit-pay</code> already has a shop (packages, Lightning, on-chain, Cashu, Spilman). TollGate has its own Cashu rail. Circuit-switched means TollGate holds prepaid float; packet-switched means it never takes customer money.</td>
+<td>3.3, the whole integration shape</td>
+</tr>
+<tr class="even">
+<td>5.2</td>
+<td><strong>Shared fips identity?</strong> Must a C router hold a fips identity separate from its exit identity, or can <code>fips-gateway</code> and <code>fips-exitd</code> share one on a box?</td>
+<td>C metered, and any router that both buys and sells</td>
+</tr>
+<tr class="odd">
+<td>5.3</td>
+<td><strong>OUI validity.</strong> The TollGate vendor IE is <code>21:21:21</code>, whose first octet has the multicast bit set. Is that a valid OUI, and does it collide?</td>
+<td>4.1 if it turns out to be invalid</td>
+</tr>
+<tr class="even">
+<td>5.4</td>
+<td><strong><code>ACCESS=paid</code> on a TollGate-gated exit.</strong> My reading is no — the word means “my own paid service runs here” and would send buyers to a shop that does not exist.</td>
+<td>Naming, hard to reverse later</td>
+</tr>
+<tr class="odd">
+<td>5.5</td>
+<td><strong>Is <code>enable_app_owned_tun</code> a supported third-party API</strong> with a stable signature?</td>
+<td>Any app depending on fips instead of forking it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interoperability-tests-not-yet-run">6 · Interoperability tests not yet run</h2>
+<p>Each of these is a specific test, not a category.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Test</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6.1</td>
+<td>fips2go v0.14.0 ↔︎ real <code>fips-exitd</code>, buying with real money on testnet</td>
+<td>The only path where every component exists — prove it</td>
+</tr>
+<tr class="even">
+<td>6.2</td>
+<td>Gate client ↔︎ real <code>fips-exitd</code> (not the fake)</td>
+<td>3.1 is only tested against a test double</td>
+</tr>
+<tr class="odd">
+<td>6.3</td>
+<td>x86 exit → ESP32 client, buying and using an exit</td>
+<td>Possible today, never tried; hardware already in the lab</td>
+</tr>
+<tr class="even">
+<td>6.4</td>
+<td>Router as buyer from a phone exit (his B)</td>
+<td>Needs 2.8 and 2.5</td>
+</tr>
+<tr class="odd">
+<td>6.5</td>
+<td>Phone → phone over mDNS on a shared SSID</td>
+<td><strong>Needs client isolation off</strong>, or the router relaying at the overlay</td>
+</tr>
+<tr class="even">
+<td>6.6</td>
+<td>Advert path: does fips2go find a router exit over the mesh relay <em>and</em> over mDNS?</td>
+<td>Discovery is the newest code</td>
+</tr>
+<tr class="odd">
+<td>6.7</td>
+<td>libc boundary: musl OpenWrt ↔︎ bionic Android</td>
+<td>Different libc and network stacks, same protocol</td>
+</tr>
+<tr class="even">
+<td>6.8</td>
+<td>Protocol version: microfips tracks <strong>fips v0.5.0</strong>, <code>fips-exitd</code> is much newer</td>
+<td>An untested skew under every ESP32 claim</td>
+</tr>
+<tr class="odd">
+<td>6.9</td>
+<td>Cut-off timing: does <code>until</code> actually stop a customer on time?</td>
+<td>The meter is a poll; one packet per thread can slip past</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-shortest-path-to-something-that-works">7 · The shortest path to something that works</h2>
+<p>If the goal is a demonstrable, money-taking system rather than a complete one:</p>
+<ol type="1">
+<li><strong>6.1</strong> — fips2go buys from a real paid exit. Everything exists; this is a test, not a build.</li>
+<li><strong>3.1</strong> — open the gate-client PR, then <strong>6.2</strong> against the real daemon.</li>
+<li><strong>1.5</strong> — musl packaging, so a router can be the seller.</li>
+<li><strong>5.1</strong> — settle who takes the money, before writing 3.3.</li>
+<li><strong>4.3</strong> — opt-in relay publishing, so discovery works off-LAN without inventing a new format.</li>
+</ol>
+<p>Steps 1 and 2 need no new design decisions at all. That is worth noticing: the fastest progress available is testing what already exists, not building something new.</p>
+<h2 id="a-note-on-care">A note on care</h2>
+<p>Two vision-based findings on these figures were discarded while writing this because they were hallucinated — an invented blockquote rule mid-sentence, and invented figure text that was not in the source. Dense figures are checked against the HTML and SVG now, not against a screenshot of them.</p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>
