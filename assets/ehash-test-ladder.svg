@@ -51,6 +51,6 @@
 <text x="96" y="582" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Token.Unit() reports the token's own spelling, verbatim, for v3 and v4.</text>
 <text x="700" y="542" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
 <text x="700" y="560" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">unit test, RED first</text>
-<text x="36" y="660" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 0 and 1 are merged on main. Rung 2 is a contract test on both trees; rungs 3 and 4 are unbuilt.</text>
+<text x="36" y="660" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 0 and 1 are merged on main. Rung 2 is open as PRTA #359; rung 4's installer half is open as #172.</text>
 <text x="36" y="678" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 3 and 4 need ESP-IDF, a flashed board and the PRTA bench lane — none of which exist on this machine yet.</text>
 </svg>

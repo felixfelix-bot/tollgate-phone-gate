@@ -199,8 +199,8 @@ def figure_test_ladder():
             s += txt(700, y + 44 + i * 14, line.split("\n")[0], 10.5, 400, MUTED)
         y += h + 10
 
-    s += txt(36, H - 40, "Rungs 0 and 1 are merged on main. Rung 2 is a contract "
-                         "test on both trees; rungs 3 and 4 are unbuilt.", 11, 400, MUTED)
+    s += txt(36, H - 40, "Rungs 0 and 1 are merged on main. Rung 2 is open as PRTA "
+                         "#359; rung 4's installer half is open as #172.", 11, 400, MUTED)
     s += txt(36, H - 22, "Rungs 3 and 4 need ESP-IDF, a flashed board and the PRTA "
                          "bench lane \u2014 none of which exist on this machine yet.", 11, 400, MUTED)
     s += "</svg>\n"
