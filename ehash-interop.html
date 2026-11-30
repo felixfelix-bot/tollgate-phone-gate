@@ -116,7 +116,11 @@
 
 <h2 id="status">Status</h2>
 
-<p><strong>Plan, with the first rung implemented.</strong> The <code>Token.Unit()</code> change is written and RED-first tested on a branch against <code>origin/main</code>; it is not merged and no PR is open yet. Everything above rung 1 is a plan with named prerequisites, not work in progress. Two of those prerequisites are absent from this machine entirely: there is no ESP-IDF installation, so no firmware can be built or flashed here, and no bench lane has been run.</p>
+<p><strong>Plan, with the first two rungs already merged.</strong> Rungs 0 and 1 are on <code>main</code>: <code>Token.Unit()</code> exists on the port interface and all three adapters, and <code>calculateAllotmentForUnit</code> refuses a token whose unit does not match the mint's configured pricing unit. There are tests for the mismatch and for the unknown-unit case, including the sidecar backend, whose tokens cannot state a unit at all.</p>
+
+<p>I got this wrong in the first version of this note, and the correction is the interesting part: I built a <code>Unit()</code> branch against a checkout that was about 1,400 commits behind, opened <a href="https://github.com/OpenTollGate/tollgate-module-basic-go/pull/1281">PR #1281</a>, and found upstream had merged a better version of the same thing — its CDK adapter handles <code>CurrencyUnitMsat</code> and <code>CurrencyUnitCustom</code>, where mine only recognised <code>CurrencyUnitSat</code>. I closed it. The lesson is cheap and worth repeating: check <code>upstream/main</code>, not your fork's <code>main</code>.</p>
+
+<p>Everything above rung 1 is still a plan with named prerequisites, not work in progress. Two of those prerequisites are absent from this machine entirely: there is no ESP-IDF installation, so no firmware can be built or flashed here, and no bench lane has been run.</p>
 
 <p>I would rather publish that sentence than a diagram implying four green ticks.</p>
 
