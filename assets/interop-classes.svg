@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Four device classes: what each can be in a TollGate network</title>
+<desc id="d">A capability table of four device classes: ESP32 microcontroller running microfips, a phone running fips2go, an OpenWrt router, and an x86 Ubuntu machine. Rows are capabilities: run fips, be a mesh peer, route for others, be an exit, meter and cut off a customer, gateway a keyless customer, hold production keys, and be a TollGate. The ESP32 is a leaf: it can peer but cannot route, exit, meter or hold production keys. The phone can peer and buy but cannot sell. The router and the x86 machine can do everything.</desc>
+
+<rect width="1240" height="900" fill="#fdfcf9"/>
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">Four device classes, and what each one can be</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">The matrix between them follows from this table. Leaf devices cannot route, and that decides everything.</text>
+
+<!-- header row -->
+<text x="36" y="112" font-size="10" font-weight="700" fill="#525a68" letter-spacing="1">CAPABILITY</text>
+<text x="440" y="112" font-size="10.5" font-weight="700" fill="#14181f">ESP32 · microfips</text>
+<text x="640" y="112" font-size="10.5" font-weight="700" fill="#14181f">Phone · fips2go</text>
+<text x="840" y="112" font-size="10.5" font-weight="700" fill="#14181f">Router · OpenWrt</text>
+<text x="1040" y="112" font-size="10.5" font-weight="700" fill="#14181f">x86 · Ubuntu</text>
+
+<!-- rows -->
+<line x1="30" y1="124" x2="1210" y2="124" stroke="#c7ced9"/>
+
+<text x="36" y="150" font-size="11" fill="#14181f">Runs fips</text>
+<text x="440" y="150" font-size="11" fill="#15803d">yes — no_std</text>
+<text x="640" y="150" font-size="11" fill="#15803d">yes — embedded</text>
+<text x="840" y="150" font-size="11" fill="#15803d">yes</text>
+<text x="1040" y="150" font-size="11" fill="#15803d">yes</text>
+
+<text x="36" y="178" font-size="11" fill="#14181f">Is a mesh peer</text>
+<text x="440" y="178" font-size="11" fill="#15803d">yes — leaf</text>
+<text x="640" y="178" font-size="11" fill="#15803d">yes — leaf</text>
+<text x="840" y="178" font-size="11" fill="#15803d">yes — full node</text>
+<text x="1040" y="178" font-size="11" fill="#15803d">yes — full node</text>
+
+<text x="36" y="206" font-size="11" fill="#14181f">Routes for other peers</text>
+<text x="440" y="206" font-size="11" fill="#9f1239">no — leaf only</text>
+<text x="640" y="206" font-size="11" fill="#9f1239">no — VpnService leaf</text>
+<text x="840" y="206" font-size="11" fill="#15803d">yes</text>
+<text x="1040" y="206" font-size="11" fill="#15803d">yes</text>
+
+<text x="36" y="234" font-size="11" fill="#14181f">Is an exit (sells)</text>
+<text x="440" y="234" font-size="11" fill="#9f1239">no build</text>
+<text x="640" y="234" font-size="11" fill="#9f1239">guard refuses it</text>
+<text x="840" y="234" font-size="11" fill="#8a4a06">code exists, no musl pkg</text>
+<text x="1040" y="234" font-size="11" fill="#15803d">yes — v0.3.0 glibc</text>
+
+<text x="36" y="262" font-size="11" fill="#14181f">Meters and cuts off a customer</text>
+<text x="440" y="262" font-size="11" fill="#9f1239">no</text>
+<text x="640" y="262" font-size="11" fill="#9f1239">no</text>
+<text x="840" y="262" font-size="11" fill="#15803d">yes — netfilter</text>
+<text x="1040" y="262" font-size="11" fill="#15803d">yes — netfilter</text>
+
+<text x="36" y="290" font-size="11" fill="#14181f">Gateways a keyless customer (B)</text>
+<text x="440" y="290" font-size="11" fill="#9f1239">no</text>
+<text x="640" y="290" font-size="11" fill="#9f1239">no — Android bypass</text>
+<text x="840" y="290" font-size="11" fill="#8a4a06">designed, phase 5</text>
+<text x="1040" y="290" font-size="11" fill="#8a4a06">designed, phase 5</text>
+
+<text x="36" y="318" font-size="11" fill="#14181f">Holds production identity</text>
+<text x="440" y="318" font-size="11" fill="#9f1239">test keys only</text>
+<text x="640" y="318" font-size="11" fill="#15803d">yes — Keystore</text>
+<text x="840" y="318" font-size="11" fill="#15803d">yes</text>
+<text x="1040" y="318" font-size="11" fill="#15803d">yes</text>
+
+<text x="36" y="346" font-size="11" fill="#14181f">Runs TollGate itself</text>
+<text x="440" y="346" font-size="11" fill="#9f1239">no</text>
+<text x="640" y="346" font-size="11" fill="#9f1239">no</text>
+<text x="840" y="346" font-size="11" fill="#15803d">yes — the main target</text>
+<text x="1040" y="346" font-size="11" fill="#15803d">yes — Go builds</text>
+
+<line x1="30" y1="362" x2="1210" y2="362" stroke="#c7ced9"/>
+
+<!-- maturity row -->
+<rect x="30" y="372" width="1180" height="66" rx="8" fill="#f4f5f7" stroke="#c7ced9"/>
+<text x="44" y="392" font-size="10.5" font-weight="700" fill="#525a68">MATURITY</text>
+<text x="44" y="410" font-size="10" fill="#4b5563">ESP32: experimental, tracks fips v0.5.0, wire may break, ESP32-C3 untested (no board), no production keys.</text>
+<text x="44" y="426" font-size="10" fill="#4b5563">Phone: shipping (v0.14.0).  Router: the product.  x86: the reference environment, and where fips-exit-client is tested.</text>
+
+<!-- THE LEAF PROBLEM -->
+<rect x="30" y="456" width="1180" height="196" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
+<text x="44" y="480" font-size="13" font-weight="700" fill="#14181f">The leaf problem: two leaves cannot talk to each other</text>
+<text x="44" y="500" font-size="10.5" fill="#4b5563">ESP32 is a leaf. A phone running fips2go is a leaf. Neither routes, so a packet from one to the other has nowhere to go.</text>
+
+<rect x="60" y="516" width="150" height="52" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="72" y="536" font-size="10.5" font-weight="700" fill="#14181f">ESP32</text>
+<text x="72" y="552" font-size="9.5" fill="#9f1239">leaf · no route</text>
+
+<line x1="212" y1="542" x2="252" y2="542" stroke="#9f1239" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="216" y="534" font-size="8.5" fill="#9f1239">✗</text>
+
+<rect x="256" y="516" width="150" height="52" rx="6" fill="#ffffff" stroke="#c7ced9"/>
+<text x="268" y="536" font-size="10.5" font-weight="700" fill="#14181f">Phone</text>
+<text x="268" y="552" font-size="9.5" fill="#9f1239">leaf · no route</text>
+
+<text x="430" y="538" font-size="10" fill="#4b5563">…unless something that routes sits between them.</text>
+<text x="430" y="554" font-size="10" fill="#4b5563">In microfips's own hardware tests, the daemon did it:</text>
+<text x="430" y="570" font-size="9.5" fill="#15803d">"Mesh forwarding — all 3 simultaneously — daemon routes FSP between peers."</text>
+
+<!-- with middleman -->
+<text x="44" y="600" font-size="10.5" font-weight="700" fill="#14181f">With a full node in the middle, the same pair works:</text>
+<rect x="60" y="608" width="120" height="34" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="72" y="629" font-size="10" fill="#14181f">ESP32</text>
+<line x1="182" y1="625" x2="206" y2="625" stroke="#15803d" stroke-width="1.5"/>
+<rect x="208" y="608" width="150" height="34" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="220" y="629" font-size="10" fill="#14181f">router or x86</text>
+<line x1="360" y1="625" x2="384" y2="625" stroke="#15803d" stroke-width="1.5"/>
+<rect x="386" y="608" width="120" height="34" rx="6" fill="#ecfdf3" stroke="#15803d"/>
+<text x="398" y="629" font-size="10" fill="#14181f">phone</text>
+<text x="530" y="629" font-size="9.5" fill="#15803d">this is the only shape in which an ESP32 reaches a phone</text>
+
+<!-- WHAT ESP32 IS GOOD FOR -->
+<rect x="30" y="668" width="1180" height="212" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="44" y="692" font-size="13" font-weight="700" fill="#14181f">What an ESP32 can actually do, on verified hardware</text>
+<text x="44" y="712" font-size="10.5" fill="#4b5563">From microfips's own state-of-project, all tested on real boards against fips v0.5.0:</text>
+
+<text x="44" y="738" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">WiFi + mDNS</tspan> — STA → DHCP → mDNS pin → UDP → daemon (ESP32-S3)</text>
+<text x="44" y="758" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">BLE L2CAP</tspan> — scan → probe → exchange → IK → heartbeats, regression-guarded</text>
+<text x="44" y="778" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">Relay AP</tspan> — an open !FIPS AP → DHCP → mDNS → UDP relay → daemon. It relays <tspan font-style="italic">to</tspan> a daemon; it does not route internet.</text>
+<text x="44" y="798" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">HTTP over FIPS</tspan> — microfips-service over an FSP session, so a sensor can call a service on the mesh</text>
+<text x="44" y="818" font-size="10.5" fill="#4b5563">• <tspan font-weight="700" fill="#14181f">MCU-to-MCU</tspan> — two boards exchanging FSP through a routing daemon, PING/PONG asserted</text>
+
+<text x="44" y="848" font-size="10.5" fill="#8a4a06">What it cannot do: hold production keys (deterministic test keys), be an exit, meter a customer, or gateway anything.</text>
+<text x="44" y="866" font-size="10.5" fill="#8a4a06">So an ESP32 is a <tspan font-weight="700">customer or a sensor on the mesh</tspan> — never a seller, and never a gate.</text>
+
+</svg>

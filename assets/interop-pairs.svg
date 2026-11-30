@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880" role="img"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">Every pair of device classes, and what is possible between them</title>
+<desc id="d">A four by four matrix over ESP32, phone, router and x86 Ubuntu. Each cell has two lines: whether they can form a link, and whether one can buy access from the other. Rows and columns are symmetric for linking, so only the upper triangle carries detail. ESP32 links to everything over WiFi/mDNS, BLE or a serial bridge, but cannot sell to anything and cannot reach a phone without a routing daemon between them. Phone to router supports both buying and selling. Router to x86 is the reference pairing that works today.</desc>
+
+<rect width="1240" height="880" fill="#fdfcf9"/>
+<text x="30" y="42" font-size="21" font-weight="700" fill="#14181f">Every pair, and what is possible between them</text>
+<text x="30" y="68" font-size="13" fill="#4b5563">Upper triangle only: linking is symmetric. Each cell reads "can they link" then "can one sell to the other".</text>
+
+<!-- column headers -->
+<text x="196" y="104" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">ESP32</text>
+<text x="420" y="104" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">PHONE</text>
+<text x="644" y="104" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">ROUTER</text>
+<text x="868" y="104" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">X86 UBUNTU</text>
+
+<!-- row labels -->
+<text x="36" y="160" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">ESP32</text>
+<text x="36" y="386" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">PHONE</text>
+<text x="36" y="612" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">ROUTER</text>
+<text x="36" y="838" font-size="10.5" font-weight="700" fill="#525a68" letter-spacing="1">X86</text>
+
+<!-- ================= ESP32 row ================= -->
+<!-- esp32-esp32 -->
+<rect x="190" y="118" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="202" y="138" font-size="10.5" font-weight="700" fill="#15803d">ESP32 ↔ ESP32</text>
+<text x="202" y="158" font-size="9.5" fill="#4b5563">LINK — yes, three ways</text>
+<text x="202" y="172" font-size="9" fill="#525a68">WiFi/mDNS via a daemon</text>
+<text x="202" y="185" font-size="9" fill="#525a68">BLE L2CAP, direct</text>
+<text x="202" y="198" font-size="9" fill="#525a68">ESP-NOW, direct</text>
+<text x="202" y="218" font-size="9.5" fill="#9f1239">SELL — no</text>
+<text x="202" y="232" font-size="9" fill="#525a68">both are leaves; neither</text>
+<text x="202" y="245" font-size="9" fill="#525a68">routes or exits</text>
+<text x="202" y="268" font-size="9" fill="#15803d">Verified on hardware:</text>
+<text x="202" y="281" font-size="9" fill="#15803d">MCU-to-MCU FSP through</text>
+<text x="202" y="294" font-size="9" fill="#15803d">a daemon, PING/PONG</text>
+<text x="202" y="307" font-size="9" fill="#15803d">asserted</text>
+<text x="202" y="332" font-size="9" fill="#8a4a06">test keys only — not</text>
+<text x="202" y="345" font-size="9" fill="#8a4a06">production identity</text>
+
+<!-- esp32-phone -->
+<rect x="414" y="118" width="210" height="240" rx="8" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.3"/>
+<text x="426" y="138" font-size="10.5" font-weight="700" fill="#8a4a06">ESP32 ↔ phone</text>
+<text x="426" y="158" font-size="9.5" fill="#8a4a06">LINK — only via a router</text>
+<text x="426" y="172" font-size="9" fill="#525a68">both are leaves, so this</text>
+<text x="426" y="185" font-size="9" fill="#525a68">needs a full node between</text>
+<text x="426" y="198" font-size="9" fill="#525a68">them (daemon/router)</text>
+<text x="426" y="218" font-size="9.5" fill="#9f1239">SELL — no</text>
+<text x="426" y="232" font-size="9" fill="#525a68">ESP32 has no exit and</text>
+<text x="426" y="245" font-size="9" fill="#525a68">no way to meter</text>
+<text x="426" y="268" font-size="9" fill="#525a68">The phone could sell to the</text>
+<text x="426" y="281" font-size="9" fill="#525a68">ESP32 only if the phone</text>
+<text x="426" y="294" font-size="9" fill="#525a68">were an exit — it is not</text>
+<text x="426" y="307" font-size="9" fill="#9f1239">(fips2go refuses its own</text>
+<text x="426" y="320" font-size="9" fill="#9f1239">npub, shim/src/exit.rs:377)</text>
+<text x="426" y="345" font-size="9" fill="#8a4a06">No hardware test exists</text>
+
+<!-- esp32-router -->
+<rect x="638" y="118" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="650" y="138" font-size="10.5" font-weight="700" fill="#15803d">ESP32 ↔ router</text>
+<text x="650" y="158" font-size="9.5" fill="#15803d">LINK — yes</text>
+<text x="650" y="172" font-size="9" fill="#525a68">WiFi STA + mDNS to the</text>
+<text x="650" y="185" font-size="9" fill="#525a68">router's daemon — the</text>
+<text x="650" y="198" font-size="9" fill="#525a68">verified ESP32 path</text>
+<text x="650" y="218" font-size="9.5" fill="#8a4a06">SELL — router to ESP32: not yet</text>
+<text x="650" y="232" font-size="9" fill="#525a68">a router can be an exit on</text>
+<text x="650" y="245" font-size="9" fill="#525a68">x86 today, but has no musl</text>
+<text x="650" y="258" font-size="9" fill="#525a68">package for OpenWrt yet</text>
+<text x="650" y="278" font-size="9" fill="#525a68">Model B to an ESP32 is</text>
+<text x="650" y="291" font-size="9" fill="#525a68">nonsensical: an ESP32 is</text>
+<text x="650" y="304" font-size="9" fill="#525a68">already a fips node, so it</text>
+<text x="650" y="317" font-size="9" fill="#525a68">buys as A, not B</text>
+<text x="650" y="345" font-size="9" fill="#15803d">The realistic pairing</text>
+
+<!-- esp32-x86 -->
+<rect x="862" y="118" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="874" y="138" font-size="10.5" font-weight="700" fill="#15803d">ESP32 ↔ x86</text>
+<text x="874" y="158" font-size="9.5" fill="#15803d">LINK — yes, best tested</text>
+<text x="874" y="172" font-size="9" fill="#525a68">CDC serial → UDP bridge</text>
+<text x="874" y="185" font-size="9" fill="#525a68">BLE L2CAP → daemon</text>
+<text x="874" y="198" font-size="9" fill="#525a68">WiFi/mDNS → daemon</text>
+<text x="874" y="218" font-size="9.5" fill="#8a4a06">SELL — x86 to ESP32: possible</text>
+<text x="874" y="232" font-size="9" fill="#525a68">x86 runs fips-exitd v0.3.0</text>
+<text x="874" y="245" font-size="9" fill="#525a68">today, so it can sell to any</text>
+<text x="874" y="258" font-size="9" fill="#525a68">fips peer including an MCU</text>
+<text x="874" y="278" font-size="9" fill="#525a68">Never tested end to end:</text>
+<text x="874" y="291" font-size="9" fill="#525a68">an ESP32 actually buying</text>
+<text x="874" y="304" font-size="9" fill="#525a68">and using an exit</text>
+<text x="874" y="332" font-size="9" fill="#15803d">This is the lab pair you</text>
+<text x="874" y="345" font-size="9" fill="#15803d">already have</text>
+
+<!-- ================= PHONE row ================= -->
+<rect x="414" y="370" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="426" y="390" font-size="10.5" font-weight="700" fill="#15803d">phone ↔ phone</text>
+<text x="426" y="410" font-size="9.5" fill="#8a4a06">LINK — only via Wi-Fi Aware</text>
+<text x="426" y="424" font-size="9" fill="#525a68">or through a shared AP.</text>
+<text x="426" y="437" font-size="9" fill="#525a68">No AP means NAN, which</text>
+<text x="426" y="450" font-size="9" fill="#525a68">no router supports.</text>
+<text x="426" y="470" font-size="9.5" fill="#9f1239">SELL — no</text>
+<text x="426" y="484" font-size="9" fill="#525a68">A: the seller would need</text>
+<text x="426" y="497" font-size="9" fill="#525a68">an exit on the phone</text>
+<text x="426" y="510" font-size="9" fill="#525a68">B: impossible — Android</text>
+<text x="426" y="523" font-size="9" fill="#525a68">bypasses VPN for hotspot</text>
+<text x="426" y="536" font-size="9" fill="#525a68">traffic</text>
+<text x="426" y="560" font-size="9" fill="#15803d">iOS 26 has Wi-Fi Aware, but</text>
+<text x="426" y="573" font-size="9" fill="#15803d">scoped to certified</text>
+<text x="426" y="586" font-size="9" fill="#15803d">accessories</text>
+
+<rect x="638" y="370" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="650" y="390" font-size="10.5" font-weight="700" fill="#15803d">phone ↔ router</text>
+<text x="650" y="410" font-size="9.5" fill="#15803d">LINK — yes</text>
+<text x="650" y="424" font-size="9" fill="#525a68">open SSID, DHCP, mDNS</text>
+<text x="650" y="437" font-size="9" fill="#525a68">fips2go binds to Wi-Fi</text>
+<text x="650" y="470" font-size="9.5" fill="#15803d">SELL — both models</text>
+<text x="650" y="484" font-size="9" fill="#15803d">A: works today</text>
+<text x="650" y="497" font-size="9" fill="#525a68">fips2go v0.14.0 buys at a</text>
+<text x="650" y="510" font-size="9" fill="#525a68">paid exit; router needs the</text>
+<text x="650" y="523" font-size="9" fill="#525a68">musl package</text>
+<text x="650" y="540" font-size="9" fill="#8a4a06">B: designed, phase 5</text>
+<text x="650" y="553" font-size="9" fill="#525a68">router netfilters a keyless</text>
+<text x="650" y="566" font-size="9" fill="#525a68">customer — nothing to install</text>
+<text x="650" y="590" font-size="9" fill="#15803d">The only pair with both</text>
+
+<rect x="862" y="370" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="874" y="390" font-size="10.5" font-weight="700" fill="#15803d">phone ↔ x86</text>
+<text x="874" y="410" font-size="9.5" fill="#15803d">LINK — yes</text>
+<text x="874" y="424" font-size="9" fill="#525a68">over any shared network,</text>
+<text x="874" y="437" font-size="9" fill="#525a68">or LAN discovery</text>
+<text x="874" y="470" font-size="9.5" fill="#15803d">SELL — x86 to phone: yes</text>
+<text x="874" y="484" font-size="9" fill="#525a68">fips-exitd on a VPS or a</text>
+<text x="874" y="497" font-size="9" fill="#525a68">laptop is the reference</text>
+<text x="874" y="510" font-size="9" fill="#525a68">paid exit; fips2go buys</text>
+<text x="874" y="523" font-size="9" fill="#525a68">from it today</text>
+<text x="874" y="546" font-size="9" fill="#15803d">The pairing to test first:</text>
+<text x="874" y="559" font-size="9" fill="#15803d">no packaging needed on</text>
+<text x="874" y="572" font-size="9" fill="#15803d">either side</text>
+<text x="874" y="596" font-size="9" fill="#8a4a06">Neither is a TollGate yet</text>
+
+<!-- ================= ROUTER row ================= -->
+<rect x="638" y="622" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="650" y="642" font-size="10.5" font-weight="700" fill="#15803d">router ↔ router</text>
+<text x="650" y="662" font-size="9.5" fill="#15803d">LINK — yes</text>
+<text x="650" y="676" font-size="9" fill="#525a68">both are full fips nodes</text>
+<text x="650" y="689" font-size="9" fill="#525a68">UDP, or 802.11s backhaul</text>
+<text x="650" y="722" font-size="9.5" fill="#15803d">SELL — yes, in principle today</text>
+<text x="650" y="736" font-size="9" fill="#525a68">seller: fips-exitd (needs a</text>
+<text x="650" y="749" font-size="9" fill="#525a68">musl build)</text>
+<text x="650" y="762" font-size="9" fill="#525a68">buyer: fips-exit-client</text>
+<text x="650" y="775" font-size="9" fill="#525a68">phases 1–3 are merged</text>
+<text x="650" y="798" font-size="9" fill="#9f1239">one node cannot yet be</text>
+<text x="650" y="811" font-size="9" fill="#9f1239">exit and client at once</text>
+<text x="650" y="832" font-size="9" fill="#15803d">Easiest quadrant</text>
+
+<rect x="862" y="622" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="874" y="642" font-size="10.5" font-weight="700" fill="#15803d">router ↔ x86</text>
+<text x="874" y="662" font-size="9.5" fill="#15803d">LINK — yes</text>
+<text x="874" y="676" font-size="9" fill="#525a68">the same software on both,</text>
+<text x="874" y="689" font-size="9" fill="#525a68">modulo libc</text>
+<text x="874" y="722" font-size="9.5" fill="#15803d">SELL — both directions</text>
+<text x="874" y="736" font-size="9" fill="#525a68">x86 exit → router client:</text>
+<text x="874" y="749" font-size="9" fill="#525a68">works today, glibc on both</text>
+<text x="874" y="762" font-size="9" fill="#525a68">router exit → x86 client:</text>
+<text x="874" y="775" font-size="9" fill="#525a68">needs the musl build</text>
+<text x="874" y="798" font-size="9" fill="#15803d">Interop risk is libc +</text>
+<text x="874" y="811" font-size="9" fill="#15803d">kernel, not protocol</text>
+<text x="874" y="832" font-size="9" fill="#8a4a06">MIPS TLS gap in find</text>
+
+<!-- ================= X86 row ================= -->
+<rect x="862" y="622" width="210" height="240" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.3"/>
+<text x="874" y="642" font-size="10.5" font-weight="700" fill="#15803d">x86 ↔ x86</text>
+<text x="874" y="662" font-size="9.5" fill="#15803d">LINK — yes</text>
+<text x="874" y="676" font-size="9" fill="#525a68">this is what test/netns.sh</text>
+<text x="874" y="689" font-size="9" fill="#525a68">already runs in namespaces</text>
+<text x="874" y="722" font-size="9.5" fill="#15803d">SELL — both directions, today</text>
+<text x="874" y="736" font-size="9" fill="#525a68">fips-exitd v0.3.0 as seller,</text>
+<text x="874" y="749" font-size="9" fill="#525a68">the client as buyer — the</text>
+<text x="874" y="762" font-size="9" fill="#525a68">only pair where every</text>
+<text x="874" y="775" font-size="9" fill="#525a68">component is already built</text>
+<text x="874" y="798" font-size="9" fill="#8a4a06">but one node still cannot be</text>
+<text x="874" y="811" font-size="9" fill="#8a4a06">exit and client at once</text>
+<text x="874" y="832" font-size="9" fill="#15803d">Prove the money path here</text>
+
+<rect x="862" y="562" width="0" height="0" fill="none"/>
+<text x="30" y="874" font-size="10" fill="#525a68">Green: works, or works once packaged. Amber: designed or partially tested. Red: blocked by architecture or by a product guard.</text>
+
+</svg>

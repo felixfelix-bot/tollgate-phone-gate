@@ -96,6 +96,43 @@
 <li><strong>TollGate’s advert is a different kind — 10021, served on <code>:2121</code>.</strong> It is a signed Nostr event fetched over HTTP from the gate itself, not published to a relay. Two discovery worlds, and nobody has joined them yet.</li>
 </ul>
 <p>That last point is the real interop gap, and it is not a networking problem. A TollGate gate publishes kind 10021 over HTTP; a fips exit publishes kind 30078 to a relay. A router that wants to buy from a phone, and a phone that wants to buy from a TollGate gate, need one discovery vocabulary, and today there are two.</p>
+<h2 id="the-other-two-device-classes-esp32-and-x86">The other two device classes: ESP32 and x86</h2>
+<p>The quadrant map above covers phones and routers. Two more classes matter, and they behave very differently, so it is worth adding them before drawing any more conclusions.</p>
+<figure>
+<img src="assets/interop-classes.png" alt="A capability table over four device classes: ESP32 running microfips, a phone running fips2go, an OpenWrt router, and an x86 Ubuntu machine. Rows cover running fips, being a mesh peer, routing for others, being an exit, metering and cutting off a customer, gatewaying a keyless customer, holding production identity, and running TollGate itself. ESP32 and phone are marked leaf; router and x86 are full nodes. Below, a panel explains that two leaves cannot talk to each other without a routing node between them." />
+<figcaption aria-hidden="true">A capability table over four device classes: ESP32 running microfips, a phone running fips2go, an OpenWrt router, and an x86 Ubuntu machine. Rows cover running fips, being a mesh peer, routing for others, being an exit, metering and cutting off a customer, gatewaying a keyless customer, holding production identity, and running TollGate itself. ESP32 and phone are marked leaf; router and x86 are full nodes. Below, a panel explains that two leaves cannot talk to each other without a routing node between them.</figcaption>
+</figure>
+<p><em>Above: the row that decides everything is “routes for other peers”. ESP32 and phone are leaves; router and x86 are full nodes. Everything else follows from that.</em></p>
+<h3 id="esp32-is-a-leaf-and-that-is-a-hard-architectural-limit">ESP32 is a leaf, and that is a hard architectural limit</h3>
+<p><code>microfips</code> — the embedded implementation — is explicitly <em>“a minimal FIPS leaf node”</em>, and its own state-of-project opens with <strong>“EXPERIMENTAL SOFTWARE — not production-ready”</strong>. Two consequences:</p>
+<ul>
+<li><strong>It cannot route.</strong> Two leaves cannot talk to each other; a packet from an ESP32 to a phone has nowhere to go unless a full node sits between them. Microfips’s own hardware tests confirm this indirectly: their mesh-forwarding result is <em>“daemon routes FSP between peers”</em> — the routing happened on the daemon, not the MCU.</li>
+<li><strong>Its identities are test keys.</strong> <em>“Identities are deterministic test keys, not production credentials.”</em> So an ESP32 cannot hold a paid account in any meaningful sense today.</li>
+</ul>
+<p>What it <em>can</em> do is verified on real boards: WiFi + mDNS to a daemon, BLE L2CAP, ESP-NOW, an open <code>!FIPS</code> relay AP, HTTP over FIPS through a service layer, and MCU-to-MCU sessions through a routing daemon. That is a real capability set — <strong>it makes an ESP32 an excellent customer or sensor on the mesh, and never a seller.</strong></p>
+<p>Note the trap in “Relay AP”: it relays <em>to a daemon</em> over UDP. It is not a gateway and it routes no internet.</p>
+<h3 id="x86-ubuntu-is-the-complete-node-and-the-reference-environment">x86 Ubuntu is the complete node, and the reference environment</h3>
+<p>An x86 machine runs everything: fips as a full node, <code>fips-exitd</code> as a working exit (v0.3.0, glibc), <code>fips-exit-client</code> for buying, and TollGate itself (it is Go, and it builds). It can route, meter, cut off, and be a gate.</p>
+<p>It is also where the money path is already provable, because <code>test/netns.sh</code> runs exit and client against each other in namespaces. <strong>Anything you want to demonstrate about FIPS payment should be demonstrated on x86 first</strong>, before it is attempted on a router.</p>
+<h3 id="every-pair-including-these">Every pair, including these</h3>
+<figure>
+<img src="assets/interop-pairs.png" alt="A four by four upper-triangular matrix over ESP32, phone, router and x86 Ubuntu. Each cell states whether the two can link and whether one can sell to the other. ESP32 links to ESP32 three ways but neither can sell. ESP32 to phone needs a routing node between them and neither can sell. ESP32 to router links but selling is not ready. x86 to ESP32 links and x86 can act as an exit. Phone to router is the only pair supporting both models. x86 to x86 is the only pair where every component is already built." />
+<figcaption aria-hidden="true">A four by four upper-triangular matrix over ESP32, phone, router and x86 Ubuntu. Each cell states whether the two can link and whether one can sell to the other. ESP32 links to ESP32 three ways but neither can sell. ESP32 to phone needs a routing node between them and neither can sell. ESP32 to router links but selling is not ready. x86 to ESP32 links and x86 can act as an exit. Phone to router is the only pair supporting both models. x86 to x86 is the only pair where every component is already built.</figcaption>
+</figure>
+<p><em>Above: only the upper triangle is filled, because linking is symmetric. The two cells worth reading twice are ESP32 ↔︎ phone and x86 ↔︎ x86.</em></p>
+<p>Four findings that only appear when ESP32 and x86 are in the same table:</p>
+<p><strong>ESP32 ↔︎ phone is the one pair that needs a third device.</strong> Both ends are leaves, so this only works with a router or an x86 machine in the middle routing the session. That is not a limitation anyone should design around so much as a fact to state plainly: <em>there is no such thing as a direct ESP32-to-phone FIPS link.</em></p>
+<p><strong>x86 ↔︎ x86 is the only pair where every component already exists.</strong> Exit, client, find, buy, meter, cut off — all of it is written and runs on one development machine using network namespaces. That makes it the place to prove the money path, not the place to prove the architecture.</p>
+<p><strong>ESP32 ↔︎ router is the realistic pairing for the hardware you already have.</strong> The WiFi STA + mDNS path to a daemon is the best-tested ESP32 transport, and a router is the natural full node to put on the other end. What is missing is only the router’s musl build.</p>
+<p><strong>x86 → ESP32 selling is possible today and has never been tried.</strong> <code>fips-exitd</code> on an x86 machine can sell to any fips peer, and an ESP32 is a fips peer. Nobody has run an ESP32 actually buying and using an exit. That is a cheap experiment with hardware already in the lab.</p>
+<h3 id="the-one-rule-that-covers-all-four-classes">The one rule that covers all four classes</h3>
+<p>If the device doing the selling has netfilter, it can offer B to customers who own nothing. If it does not, it can only offer A, to customers who already run fips.</p>
+<p>That gives a clean division:</p>
+<ul>
+<li><strong>Routers and x86 machines</strong> can sell, gateway, meter and cut off. They can serve both A and B.</li>
+<li><strong>Phones</strong> can peer and buy, never sell — and they are the only class with Wi-Fi Aware.</li>
+<li><strong>ESP32s</strong> can peer and buy in principle, never sell, and need a routing node to reach anything that is also a leaf.</li>
+</ul>
 <h2 id="where-the-device-classes-overlap">Where the device classes overlap</h2>
 <figure>
 <img src="assets/interop-overlap.png" alt="Three bands. Green overlap band: both classes can run fips as a library, peer over UDP, advertise with mDNS, and publish Nostr adverts. Blue router-only band: hold and drop forwarded packets, see and refuse individual hotspot clients, broadcast vendor IEs. Violet phone-only band: Wi-Fi Aware discovery with no AP, per-app split tunnel, BLE mesh links. Red band below: neither class can make a browser a peer, make mDNS readable from a browser, turn a MAC into an identity, or make iOS a seller." />
@@ -143,6 +180,36 @@
 <td>needs an exit on the phone</td>
 <td>impossible on stock Android</td>
 </tr>
+<tr class="odd">
+<td>x86 → x86</td>
+<td>yes — every component exists</td>
+<td>n/a (both ends fips)</td>
+</tr>
+<tr class="even">
+<td>x86 → phone</td>
+<td>yes, today</td>
+<td>n/a (phone is the seller here)</td>
+</tr>
+<tr class="odd">
+<td>x86 → ESP32</td>
+<td>yes — untested</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>ESP32 → router</td>
+<td>yes, once the router packages fips</td>
+<td>n/a</td>
+</tr>
+<tr class="odd">
+<td>ESP32 → phone</td>
+<td>needs a routing node in between</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>ESP32 → ESP32</td>
+<td>needs a routing node in between</td>
+<td>n/a</td>
+</tr>
 </tbody>
 </table>
 <p>And the two discovery rules:</p>
@@ -178,6 +245,8 @@
 <li><strong>Android</strong>: AOSP <code>ScanResult.java</code> — <code>getInformationElements()</code> is a public API returning a public <code>InformationElement</code> class; and <code>WifiAwareManager.java</code> — a public API, permissioned with <code>ACCESS_WIFI_STATE</code> and <code>CHANGE_WIFI_STATE</code>.</li>
 <li><strong>Apple</strong>: the Wi-Fi Aware documentation JSON — introduced at iOS/iPadOS/Mac Catalyst 26.0, scoped to certified accessories.</li>
 <li><strong>fips discovery</strong>: <code>src/mdns/mod.rs</code> — <code>_fips._udp.local.</code>, TXT keys for npub, scope and version.</li>
+<li><strong>ESP32</strong>: <code>microfips/docs/STATE-OF-PROJECT.md</code> — “minimal FIPS leaf node”, “EXPERIMENTAL SOFTWARE”, “identities are deterministic test keys”, the verified-transport table (WiFi+mDNS, BLE L2CAP, ESP-NOW, relay AP, HTTP over FIPS, mesh forwarding through a daemon), and the untested list (ESP32-C3 has no board, BLE-GATT and ESP-NOW FSP paths unexercised, 3-hop relay needs a third board).</li>
+<li><strong>x86</strong>: <code>fips-exit</code> <code>docs/client.md</code> — phases 1–3 merged on Linux, and <code>test/netns.sh</code> as the namespace harness where exit and client are exercised against each other.</li>
 </ul>
 
           </main>
