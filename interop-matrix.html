@@ -59,10 +59,10 @@
 <li><strong>the phone cannot be an exit.</strong> <code>fips2go</code> refuses its own npub as an exit (<code>shim/src/exit.rs:377</code>: <em>“exit node npub: that is this phone’s own npub”</em>). It is a guard in the route setter, so it is a deliberate product decision rather than a missing branch.</li>
 <li><strong><code>fips-exitd</code> has no Android build.</strong> Releases are <code>x86_64-unknown-linux-gnu</code> and <code>aarch64-unknown-linux-gnu</code> — glibc, not bionic.</li>
 </ul>
-<p>And on the router side there is no fips <em>client</em> that could consume it. André offered the phone half on the call; nothing is written for it yet.</p>
+<p>And on the router side there is no fips <em>client</em> that could consume it. Freaky offered the phone half on the call; nothing is written for it yet.</p>
 <h3 id="phone-buys-from-a-phone-the-one-that-cannot-happen-on-android">Phone buys from a phone — the one that cannot happen on Android</h3>
 <p><strong>B is structurally dead</strong>, for the reason covered in the previous note: hotspot traffic is forwarded in the kernel and never enters the seller’s tun, so there is nothing to meter and no way to cut it off.</p>
-<p><strong>A would need an exit on the seller’s phone</strong>, which is the same two blockers as above. André’s offer covers the product guard; the Android build of <code>fips-exitd</code> is a separate porting question.</p>
+<p><strong>A would need an exit on the seller’s phone</strong>, which is the same two blockers as above. Freaky’s offer covers the product guard; the Android build of <code>fips-exitd</code> is a separate porting question.</p>
 <h2 id="discovery-three-technologies-three-different-stages">Discovery: three technologies, three different stages</h2>
 <figure>
 <img src="assets/interop-discovery.png" alt="Four discovery stages as horizontal bands. Before association: vendor information elements, with a green Android column showing the public getInformationElements API, a red iOS column showing no API, and a green router column showing broadcast but no scanning. A second band shows Wi-Fi Aware as phone-only. Associated with no internet: the FIPS open SSID, where a phone keeps cellular as its default route and mDNS works after association. On the mesh: Nostr exit adverts kind 30078, the fips-only relay, and TollGate’s kind 10021 served over :2121 as a separate world." />
@@ -134,13 +134,13 @@
 <li><strong>ESP32s</strong> can peer and buy in principle, never sell, and need a routing node to reach anything that is also a leaf.</li>
 </ul>
 <h2 id="two-vocabularies-and-why-they-kept-colliding">Two vocabularies, and why they kept colliding</h2>
-<p>André uses A, B and C. This note, and the one before it, use A and B. They are <strong>not the same axis</strong>, and conflating them is what made the last few exchanges hard to follow.</p>
+<p>Freaky uses A, B and C. This note, and the one before it, use A and B. They are <strong>not the same axis</strong>, and conflating them is what made the last few exchanges hard to follow.</p>
 <figure>
 <img src="assets/interop-abc.png" alt="Three columns. A: an Android phone running fips2go finds an exit itself, local or global, over Nostr. B: two Android phones find each other’s exit over mDNS on the OpenWrt Wi-Fi, with a warning that fips access points ship with client isolation on. C: a dumb client speaking only IPv4/IPv6 is carried by an OpenWrt router doing NAT to fips, so the router must own the whole ledger. A middle panel maps the three onto the earlier two models: A and B are both Model A, only C is Model B." />
 <figcaption aria-hidden="true">Three columns. A: an Android phone running fips2go finds an exit itself, local or global, over Nostr. B: two Android phones find each other’s exit over mDNS on the OpenWrt Wi-Fi, with a warning that fips access points ship with client isolation on. C: a dumb client speaking only IPv4/IPv6 is carried by an OpenWrt router doing NAT to fips, so the router must own the whole ledger. A middle panel maps the three onto the earlier two models: A and B are both Model A, only C is Model B.</figcaption>
 </figure>
-<p><em>Above: André’s axis is how much the buyer knows about fips. Mine is whether the buyer has a fips identity. Answer both and the confusion dissolves.</em></p>
-<p><strong>André’s axis — awareness:</strong></p>
+<p><em>Above: Freaky’s axis is how much the buyer knows about fips. Mine is whether the buyer has a fips identity. Answer both and the confusion dissolves.</em></p>
+<p><strong>Freaky’s axis — awareness:</strong></p>
 <ul>
 <li><strong>A</strong>: the phone finds and uses exits on its own. It knows everything.</li>
 <li><strong>B</strong>: two phones find each other’s exit over mDNS on the Wi-Fi. Both know everything.</li>
@@ -193,26 +193,26 @@
 </ul>
 <p>Each level includes the one below. That is a build order, not a taxonomy, and it is the more useful artefact. It also explains why my framing kept stalling: I was asking people to choose between two shapes of the same thing, when the real answer is that they are layers of one deployment.</p>
 <h3 id="c-is-the-one-that-extends-the-market-and-the-one-that-costs-the-most">C is the one that extends the market, and the one that costs the most</h3>
-<p>Under C the router becomes both buyer and gate: it buys exit capacity from whatever exit it finds, then distributes it to clients that cannot speak fips at all. That is why André calls it the most work, and his own summary is the honest cost estimate:</p>
+<p>Under C the router becomes both buyer and gate: it buys exit capacity from whatever exit it finds, then distributes it to clients that cannot speak fips at all. That is why Freaky calls it the most work, and his own summary is the honest cost estimate:</p>
 <blockquote>
 <p>“You have to install the exit-client binary for OpenWRT and do all the client management. Who bought what package, has used how much data, etc pp.”</p>
 </blockquote>
 <p>Which is to say: <strong>accounting moves from the exit, where it already works, into the router, where it does not exist yet</strong> — alongside exit search, NAT to fips (<code>fips-gateway</code>, which needs <code>CAP_NET_ADMIN</code> and nftables), and whatever nobody has thought of. And a router doing both roles at once is currently <em>refused</em> by the client software, per its own known-gaps list.</p>
 <p><strong>But his C is two products wearing one letter</strong>, and separating them changes the effort estimate completely:</p>
 <ul>
-<li><strong>C metered</strong> is an <em>accounting system</em>. Per-client ledger, exit search, NAT to fips, cutoff policy. This is the work André is describing, and it is most of it.</li>
+<li><strong>C metered</strong> is an <em>accounting system</em>. Per-client ledger, exit search, NAT to fips, cutoff policy. This is the work Freaky is describing, and it is most of it.</li>
 <li><strong>C open</strong> is a <em>sponsored hotspot</em>. Everyone gets out, nobody is metered, whoever runs the router pays the exit. It needs <code>fips-gateway</code> plus a paid exit and almost none of the accounting.</li>
 </ul>
 <p>Same transport, nothing else in common. His own sentence already contains both — <em>“or have it open to everyone connected to it without a separate payment”</em> — and separating them means an operator can ship a working sponsored hotspot long before a metered one exists.</p>
-<p>One correction worth making to my earlier framing: <strong>A, B and C are not alternatives.</strong> They can all run on the same router at the same time, because each is a different kind of client rather than a different network. That is André’s point, and he is right — it is a property of the router’s role, not of the topology.</p>
+<p>One correction worth making to my earlier framing: <strong>A, B and C are not alternatives.</strong> They can all run on the same router at the same time, because each is a different kind of client rather than a different network. That is Freaky’s point, and he is right — it is a property of the router’s role, not of the topology.</p>
 <h3 id="b-has-a-conflict-with-fipss-own-default">B has a conflict with FIPS’s own default</h3>
-<p>André says B should work already “when mDNS is enabled on the SSIDs”. There is a catch in FIPS’s own documentation, and it is worth raising before anyone spends time on it:</p>
+<p>Freaky says B should work already “when mDNS is enabled on the SSIDs”. There is a catch in FIPS’s own documentation, and it is worth raising before anyone spends time on it:</p>
 <blockquote>
 <p>“AP client isolation is on, so clients cannot reach each other at L2 — two FIPS phones on one router still reach each other through the router at the overlay layer.”</p>
 </blockquote>
 <p>So on a stock FIPS access point, two phones <strong>cannot</strong> address each other directly at layer 2. B as described — phone finds phone over mDNS on the Wi-Fi — needs either client isolation turned off on that SSID, or the router relaying at the overlay layer. Neither is fatal; both are decisions. It is exactly the kind of thing that looks like it should work and does not.</p>
 <h2 id="why-a-relay-inside-the-mesh">Why a relay inside the mesh</h2>
-<p>André changed how exits are announced and found, and added a <strong>Nostr relay reachable only over fips</strong>. That sounds like plumbing; it is actually the fix for a chicken-and-egg problem at the heart of the product.</p>
+<p>Freaky changed how exits are announced and found, and added a <strong>Nostr relay reachable only over fips</strong>. That sounds like plumbing; it is actually the fix for a chicken-and-egg problem at the heart of the product.</p>
 <figure>
 <img src="assets/interop-relay.png" alt="Two panels. Before: the exit publishes to public relays, but a client on a gate with no internet cannot reach them, so it finds nothing. After: the exit also publishes to a relay inside the mesh, and a client with mesh connectivity queries it directly, so finding works with no public internet at all. Below, three discovery paths — Nostr over the mesh for global, mDNS for local, public relays as an unreliable fallback." />
 <figcaption aria-hidden="true">Two panels. Before: the exit publishes to public relays, but a client on a gate with no internet cannot reach them, so it finds nothing. After: the exit also publishes to a relay inside the mesh, and a client with mesh connectivity queries it directly, so finding works with no public internet at all. Below, three discovery paths — Nostr over the mesh for global, mDNS for local, public relays as an unreliable fallback.</figcaption>
@@ -222,7 +222,7 @@
 <p>The mesh relay fixes that by moving the advert onto the overlay itself:</p>
 <ul>
 <li><strong>Nostr over the mesh</strong> — global, and needs no public internet at all. This is what “later also locally via mDNS” is layered on top of, not a replacement for.</li>
-<li><strong>mDNS</strong> — local, after association only, <code>_fips._udp.local.</code>. Arriving later, per André.</li>
+<li><strong>mDNS</strong> — local, after association only, <code>_fips._udp.local.</code>. Arriving later, per Freaky.</li>
 <li><strong>Public relays</strong> — the fallback, six in the default list, and unreliable: some refuse a source address that many nodes share.</li>
 </ul>
 <p>The relay carries <strong>the advert, not the traffic</strong>. Data still goes exit-ward directly.</p>
@@ -326,7 +326,7 @@
 <ul>
 <li><code>fips-exitd</code> and <code>fips</code> on musl/OpenWrt — packaging, and both are libc-only.</li>
 <li>A fips client for the router, so it can buy — <code>client.md</code> phase 5.</li>
-<li>An exit role on the phone — André offered it; <code>fips2go</code>’s guard is one line, but the Android build of <code>fips-exitd</code> is a separate question.</li>
+<li>An exit role on the phone — Freaky offered it; <code>fips2go</code>’s guard is one line, but the Android build of <code>fips-exitd</code> is a separate question.</li>
 <li>One discovery vocabulary instead of two.</li>
 </ul>
 <h2 id="the-one-blocker-nobody-has-named-yet">The one blocker nobody has named yet</h2>
@@ -334,7 +334,7 @@
 <blockquote>
 <p>“An exit and a client on the same node: in the apps’ mode both see each other’s tunnel packets on their raw sockets and drop them, counted as refused. <strong>The whole machine’s mode is refused there.</strong>”</p>
 </blockquote>
-<p>So a router doing both is an explicitly unsupported configuration today. It is probably solvable — separate network namespaces, or distinct fips identities — but it is a design question for André, and it sits directly in the middle of “routers should buy and sell”.</p>
+<p>So a router doing both is an explicitly unsupported configuration today. It is probably solvable — separate network namespaces, or distinct fips identities — but it is a design question for Freaky, and it sits directly in the middle of “routers should buy and sell”.</p>
 <p>The second one is not technical at all: <strong>who takes the money.</strong> <code>fips-exit-pay</code> already has a shop — packages, Lightning, on-chain, Cashu, Spilman channels. TollGate has its own Cashu rail. If TollGate pays the exit while the customer pays TollGate, TollGate holds prepaid float on every exit it fronts. If the exit pays TollGate a referral fee instead, TollGate never holds customer money but is no longer really selling internet. That is a business decision that determines the architecture, and it is worth settling before any integration code gets written.</p>
 <h2 id="method">Method</h2>
 <ul>

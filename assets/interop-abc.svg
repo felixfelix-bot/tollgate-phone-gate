@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" role="img"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
-<title id="t">André's A, B and C are an awareness axis, not a topology axis</title>
+<title id="t">Freaky's A, B and C are an awareness axis, not a topology axis</title>
 <desc id="d">Three classes of buyer, same physical network. Class A: an Android phone running fips2go finds an exit itself and uses it, so it knows what fips is. Class B: two Android phones find each other's exit over mDNS on the OpenWrt Wi-Fi and connect, still fips-aware on both ends. Class C: the router carries all clients that speak only IP, so the client knows nothing. Below, a comparison with the earlier Model A and B: A and B both require the buyer to run fips, so they are both Model A; only C is Model B. The difference is who owns the exit and who meters.</desc>
 
 <rect width="1240" height="800" fill="#fdfcf9"/>
@@ -96,7 +96,7 @@
 <rect x="24" y="400" width="1192" height="150" rx="10" fill="#f4f5f7" stroke="#525a68" stroke-width="1.5"/>
 <text x="40" y="424" font-size="13" font-weight="700" fill="#14181f">How the three map onto the earlier two models</text>
 
-<text x="40" y="452" font-size="10.5" fill="#14181f">André's axis: how much does the buyer know about fips?</text>
+<text x="40" y="452" font-size="10.5" fill="#14181f">Freaky's axis: how much does the buyer know about fips?</text>
 <text x="40" y="470" font-size="10" fill="#4b5563">A: everything, finds exits itself   ·   B: everything, finds exits locally   ·   C: nothing, router does it all</text>
 
 <text x="40" y="500" font-size="10.5" fill="#14181f">My axis: does the buyer have a fips identity?</text>
@@ -108,11 +108,11 @@
 <rect x="24" y="566" width="1192" height="104" rx="10" fill="#fff8ec" stroke="#8a4a06" stroke-width="1.5"/>
 <text x="40" y="590" font-size="12.5" font-weight="700" fill="#8a4a06">C is the one that extends the market to dumb devices — and the one that costs the most</text>
 <text x="40" y="612" font-size="10.5" fill="#4b5563">Under C the router becomes the buyer <tspan font-style="italic">and</tspan> the gate: it buys exit capacity from whatever exit it finds, then sells or distributes</text>
-<text x="40" y="628" font-size="10.5" fill="#4b5563">it to clients that cannot speak fips at all. That is why André calls it the most work — accounting moves from the</text>
+<text x="40" y="628" font-size="10.5" fill="#4b5563">it to clients that cannot speak fips at all. That is why Freaky calls it the most work — accounting moves from the</text>
 <text x="40" y="644" font-size="10.5" fill="#4b5563">exit, where it already works, into the router, where it does not exist yet.</text>
 <text x="40" y="662" font-size="10" fill="#9f1239">And a router doing both roles at once is currently refused by the client software.</text>
 
-<text x="30" y="712" font-size="11" font-weight="700" fill="#14181f">André's own summary of C, which is the honest cost estimate</text>
+<text x="30" y="712" font-size="11" font-weight="700" fill="#14181f">Freaky's own summary of C, which is the honest cost estimate</text>
 <text x="30" y="734" font-size="10.5" fill="#4b5563">"You have to install the exit-client binary for OpenWRT and do all the client management. Who bought what package,</text>
 <text x="30" y="750" font-size="10.5" fill="#4b5563">has used how much data, etc pp."  — that is: per-client accounting, exit search, NAT to fips (fips-gateway), and more.</text>
 <text x="30" y="778" font-size="10" fill="#525a68">Note also: A, B and C are not alternatives. They can all run on the same router at the same time, because each is a different kind of client, not a different network.</text>
