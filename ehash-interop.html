@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ehash, and what it would take to buy internet with hash rate — TollGate Thoughts</title>
+<meta name="description" content="An ehash token's unit is a per-epoch string, not sat. What breaks, what the test ladder is, and how the installer has to learn to flash a bitaxe and an ESP32.">
+<link rel="canonical" href="https://c03rad0r.github.io/tollgate-thoughts/ehash-interop.html">
+<meta property="og:title" content="Ehash, and what it would take to buy internet with hash rate">
+<meta property="og:description" content="An ehash token's unit is a per-epoch string, not sat. What breaks, what the test ladder is, and how the installer has to learn to flash a bitaxe and an ESP32.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="TollGate Thoughts">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('theme');
+    var saved = q || localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+  })();
+</script>
+</head>
+<body>
+
+        <div class="wrap">
+          <header class="site">
+            <a class="mark" href="index.html"><span class="dot"></span>TollGate</a>
+            <nav><a href="index.html">Notes</a><a href="thanks.html">Thanks</a><a href="https://github.com/c03rad0r/tollgate-thoughts">GitHub</a></nav>
+            <button class="theme" id="theme" aria-label="Toggle theme">◐</button>
+          </header>
+          <main>
+            <p class="kicker">plan / hardware</p>
+            <h1>Ehash, and what it would take to buy internet with hash rate</h1>
+            <p class="lede">A miner that pays for its own connectivity. The blocker is not exotic: it is that nobody can name the token's unit.</p>
+
+<p>A bitaxe is an ESP32 with a hash board bolted on. It already runs a captive portal to configure its pool. A TollGate is an ESP32 that runs a captive portal to sell access. Put those two facts together and you get the thing this note is about: a miner that earns ecash for the hash rate it contributes, and spends that ecash on its own upstream link, without its owner opening a wallet or learning what a mint is.</p>
+
+<p>That was the pitch in <a href="esp32-bitaxe.html">ESP32 and bitaxe</a>. This note is the engineering answer: what actually breaks, in what order it has to be fixed, and what "both the ESP32 and the Go module support ehash" has to mean before anyone says it out loud.</p>
+
+<h2 id="what-ehash-actually-is">What ehash actually is</h2>
+
+<p>It is not a feature flag and it is not a wire protocol. It is a <strong>unit string</strong>, and reading it off a live mint settles most of the argument.</p>
+
+<p>Ask Hashpool's mint what it issues and the answer is not <code>sat</code>:</p>
+
+<pre><code>"nuts": { "4": { "methods": [ {
+  "method": "ehash",
+  "unit": "hash_0219004a47ba57c5ab411ac50c223c287ff673385c09141108549da9d413213bbd_1883276439067173"
+} ] } }</code></pre>
+
+<p>NUT-04 declares one method, and the unit is a ninety-odd-character identifier. The <code>0219004a…</code> is a keyset-ish epoch hash; the <code>1883276439067173</code> is the epoch. The mint's own description says the quiet part: <em>"Ehash uses a special unit for each mining epoch. Other wallets and mints may not support these units."</em></p>
+
+<p>So an ehash token is a claim on one epoch's mining rewards. It is not sats, it does not convert at a fixed rate, and a new unit appears every epoch. Any code that says "the unit is sat" is wrong in a way that looks fine until it meets a real token.</p>
+
+<h2 id="where-the-unit-stops">Where the unit stops</h2>
+
+<figure>
+<img src="assets/ehash-unit-path.svg" alt="A six-stage vertical flow from a Hashpool mint to a granted session. The first two stages are green: the mint issues a per-epoch unit string, and the token carries it in a plain string field. The next three are red: the gateway's Token type has no Unit() method, so the unit is dropped on decode, the unit check cannot decide whether the token is priceable, and pricing divides by a satoshi price. The last stage is grey: a session is never granted." />
+<figcaption aria-hidden="true">The first two stages already work. The failure is not in the protocol or the mint — it is that the gateway's token type does not carry the unit, so nothing downstream can ask what it is.</figcaption>
+</figure>
+
+<p>The asymmetry in the middle of that figure is worth stating plainly, because it shrinks the job a lot. In <code>gonuts-tollgate</code>, <code>TokenV4.Unit</code> is a plain <code>string</code>, and <code>DecodeTokenV4</code> just runs CBOR unmarshal over whatever arrives. There is no unit check on the decode path. The only place the library refuses a non-satoshi unit is the <em>constructor</em>, <code>NewTokenV4</code>, which returns <code>ErrInvalidUnit</code> for anything but <code>Sat</code>.</p>
+
+<p>A customer's ehash token arrives as bytes and is decoded. It never goes through our constructor. So <strong>the module can already read an ehash token today.</strong> It simply cannot say what unit it is in, because the port's <code>Token</code> interface exposes <code>Mint</code>, <code>Amount</code>, <code>Secrets</code>, <code>Serialize</code> and <code>Close</code> — and nothing else. The unit is parsed, held in memory, and then dropped at the interface boundary.</p>
+
+<p>That is the whole defect. Not a missing protocol, not a missing mint integration: a missing accessor and a policy that has to decide what to do with a unit it cannot price.</p>
+
+<h2 id="why-treating-it-as-sat-is-wrong">Why "just treat it as sat" is the wrong fix</h2>
+
+<p>Pricing in the Go module is <code>steps := amountSats / mintConfig.PricePerStep</code>, and then steps times a step size in bytes or milliseconds. That arithmetic is honest for sats: a satoshi has a price, so dividing a payment by a price yields a quantity of access.</p>
+
+<p>For an ehash token it is nonsense. The token has no satoshi value at a fixed rate — its value is whatever the epoch's mining reward turns out to be. Dividing it by a satoshi price does not convert anything; it invents a rate the mint never agreed to, and sells access for money the operator cannot turn into sats. The gateway would be handing out bandwidth against a claim it cannot redeem.</p>
+
+<p>So the honest first behaviour is refusal with a reason. A unit the gateway cannot price should produce "this token is in unit X, which this gateway cannot price" — not a silently wrong allotment. That is rung 1 below, and it is deliberately built before anything tries to support ehash in a positive sense.</p>
+
+<h2 id="the-test-ladder">The test ladder</h2>
+
+<figure>
+<img src="assets/ehash-test-ladder.svg" alt="Five rungs stacked from rung zero at the bottom to rung four at the top. Rung 0: the unit is nameable, in module-basic-go, proven by a unit test written RED first. Rung 1: pricing refuses honestly, module-basic-go, proven by a mutation-checked unit test. Rung 2: unit agreement between esp32 and module-basic-go, proven by a contract test on both trees. Rung 3: interop over the wire in PRTA, proven by a pytest lane with per-test evidence. Rung 4: hardware, in the installer and PRTA, proven by a bench transcript." />
+<figcaption aria-hidden="true">Each rung is only meaningful once the one below it is green. Hardware is last on purpose: a flashed board proves nothing about whether the unit was named correctly.</figcaption>
+</figure>
+
+<p>The rungs are ordered so that each one's failure mode is observable where it happens, rather than three layers up as a mysterious timeout.</p>
+
+<p><strong>Rung 0 — the unit is nameable.</strong> <code>Token.Unit()</code> on the port interface, reported verbatim for v3 and v4, never coerced. The test for this is written RED first, because the honest way to show the gap exists is a compile failure that says <code>decoded.Unit undefined (type Token has no field or method Unit)</code>. Four tests: sat round-trips, a foreign unit survives decode, v3 carries its unit, and an unknown unit is not mapped onto sat.</p>
+
+<p><strong>Rung 1 — pricing refuses honestly.</strong> A unit the gateway cannot price is refused with a reason, and the test is mutation-checked: revert the guard, watch the suite fail. A guard that passes on the broken shape is decoration.</p>
+
+<p><strong>Rung 2 — unit agreement.</strong> Both sides advertise and accept the same unit string, including a foreign one. This is where the ESP32 matters: it already advertises <code>nucula_wallet_unit()</code> straight into its <code>price_per_step</code> tag, so it will publish a <code>hash_…</code> unit naturally if its wallet holds one. The contract test is that both trees can be handed the same foreign unit and neither silently rewrites it to sat.</p>
+
+<p><strong>Rung 3 — interop over the wire.</strong> ESP32 pays a Go gateway; the Go gateway pays an ESP32. Both directions, both token versions. This is where the dormant work gets revived, and it belongs in <code>physical-router-test-automation</code> rather than in the ESP32 repo's own <code>interop/</code> directory — see below.</p>
+
+<p><strong>Rung 4 — hardware.</strong> A flashed ESP32 and a flashed bitaxe, on the bench, buying and earning through a live Go gateway. Bench transcript and ledger balances as evidence.</p>
+
+<h2 id="what-is-already-there-and-what-looks-there">What is already there, and what only looks like it</h2>
+
+<p>Some of this is real and some of it is a shell, and confusing the two is how a plan turns into a story.</p>
+
+<p><strong>Real:</strong> the ESP32 advertises its wallet's unit into the discovery tag (<code>main/tollgate_api.c</code>), so the ESP32 side is closer to ehash than the Go side is. Its Lightning payout path already refuses to run when the wallet unit is not <code>sat</code> (<code>main/lightning_payout.c</code>), which is the correct conservative behaviour and shows the author was thinking about exactly this. Its faucet client already logs <code>Received %d ehash from faucet</code>. And <code>physical-router-test-automation</code> has a working <code>esp32/</code> pytest lane with three boards registered by MAC, SSID, IP and UUID — that is the harness to extend.</p>
+
+<p><strong>A shell:</strong> <code>tollgate-esp32/interop/</code> tracks six files. Its <code>Makefile</code> invokes <code>e2e/</code>, <code>integration/</code>, <code>unit/</code> and <code>helpers/</code>, and none of those directories exist in the tree. Every box in its own <code>PROGRESS.md</code> is unticked. So "revive the interop tests" is not un-pausing something that went quiet — the runnable parts were never committed, or were deleted. That is why the revival belongs in PRTA, where the harness actually runs, instead of rebuilding a directory whose Makefile already lies about its own contents.</p>
+
+<p><strong>Absent:</strong> the installer cannot flash anything. Searching every Python, shell, Markdown and YAML file in <code>tollgate-installer</code> for <code>esptool</code>, <code>bitaxe</code> or <code>esp32</code> returns nothing. Flashing a bitaxe and an ESP32 from the installer is new code, not a repair, and the bitaxe half in particular needs a design pass first: bitaxe ships its own OTA update path, and the correct move is probably to drive that rather than to pretend it is a bare ESP32 with a serial port.</p>
+
+<h2 id="what-has-to-be-true-before-hardware">What has to be true before hardware is worth touching</h2>
+
+<p>Three things, none of which need a soldering iron:</p>
+
+<ul>
+<li>A unit can be named, and a unit that cannot be priced is refused with a reason that names it.</li>
+<li>Both trees carry a contract test showing they treat the same foreign unit the same way.</li>
+<li>A PRTA lane can drive both directions over a socket, against a gateway that is not on the public internet, with per-test evidence.</li>
+</ul>
+
+<p>Only then is a flashed board evidence of anything. Before then it is a board doing something, which is not the same as a system working.</p>
+
+<h2 id="status">Status</h2>
+
+<p><strong>Plan, with the first rung implemented.</strong> The <code>Token.Unit()</code> change is written and RED-first tested on a branch against <code>origin/main</code>; it is not merged and no PR is open yet. Everything above rung 1 is a plan with named prerequisites, not work in progress. Two of those prerequisites are absent from this machine entirely: there is no ESP-IDF installation, so no firmware can be built or flashed here, and no bench lane has been run.</p>
+
+<p>I would rather publish that sentence than a diagram implying four green ticks.</p>
+
+<h2 id="what-is-still-open">What is still open</h2>
+
+<ul>
+<li>Whether a Go gateway should ever <em>price</em> an ehash token, or only ever <em>hold</em> one. Those are different products and the second is much smaller.</li>
+<li>The sidecar protocol carries no unit field. Adding one is a wire change, and until it exists a sidecar-backed gateway reports "not stated" rather than guessing sat.</li>
+<li>The CDK adapter can only name <code>sat</code>, because its FFI binding types the unit as an enum. Naming a foreign unit there needs a binding change first.</li>
+<li>What a bitaxe flash actually looks like from the installer, and whether the honest answer is to hand off to its own OTA path.</li>
+<li>Whether the epoch unit is stable enough to advertise in a discovery tag at all, or whether advertising it is itself misleading.</li>
+</ul>
+
+<h2 id="get-involved">Get involved</h2>
+
+<ul>
+<li><a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> — <code>src/tollwallet/port.go</code> is the interface that has to grow a <code>Unit()</code>, and <code>src/merchant/merchant.go</code> is where the sat arithmetic lives.</li>
+<li><a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> — <code>main/tollgate_api.c</code> already advertises the wallet unit; <code>main/lightning_payout.c</code> is the existing not-sat guard.</li>
+<li><a href="https://github.com/OpenTollGate/physical-router-test-automation"><code>physical-router-test-automation</code></a> — <code>esp32/</code> is the lane to extend, and <code>boards.env</code> is where the boards are declared.</li>
+<li><a href="https://github.com/OpenTollGate/tollgate-installer"><code>tollgate-installer</code></a> — flashing is greenfield. Start with the ESP32, because the tooling exists and the failure mode is visible.</li>
+</ul>
+
+<p>Figures: <a href="diagrams/make_ehash_figures.py"><code>make_ehash_figures.py</code></a>. The unit string in this note was read from <code>mint.hashpool.dev/v1/info</code>; the interface and arithmetic were read from <code>tollgate-module-basic-go@origin/main</code> and <code>gonuts-tollgate@v0.13.0</code>.</p>
+
+<p>Issues and questions: open one in the repo, or message the TollGate team on Nostr (<code>npub1zzt0d0s2f4lsanpd7nkjep5r79p7ljq7aw37eek64hf0ef6v0mxqgwljrv</code>, also in the <a href="index.html#how-we-work">index</a>).</p>
+<hr />
+<p><a href="index.html">← Back to Thoughts</a> · <a href="esp32-bitaxe.html">ESP32 and bitaxe</a></p>
+
+          </main>
+          <footer class="site">
+            <p>Thoughts on TollGate — maintenance first. Canonical at
+            <a href="https://c03rad0r.github.io/tollgate-thoughts/">c03rad0r.github.io/tollgate-thoughts</a>.
+            nsite mirror:
+            <a href="https://68fvlowa52zh7jlnsdwyob41pms0k0rxruet3s3s84z4svh0rvthoughts.nsite.run/">thoughts.nsite.run</a>.</p>
+          </footer>
+        </div>
+        <script>
+          (function () {
+            var saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+            document.getElementById('theme').onclick = function () {
+              var cur = document.documentElement.dataset.theme;
+              var next = (cur === 'light') ? 'dark' : 'light';
+              document.documentElement.dataset.theme = next;
+              localStorage.setItem('theme', next);
+            };
+          })();
+        </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="700" viewBox="0 0 860 700" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<title id="t">The test ladder</title>
+<desc id="d">Five rungs from “a unit string exists” to “a miner paid for its own internet on hardware”. Each rung names the repo that has to prove it, and what evidence counts.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<rect width="860" height="700" fill="#fdfcf9"/>
+<text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">The test ladder</text>
+<text x="36" y="71" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">Each rung is only meaningful once the one below it is green. Hardware last, because hardware proves nothing about a unit.</text>
+<rect x="36" y="108" width="788" height="92" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<circle cx="68" cy="138" r="15" fill="#6d28d9"/>
+<text x="68" y="143" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="96" y="134" font-size="13.5" font-weight="700" text-anchor="start" fill="#14181f">Hardware</text>
+<text x="96" y="154" font-size="11.5" font-weight="600" text-anchor="start" fill="#6d28d9">installer + PRTA</text>
+<text x="96" y="174" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">A flashed ESP32 and a flashed bitaxe, on the bench, buying and earning through a live Go</text>
+<text x="96" y="189" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">gateway.</text>
+<text x="700" y="134" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
+<text x="700" y="152" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">bench transcript, ledger</text>
+<text x="700" y="166" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">balances</text>
+<rect x="36" y="210" width="788" height="92" rx="10" fill="#fffbeb" stroke="#f7931a" stroke-width="1.6"/>
+<circle cx="68" cy="240" r="15" fill="#f7931a"/>
+<text x="68" y="245" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="96" y="236" font-size="13.5" font-weight="700" text-anchor="start" fill="#14181f">Interop over the wire</text>
+<text x="96" y="256" font-size="11.5" font-weight="600" text-anchor="start" fill="#f7931a">PRTA</text>
+<text x="96" y="276" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">ESP32 pays a Go gateway; the Go gateway pays an ESP32. Both directions, both token versions.</text>
+<text x="700" y="236" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
+<text x="700" y="254" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">pytest lane, per-test</text>
+<text x="700" y="268" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">evidence</text>
+<rect x="36" y="312" width="788" height="92" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="68" cy="342" r="15" fill="#b45309"/>
+<text x="68" y="347" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="96" y="338" font-size="13.5" font-weight="700" text-anchor="start" fill="#14181f">Unit agreement</text>
+<text x="96" y="358" font-size="11.5" font-weight="600" text-anchor="start" fill="#b45309">esp32 + module-basic-go</text>
+<text x="96" y="378" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Both sides advertise and accept the same unit string, including a foreign one. No silent</text>
+<text x="96" y="393" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">coercion to sat.</text>
+<text x="700" y="338" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
+<text x="700" y="356" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">contract test on both</text>
+<text x="700" y="370" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">trees</text>
+<rect x="36" y="414" width="788" height="92" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+<circle cx="68" cy="444" r="15" fill="#15803d"/>
+<text x="68" y="449" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="96" y="440" font-size="13.5" font-weight="700" text-anchor="start" fill="#14181f">Pricing refuses honestly</text>
+<text x="96" y="460" font-size="11.5" font-weight="600" text-anchor="start" fill="#15803d">module-basic-go</text>
+<text x="96" y="480" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">A unit the gateway cannot price is refused with a reason, not sold at an invented rate.</text>
+<text x="700" y="440" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
+<text x="700" y="458" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">unit test,</text>
+<text x="700" y="472" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">mutation-checked</text>
+<rect x="36" y="516" width="788" height="92" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+<circle cx="68" cy="546" r="15" fill="#15803d"/>
+<text x="68" y="551" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">0</text>
+<text x="96" y="542" font-size="13.5" font-weight="700" text-anchor="start" fill="#14181f">The unit is nameable</text>
+<text x="96" y="562" font-size="11.5" font-weight="600" text-anchor="start" fill="#15803d">module-basic-go</text>
+<text x="96" y="582" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Token.Unit() reports the token's own spelling, verbatim, for v3 and v4.</text>
+<text x="700" y="542" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
+<text x="700" y="560" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">unit test, RED first</text>
+<text x="36" y="660" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 0 and 1 are in review as a single module-basic-go PR. Rung 2 is a contract test on both trees.</text>
+<text x="36" y="678" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 3 and 4 need ESP-IDF, a flashed board and the PRTA bench lane — none of which exist on this machine yet.</text>
+</svg>

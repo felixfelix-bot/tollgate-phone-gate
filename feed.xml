@@ -16,7 +16,10 @@
         <description>A cheap gate, 11 Mbps in AP+STA mode, and what still stands between the prototype and a user.</description></item><item><title>ESP32 and bitaxe: cheap gates and hash-rate payments</title>
         <link>https://c03rad0r.github.io/tollgate-thoughts/esp32-bitaxe.html</link>
         <guid>https://c03rad0r.github.io/tollgate-thoughts/esp32-bitaxe.html</guid>
-        <description>An ESP32 captive portal prototype, the bitaxe captive portal, and ehash vouchers for hash rate.</description></item><item><title>How FIPS is useful to TollGate</title>
+        <description>An ESP32 captive portal prototype, the bitaxe captive portal, and ehash vouchers for hash rate.</description></item><item><title>Ehash, and what it would take to buy internet with hash rate</title>
+        <link>https://c03rad0r.github.io/tollgate-thoughts/ehash-interop.html</link>
+        <guid>https://c03rad0r.github.io/tollgate-thoughts/ehash-interop.html</guid>
+        <description>An ehash token's unit is a per-epoch string, not sat. What breaks, what the test ladder is, and how the installer has to learn to flash a bitaxe and an ESP32.</description></item><item><title>How FIPS is useful to TollGate</title>
         <link>https://c03rad0r.github.io/tollgate-thoughts/fips-for-tollgate.html</link>
         <guid>https://c03rad0r.github.io/tollgate-thoughts/fips-for-tollgate.html</guid>
         <description>Self-generated identity, no public-IP authority, chained TollGates, and FIPS exit nodes for mobile gateways.</description></item><item><title>FLRC, UDP, custom boards and bent-pipe radios</title>

@@ -35,7 +35,7 @@
             <p>TollGate lets a network connection be sold for small frequent payments: no account, no subscription, no identity check, no telemetry. A gate meters what it forwards, and the person using the network pays the person providing it.</p>
 <p>The hard part is not the idea. It is keeping installed gates working and making them easy enough that someone who is not me will run one. These notes are the wider programme that maintenance makes possible, and the honest state of each piece.</p>
 <h2 id="the-short-version">The short version</h2>
-<p>Thirteen notes, six themes. <strong>Access and payment</strong> covers how a gate sells: a mint on the router, bonding several uplinks, and getting the software into the OpenWrt feed. <strong>Transport</strong> covers where the link goes: FIPS identities instead of allocated addresses, research into metering the transport itself, and radios that reach further than Wi-Fi.</p>
+<p>Eighteen notes, six themes. <strong>Access and payment</strong> covers how a gate sells: a mint on the router, bonding several uplinks, and getting the software into the OpenWrt feed. <strong>Transport</strong> covers where the link goes: FIPS identities instead of allocated addresses, research into metering the transport itself, and radios that reach further than Wi-Fi.</p>
 <p><strong>Balloons</strong> is the strangest branch and the most worked-out: pico balloons as a paid bent pipe, what a fleet costs, and what that buys compared with fibre or Starlink. <strong>Hardware</strong> covers the cheap end, an ESP32 gate and the bitaxe miner that already runs one. <strong>Bitcoin</strong> is the synergy that makes the economics work: nonces are tiny and valuable, so a link does not have to be fast to be worth paying for. <strong>Build and test</strong> is the machinery underneath all of it: four test venues, a bench with serial consoles, and a two-minute cycle that runs before a person looks at anything.</p>
 <p>Each note ends with what is still open and which repository to look at. If one of them sounds like your kind of problem, that is the point of publishing them.</p>
 <h2 id="where-to-start">Where to start</h2>
@@ -133,6 +133,9 @@
 <h3 id="esp32-and-bitaxe"><a href="esp32-bitaxe.html">ESP32 and bitaxe</a></h3>
 <p>A miner that pays for its own internet. The bitaxe already has a captive portal; the experiment is whether hash rate can buy connectivity without an account.</p>
 <p><em>Code: <a href="https://github.com/felixfelix-bot/tollgate-esp32"><code>tollgate-esp32</code></a> · <a href="https://github.com/skot/bitaxe"><code>bitaxe</code></a></em></p>
+<h3 id="ehash-and-what-it-would-take"><a href="ehash-interop.html">Ehash, and what it would take to buy internet with hash rate</a></h3>
+<p>An ehash token’s unit is a ninety-character epoch string, not <code>sat</code>. The Go module can already read such a token but cannot name its unit — and that one missing accessor is what stands between a plan and four green ticks.</p>
+<p><em>Code: <a href="https://github.com/OpenTollGate/tollgate-module-basic-go"><code>tollgate-module-basic-go</code></a> · <a href="https://github.com/OpenTollGate/physical-router-test-automation"><code>physical-router-test-automation</code></a></em></p>
 <h2 id="bitcoin">Bitcoin</h2>
 <h3 id="sparsepool-nonces-and-bitcoin-synergies"><a href="sparse-pool-nonces.html">SparsePool, nonces and Bitcoin synergies</a></h3>
 <p>A nonce is a bearer instrument. A miner can produce useful work from a single block hash, so connectivity no longer has to be continuous to be worth paying for.</p>
