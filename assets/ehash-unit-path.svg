@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="790" viewBox="0 0 900 790" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif">
 <title id="t">Where the unit stops</title>
-<desc id="d">An ehash token travelling from a Hashpool mining epoch to a priced TollGate session. Three stages cannot name the token's unit today, so the token cannot be priced, so it cannot be sold.</desc>
+<desc id="d">An ehash token travelling from a Hashpool mining epoch to a priced TollGate session. The unit is nameable, priced and advertised; the wallet cannot yet credit it, so the session is still never granted.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
-<rect width="900" height="790" fill="#fdfcf9"/>
+<rect width="900" height="900" fill="#fdfcf9"/>
 <text x="36" y="48" font-size="20" font-weight="700" text-anchor="start" fill="#14181f">Where the unit stops</text>
 <text x="36" y="71" font-size="12" font-weight="400" text-anchor="start" fill="#4b5563">An ehash token's unit is 94 characters, not “sat”. Every stage that assumes sat breaks on it.</text>
 <rect x="36" y="108" width="560" height="74" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
@@ -15,33 +15,37 @@
 <text x="52" y="246" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">cashuB… with u = hash_…</tspan></text>
 <text x="52" y="264" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">TokenV4.Unit is a plain string. Decoding accepts any unit.</text>
 <line x1="316" y1="274" x2="316" y2="292" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
-<rect x="36" y="292" width="560" height="74" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
-<text x="52" y="318" font-size="13.5" font-weight="700" text-anchor="start" fill="#b91c1c">Gateway decodes</text>
-<text x="52" y="338" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">readable, but unnameable</tspan></text>
-<text x="52" y="356" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">tollwallet.Token has no Unit(). The bytes parse; the unit is dropped.</text>
+<rect x="36" y="292" width="560" height="74" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+<text x="52" y="318" font-size="13.5" font-weight="700" text-anchor="start" fill="#15803d">Gateway decodes</text>
+<text x="52" y="338" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">unit named</tspan></text>
+<text x="52" y="356" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Token.Unit() reports the epoch string verbatim, on all three adapters.</text>
 <line x1="316" y1="366" x2="316" y2="384" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
-<rect x="36" y="384" width="560" height="74" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
-<text x="52" y="410" font-size="13.5" font-weight="700" text-anchor="start" fill="#b91c1c">Unit check</text>
-<text x="52" y="430" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">cannot decide</tspan></text>
-<text x="52" y="448" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">No unit in hand, so no answer to “can I price this?”</text>
+<rect x="36" y="384" width="560" height="74" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+<text x="52" y="410" font-size="13.5" font-weight="700" text-anchor="start" fill="#15803d">Unit check</text>
+<text x="52" y="430" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">decides, and refuses honestly</tspan></text>
+<text x="52" y="448" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">A unit the gateway cannot price is refused with its name, not mispriced.</text>
 <line x1="316" y1="458" x2="316" y2="476" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
-<rect x="36" y="476" width="560" height="74" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
-<text x="52" y="502" font-size="13.5" font-weight="700" text-anchor="start" fill="#b91c1c">Pricing</text>
-<text x="52" y="522" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">sat division only</tspan></text>
-<text x="52" y="540" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">calculateAllotment divides by price_per_step — meaningful for sats only.</text>
+<rect x="36" y="476" width="560" height="74" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+<text x="52" y="502" font-size="13.5" font-weight="700" text-anchor="start" fill="#15803d">Advertisement</text>
+<text x="52" y="522" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">epoch unit on the wire</tspan></text>
+<text x="52" y="540" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">The price tag carries the mint's own unit; the ESP32 does the same.</text>
 <line x1="316" y1="550" x2="316" y2="568" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
-<rect x="36" y="568" width="560" height="74" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
-<text x="52" y="594" font-size="13.5" font-weight="700" text-anchor="start" fill="#4b5563">Session granted</text>
-<text x="52" y="614" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">never reached</tspan></text>
-<text x="52" y="632" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">An ehash token cannot be accepted today, so no session follows.</text>
-<line x1="612" y1="108" x2="612" y2="642" stroke="#d6d3cd" stroke-width="1"/>
+<rect x="36" y="568" width="560" height="74" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="52" y="594" font-size="13.5" font-weight="700" text-anchor="start" fill="#b91c1c">Crediting the token</text>
+<text x="52" y="614" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">impossible today</tspan></text>
+<text x="52" y="632" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Default gonuts backend remains sat-only; custom receive is unproven.</text>
+<line x1="316" y1="642" x2="316" y2="660" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="36" y="660" width="560" height="74" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="52" y="686" font-size="13.5" font-weight="700" text-anchor="start" fill="#4b5563">Session granted</text>
+<text x="52" y="706" font-size="11.5" font-weight="400" text-anchor="start" fill="#14181f"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="11.5">still never reached</tspan></text>
+<text x="52" y="724" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Nothing can be credited, so no session follows — gonuts #51 is the keystone.</text>
+<line x1="612" y1="108" x2="612" y2="734" stroke="#d6d3cd" stroke-width="1"/>
 <text x="620" y="128" font-size="12" font-weight="700" text-anchor="start" fill="#14181f">The gap, in one line</text>
-<text x="620" y="150" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Decoding has no unit restriction;</text>
-<text x="620" y="167" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">construction does. The module can</text>
-<text x="620" y="184" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">already read an ehash token — it</text>
-<text x="620" y="201" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">just cannot say what unit it is</text>
-<text x="620" y="218" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">in, so it cannot price it. That</text>
-<text x="620" y="235" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">asymmetry is the whole problem.</text>
+<text x="620" y="150" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Decode and pricing are not</text>
+<text x="620" y="167" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">receipt. An advertisement match</text>
+<text x="620" y="184" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">does not prove a token was</text>
+<text x="620" y="201" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">swapped, persisted or credited as</text>
+<text x="620" y="218" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">access.</text>
 <text x="620" y="262" font-size="12" font-weight="700" text-anchor="start" fill="#14181f">Why “just treat it as sat” fails</text>
 <text x="620" y="284" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">An ehash token is a claim on</text>
 <text x="620" y="301" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">mining rewards for one epoch. It</text>
@@ -53,15 +57,13 @@
 <text x="620" y="403" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">convert.</text>
 <text x="620" y="430" font-size="12" font-weight="700" text-anchor="start" fill="#14181f">What has to change</text>
 <text x="620" y="454" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
-<text x="632" y="454" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Token.Unit() on the port</text>
-<text x="632" y="469" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">interface</text>
-<text x="620" y="490" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
-<text x="632" y="490" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">read verbatim, never coerced</text>
-<text x="620" y="511" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
-<text x="632" y="511" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">a unit policy that can say</text>
-<text x="632" y="526" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">“unpriceable”</text>
-<text x="620" y="547" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
-<text x="632" y="547" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">an advertised unit both sides</text>
-<text x="632" y="562" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">agree on</text>
-<text x="36" y="768" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">Unit string read live from mint.hashpool.dev/v1/info · interface and arithmetic read from tollgate-module-basic-go@origin/main</text>
+<text x="632" y="454" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Integrate the unit-aware wallet</text>
+<text x="620" y="475" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
+<text x="632" y="475" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Prove swap and persistent credit</text>
+<text x="620" y="496" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
+<text x="632" y="496" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Test payment in both directions</text>
+<text x="620" y="517" font-size="12" font-weight="700" text-anchor="start" fill="#f7931a">•</text>
+<text x="632" y="517" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Flash and verify on identified</text>
+<text x="632" y="532" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">hardware</text>
+<text x="36" y="878" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">Unit string read live from mint.hashpool.dev/v1/info · interface and arithmetic read from tollgate-module-basic-go@origin/main</text>
 </svg>

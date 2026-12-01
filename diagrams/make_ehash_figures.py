@@ -72,13 +72,13 @@ def wrap(s, width):
 # ---------------------------------------------------------------- figure one
 
 def figure_unit_path():
-    W, H = 900, 790
+    W, H = 900, 900
     s = head(
         W, H,
         "Where the unit stops",
         "An ehash token travelling from a Hashpool mining epoch to a priced "
-        "TollGate session. Three stages cannot name the token's unit today, so "
-        "the token cannot be priced, so it cannot be sold.",
+        "TollGate session. The unit is nameable, priced and advertised; the "
+        "wallet cannot yet credit it, so the session is still never granted.",
     )
     s += txt(36, 48, "Where the unit stops", 20, 700)
     s += txt(36, 71, "An ehash token's unit is 94 characters, not \u201csat\u201d. Every stage that "
@@ -89,14 +89,16 @@ def figure_unit_path():
          "NUT-04 declares one method per epoch. The unit IS the epoch.", GREEN, GREEN_BG),
         ("Token on the wire", "cashuB\u2026 with u = hash_\u2026",
          "TokenV4.Unit is a plain string. Decoding accepts any unit.", GREEN, GREEN_BG),
-        ("Gateway decodes", "readable, but unnameable",
-         "tollwallet.Token has no Unit(). The bytes parse; the unit is dropped.", RED, RED_BG),
-        ("Unit check", "cannot decide",
-         "No unit in hand, so no answer to \u201ccan I price this?\u201d", RED, RED_BG),
-        ("Pricing", "sat division only",
-         "calculateAllotment divides by price_per_step \u2014 meaningful for sats only.", RED, RED_BG),
-        ("Session granted", "never reached",
-         "An ehash token cannot be accepted today, so no session follows.", MUTED, "#f3f4f6"),
+        ("Gateway decodes", "unit named",
+         "Token.Unit() reports the epoch string verbatim, on all three adapters.", GREEN, GREEN_BG),
+        ("Unit check", "decides, and refuses honestly",
+         "A unit the gateway cannot price is refused with its name, not mispriced.", GREEN, GREEN_BG),
+        ("Advertisement", "epoch unit on the wire",
+         "The price tag carries the mint's own unit; the ESP32 does the same.", GREEN, GREEN_BG),
+        ("Crediting the token", "impossible today",
+         "Default gonuts backend remains sat-only; custom receive is unproven.", RED, RED_BG),
+        ("Session granted", "still never reached",
+         "Nothing can be credited, so no session follows \u2014 gonuts #51 is the keystone.", MUTED, "#f3f4f6"),
     ]
 
     y = 108
@@ -115,9 +117,8 @@ def figure_unit_path():
     s += f'<line x1="612" y1="108" x2="612" y2="{y - 18}" stroke="{RULE}" stroke-width="1"/>\n'
     s += txt(px, 128, "The gap, in one line", 12, 700, INK)
     for i, line in enumerate(wrap(
-        "Decoding has no unit restriction; construction does. The module can "
-        "already read an ehash token \u2014 it just cannot say what unit it is in, "
-        "so it cannot price it. That asymmetry is the whole problem.", 34)):
+        "Decode and pricing are not receipt. An advertisement match does not "
+        "prove a token was swapped, persisted or credited as access.", 34)):
         s += txt(px, 150 + i * 17, line, 11.5, 400, MUTED)
 
     s += txt(px, 262, "Why \u201cjust treat it as sat\u201d fails", 12, 700, INK)
@@ -130,10 +131,10 @@ def figure_unit_path():
 
     s += txt(px, 430, "What has to change", 12, 700, INK)
     changes = [
-        "Token.Unit() on the port interface",
-        "read verbatim, never coerced",
-        "a unit policy that can say \u201cunpriceable\u201d",
-        "an advertised unit both sides agree on",
+        "Integrate the unit-aware wallet",
+        "Prove swap and persistent credit",
+        "Test payment in both directions",
+        "Flash and verify on identified hardware",
     ]
     cy = 454
     for c in changes:
@@ -171,8 +172,9 @@ def figure_test_ladder():
          "A flashed ESP32 and a flashed bitaxe, on the bench, buying and earning "
          "through a live Go gateway.", "bench transcript, ledger balances", PURPLE, "#f5f3ff"),
         ("3", "Interop over the wire", "PRTA",
-         "ESP32 pays a Go gateway; the Go gateway pays an ESP32. Both directions, "
-         "both token versions.", "pytest lane, per-test evidence", ORANGE, AMBER_BG),
+         "Compiled ESP32 builder compared to a running gateway's advertisement, "
+         "field by field. Payment in either direction is NOT yet covered.",
+         "pytest lane, live HTTP", ORANGE, AMBER_BG),
         ("2", "Unit agreement", "esp32 + module-basic-go",
          "Both sides advertise and accept the same unit string, including a "
          "foreign one. No silent coercion to sat.", "contract test on both trees", AMBER, AMBER_BG),
@@ -199,10 +201,11 @@ def figure_test_ladder():
             s += txt(700, y + 44 + i * 14, line.split("\n")[0], 10.5, 400, MUTED)
         y += h + 10
 
-    s += txt(36, H - 40, "Rungs 0 and 1 are merged on main. Rung 2 is open as PRTA "
-                         "#359; rung 4's installer half is open as #172.", 11, 400, MUTED)
-    s += txt(36, H - 22, "Rungs 3 and 4 need ESP-IDF, a flashed board and the PRTA "
-                         "bench lane \u2014 none of which exist on this machine yet.", 11, 400, MUTED)
+    s += txt(36, H - 40, "Rungs 0 and 1 hold on main and are pinned by tests. Rung 2 "
+                         "landed as #1282 / #359; rung 3 advertisements now compare live.",
+             11, 400, MUTED)
+    s += txt(36, H - 22, "Firmware build verified. Payment exchange and physical bench "
+                         "acceptance are still unproven.", 11, 400, MUTED)
     s += "</svg>\n"
     (OUT / "ehash-test-ladder.svg").write_text(s)
     return s

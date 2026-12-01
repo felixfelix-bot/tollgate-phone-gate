@@ -20,10 +20,10 @@
 <text x="68" y="245" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
 <text x="96" y="236" font-size="13.5" font-weight="700" text-anchor="start" fill="#14181f">Interop over the wire</text>
 <text x="96" y="256" font-size="11.5" font-weight="600" text-anchor="start" fill="#f7931a">PRTA</text>
-<text x="96" y="276" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">ESP32 pays a Go gateway; the Go gateway pays an ESP32. Both directions, both token versions.</text>
+<text x="96" y="276" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Compiled ESP32 builder compared to a running gateway's advertisement, field by field. Payment in</text>
+<text x="96" y="291" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">either direction is NOT yet covered.</text>
 <text x="700" y="236" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
-<text x="700" y="254" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">pytest lane, per-test</text>
-<text x="700" y="268" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">evidence</text>
+<text x="700" y="254" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">pytest lane, live HTTP</text>
 <rect x="36" y="312" width="788" height="92" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
 <circle cx="68" cy="342" r="15" fill="#b45309"/>
 <text x="68" y="347" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
@@ -51,6 +51,6 @@
 <text x="96" y="582" font-size="11.5" font-weight="400" text-anchor="start" fill="#4b5563">Token.Unit() reports the token's own spelling, verbatim, for v3 and v4.</text>
 <text x="700" y="542" font-size="10.5" font-weight="700" text-anchor="start" fill="#4b5563">evidence</text>
 <text x="700" y="560" font-size="10.5" font-weight="400" text-anchor="start" fill="#4b5563">unit test, RED first</text>
-<text x="36" y="660" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 0 and 1 are merged on main. Rung 2 is open as PRTA #359; rung 4's installer half is open as #172.</text>
-<text x="36" y="678" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 3 and 4 need ESP-IDF, a flashed board and the PRTA bench lane — none of which exist on this machine yet.</text>
+<text x="36" y="660" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Rungs 0 and 1 hold on main and are pinned by tests. Rung 2 landed as #1282 / #359; rung 3 advertisements now compare live.</text>
+<text x="36" y="678" font-size="11" font-weight="400" text-anchor="start" fill="#4b5563">Firmware build verified. Payment exchange and physical bench acceptance are still unproven.</text>
 </svg>
